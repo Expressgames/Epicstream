@@ -1,393 +1,2999 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Cloud Redeem</title>
-    <link rel="icon" type="image/png" href="https://i.ibb.co/GvMDQnxn/IMG-1295.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/GvMDQnxn/IMG-1295.png">  
-    <style>
-        /* --- CSS VARIABLES --- */
-        :root {
-            /* DARK THEME (Default) */
-            --bg-color: #020617;
-            --card-bg: rgba(15, 23, 42, 0.8);
-            --primary-accent: #3b82f6;
-            --primary-hover: #2563eb;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: rgba(255, 255, 255, 0.08);
-            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            --input-fill: rgba(0, 0, 0, 0.4);
-            --modal-bg: #0f172a;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Playcentrix Elite">
+<title>Playcentrix Elite Club</title>
+<link rel="icon" type="image/png" sizes="32x32" href="https://i.ibb.co/FbTRW7gJ/IMG-2108.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/FbTRW7gJ/IMG-2108.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050507;
+  --surface:rgba(20,18,14,.88);
+  --ink:#f8f5ec;
+  --muted:#9e957d;
+  --line:rgba(228,196,104,.22);
+  --gold-light:#fff9e6;
+  --gold:#e4c468;
+  --gold-deep:#b48a22;
+  --mint:#34d399;
+  --red:#fb7185;
+  --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono',monospace;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
 
-        body.light-mode {
-            /* LIGHT THEME */
-            --bg-color: #f8fafc;
-            --card-bg: rgba(255, 255, 255, 0.9);
-            --primary-accent: #2563eb;
-            --primary-hover: #1d4ed8;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-color: rgba(0, 0, 0, 0.08);
-            --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-            --input-fill: #ffffff;
-            --modal-bg: #ffffff;
-        }
+*{box-sizing:border-box}
 
-        /* --- GLOBAL REFINEMENTS --- */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', -apple-system, system-ui, sans-serif;
-            transition: background 0.3s ease, color 0.3s ease, border 0.3s ease;
-        }
+html,body{
+  margin:0;
+  min-height:100dvh;
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  touch-action:pan-y;
+  overscroll-behavior-x:none;
+  -webkit-text-size-adjust:100%;
+  background:
+    radial-gradient(circle at 50% 6%,rgba(228,196,104,.16),transparent 54%),
+    radial-gradient(circle at 86% 92%,rgba(180,138,34,.09),transparent 48%),
+    linear-gradient(180deg,#070709 0%,#030304 100%);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:14px;
+  -webkit-font-smoothing:antialiased;
+}
 
-        html, body {
-            height: 100%;
-            width: 100%;
-            overflow: hidden; 
-        }
+button,input{
+  font:inherit;
+  touch-action:manipulation;
+}
 
-        body {
-            background-color: var(--bg-color);
-            background-image: radial-gradient(at 0% 0%, hsla(250, 20%, 10%, 1) 0, transparent 50%),
-                              radial-gradient(at 100% 100%, hsla(220, 30%, 15%, 1) 0, transparent 50%);
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+button{
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
+}
 
-        body.light-mode {
-            background-image: radial-gradient(at 0% 0%, #e2e8f0 0, transparent 50%),
-                              radial-gradient(at 100% 100%, #f1f5f9 0, transparent 50%);
-        }
+button:focus-visible,input:focus-visible{
+  outline:3px solid rgba(228,196,104,.38);
+  outline-offset:2px;
+}
 
-        /* --- MAIN CONTAINER --- */
-        .container {
-            width: 100%;
-            max-width: 440px;
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color);
-            border-radius: 28px;
-            padding: 45px 35px;
-            box-shadow: var(--shadow);
-            text-align: center;
-            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            margin-bottom: 6px;
-            letter-spacing: -1px;
-            background: linear-gradient(135deg, #60a5fa, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+input{
+  min-width:0;
+  font-size:16px !important;
+}
 
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-bottom: 24px;
-            font-weight: 500;
-        }
+.hidden{display:none !important}
 
-        /* --- INPUT --- */
-        .input-group {
-            position: relative;
-            margin-bottom: 12px;
-        }
+.champagne-title{
+  font-family:var(--serif);
+  background:linear-gradient(135deg,#fffdf6 0%,#ebd07a 42%,#c59828 76%,#fff6d6 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
 
-        input[type="text"] {
-            width: 100%;
-            padding: 18px;
-            border-radius: 14px;
-            border: 2px solid var(--border-color);
-            background: var(--input-fill);
-            color: var(--text-main);
-            font-size: 1.2rem;
-            font-weight: 500;
-            text-align: center;
-            letter-spacing: 1.25px;
-            outline: none;
-            transition: 0.2s;
-        }
+.app-shell{
+  min-height:100dvh;
+  padding:calc(14px + var(--safe-top)) 16px calc(36px + var(--safe-bottom));
+  display:flex;
+  flex-direction:column;
+}
 
-        input[type="text"]:focus {
-            border-color: var(--primary-accent);
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
-        }
+.container{
+  width:min(100%,460px);
+  margin:0 auto;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
 
-        /* --- INFO BOX --- */
-        .info-box {
-            text-align: left;
-            margin-bottom: 20px;
-            padding: 12px 16px;
-            background: rgba(125, 125, 125, 0.05);
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-        }
+/* Top Bar */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:4px 0 18px;
+}
 
-        .info-box p {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
+.logo-with-pin{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  padding:6px 14px 6px 6px;
+  border-radius:999px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(228,196,104,.26);
+}
 
-        /* --- REDEEM BUTTON --- */
-        .btn-redeem {
-            width: 100%;
-            height: 58px;
-            border-radius: 14px;
-            border: none;
-            background: var(--primary-accent);
-            color: #fff;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-            overflow: hidden;
-        }
+.brand-orb{
+  position:relative;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#332a15,#0e0c07);
+  border:1px solid rgba(228,196,104,.48);
+  color:var(--gold);
+  font-size:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,.65);
+}
 
-        .btn-redeem:hover:not(:disabled) {
-            background: var(--primary-hover);
-            transform: translateY(-1px);
-        }
+.logo-pin-badge{
+  position:absolute;
+  top:-4px;
+  right:-4px;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#fff6d6,#d4af37);
+  color:#140f03;
+  font-size:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,.75),0 0 0 2px #070709;
+  transform:rotate(18deg);
+}
 
-        .btn-redeem:disabled {
-            background: #475569;
-            cursor: default;
-            box-shadow: none;
-        }
+.brand-name{
+  font-family:var(--serif);
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  line-height:1.1;
+}
 
-        /* --- SPINNER REFINEMENT --- */
-        .spinner {
-            width: 24px;
-            height: 24px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top-color: #fff;
-            animation: spin 0.8s linear infinite;
-            display: none; /* Controlled by JS */
-        }
+.brand-sub{
+  font-family:var(--mono);
+  font-size:8.5px;
+  letter-spacing:.2em;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin-top:2px;
+}
 
-        .theme-toggle {
-            position: fixed;
-            bottom: 25px;
-            left: 25px;
-            width: 48px;
-            height: 48px;
-            border-radius: 16px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            box-shadow: var(--shadow);
-            z-index: 999;
-        }
+.sound-pill{
+  border:1px solid rgba(228,196,104,.28);
+  background:rgba(24,20,13,.84);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  color:var(--gold-light);
+  border-radius:999px;
+  padding:8px 13px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  transition:border-color .2s,transform .15s;
+}
 
-        /* --- STATUS MSG --- */
-        .status-msg {
-            margin-top: 15px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            min-height: 18px;
-        }
-        .status-msg.error { color: #f87171; }
+.sound-pill:active{transform:scale(.96)}
 
-        /* --- MODAL --- */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            display: flex; align-items: center; justify-content: center;
-            opacity: 0; visibility: hidden; transition: 0.3s; z-index: 2000; padding: 15px;
-        }
+.eq-bars{
+  display:inline-flex;
+  align-items:flex-end;
+  gap:2px;
+  height:11px;
+}
 
-        .modal-overlay.active { opacity: 1; visibility: visible; }
+.eq-bars span{
+  width:2px;
+  height:3px;
+  border-radius:99px;
+  background:var(--gold);
+  transition:height .2s;
+}
 
-        .modal-content {
-            background: var(--modal-bg);
-            width: 100%; max-width: 650px; border-radius: 24px;
-            border: 1px solid var(--border-color); overflow: hidden;
-            display: flex; flex-direction: column; max-height: 90vh;
-            transform: scale(0.95); transition: 0.3s;
-        }
+.sound-pill.active .eq-bars span:nth-child(1){animation:eqWave .8s ease-in-out infinite}
+.sound-pill.active .eq-bars span:nth-child(2){animation:eqWave .58s ease-in-out infinite .14s}
+.sound-pill.active .eq-bars span:nth-child(3){animation:eqWave .92s ease-in-out infinite .26s}
 
-        .modal-overlay.active .modal-content { transform: scale(1); }
+@keyframes eqWave{
+  0%,100%{height:3px}
+  50%{height:11px}
+}
 
-        .modal-header {
-            padding: 18px 24px; border-bottom: 1px solid var(--border-color);
-            display: flex; justify-content: space-between; align-items: center;
-        }
+.ghost-btn{
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04);
+  color:#d3cab3;
+  border-radius:999px;
+  padding:8px 13px;
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:background .2s,color .2s;
+}
 
-        .modal-body { 
-            padding: 24px; 
-            overflow-y: auto;
-        }
+.ghost-btn:hover{
+  background:rgba(255,255,255,.08);
+  color:#fff;
+}
 
-        .modal-close {
-            background: none; border: none; color: var(--text-muted);
-            cursor: pointer; font-size: 1.8rem;
-        }
+/* Luxury Glass Panel */
+.lux-panel{
+  background:linear-gradient(165deg,rgba(25,21,14,.92) 0%,rgba(9,9,12,.97) 100%);
+  backdrop-filter:blur(26px);
+  -webkit-backdrop-filter:blur(26px);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:24px 20px;
+  box-shadow:inset 0 1px 0 rgba(255,248,220,.14),0 24px 56px rgba(0,0,0,.85);
+  animation:panelRise .36s var(--ease);
+}
 
-        .iframe-wrapper { width: 100%; height: 500px; border: none; border-radius: 12px; }
+@keyframes panelRise{
+  from{opacity:0;transform:translateY(10px) scale(.988)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
 
-        /* --- ANIMATIONS --- */
-        @keyframes spin { to { transform: rotate(360deg); } }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-6px); }
-            40% { transform: translateX(6px); }
-            60% { transform: translateX(-4px); }
-            80% { transform: translateX(4px); }
-        }
-    </style>
+.view-stage{
+  display:none;
+  flex:1;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.view-stage.active{
+  display:flex;
+}
+
+.view-stage.top-aligned{
+  justify-content:flex-start;
+}
+
+.gold-btn{
+  border:0;
+  min-height:50px;
+  padding:0 18px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#fff8de 0%,#e5c76b 48%,#b88d24 100%);
+  color:#140f03;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  box-shadow:0 10px 26px rgba(212,175,55,.28),inset 0 1px 0 rgba(255,255,255,.85);
+  transition:transform .16s var(--ease),box-shadow .2s var(--ease),filter .2s;
+}
+
+.gold-btn:hover{
+  filter:brightness(1.04);
+  box-shadow:0 14px 32px rgba(212,175,55,.38),inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+.gold-btn:active{
+  transform:scale(.97);
+}
+
+.danger-btn{
+  border:1px solid rgba(251,113,133,.42);
+  min-height:48px;
+  padding:0 16px;
+  border-radius:15px;
+  background:rgba(251,113,133,.12);
+  color:#fecdd3;
+  font-weight:800;
+  font-size:11.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  transition:background .18s,transform .15s;
+}
+
+.danger-btn:hover{background:rgba(251,113,133,.2)}
+.danger-btn:active{transform:scale(.97)}
+
+.btn-full{width:100%}
+
+.lux-input{
+  width:100%;
+  height:50px;
+  border-radius:15px;
+  padding:0 15px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(228,196,104,.25);
+  color:var(--gold-light);
+  font-family:var(--mono);
+  font-size:16px;
+  letter-spacing:.12em;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+
+.lux-input.text-mode{
+  font-family:var(--font);
+  letter-spacing:.02em;
+}
+
+.lux-input:focus{
+  border-color:var(--gold);
+  background:rgba(255,255,255,.065);
+  box-shadow:0 0 0 4px rgba(228,196,104,.14);
+}
+
+.lux-input::placeholder{
+  color:#756d58;
+  font-family:var(--font);
+  font-size:13px;
+  letter-spacing:.02em;
+}
+
+.err-msg{
+  color:var(--red);
+  font-size:11.5px;
+  min-height:18px;
+  margin:8px 0 6px;
+  font-weight:600;
+}
+
+/* Fingerprint Dial */
+.dial-box{
+  position:relative;
+  width:224px;
+  height:224px;
+  margin:14px auto 8px;
+  display:grid;
+  place-items:center;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+
+.dial-btn{
+  position:relative;
+  z-index:2;
+  width:156px;
+  height:156px;
+  border-radius:50%;
+  border:1px solid rgba(228,196,104,.36);
+  background:radial-gradient(125% 125% at 32% 20%,#292212 0%,#0d0b07 66%,#050506 100%);
+  box-shadow:inset 0 1px 2px rgba(255,248,220,.32),0 18px 42px rgba(0,0,0,.92),0 0 32px rgba(212,175,55,.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold-light);
+  transition:transform .2s var(--ease),box-shadow .25s ease,border-color .25s ease;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+
+.dial-btn.pressing{
+  transform:scale(.94);
+  border-color:var(--gold-light);
+  box-shadow:inset 0 1px 3px rgba(255,250,230,.55),0 0 56px rgba(228,196,104,.42);
+}
+
+/* PIN Keypad */
+.pin-dots{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin:18px 0 22px;
+}
+
+.pin-dot{
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(228,196,104,.32);
+  transition:transform .16s var(--ease),background .16s ease,box-shadow .16s ease;
+}
+
+.pin-dot.active{
+  background:var(--gold);
+  border-color:var(--gold-light);
+  transform:scale(1.16);
+  box-shadow:0 0 12px rgba(228,196,104,.55);
+}
+
+.keypad{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  max-width:280px;
+  margin:0 auto;
+}
+
+.key-btn{
+  height:56px;
+  border-radius:16px;
+  border:1px solid rgba(228,196,104,.18);
+  background:rgba(255,255,255,.04);
+  color:var(--gold-light);
+  font-family:var(--mono);
+  font-size:20px;
+  font-weight:600;
+  display:grid;
+  place-items:center;
+  transition:background .15s,transform .12s var(--ease),border-color .15s;
+}
+
+.key-btn:hover{
+  background:rgba(228,196,104,.11);
+  border-color:rgba(228,196,104,.38);
+}
+
+.key-btn:active{
+  transform:scale(.95);
+  background:rgba(228,196,104,.2);
+}
+
+.key-btn.util{
+  font-size:14px;
+  color:var(--muted);
+  background:rgba(255,255,255,.02);
+}
+
+/* Pure 24K Gold Elite Token Card */
+.gold-card-stage{
+  perspective:1400px;
+  margin:8px 0 14px;
+}
+
+.pure-gold-card{
+  position:relative;
+  width:100%;
+  aspect-ratio:1.586/1;
+  border-radius:24px;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+  transform-style:preserve-3d;
+  transition:transform .16s ease-out;
+  color:#161003;
+  background:linear-gradient(132deg,#fff6d6 0%,#ebd07a 24%,#c49727 50%,#f5df93 76%,#9e7514 100%);
+  box-shadow:
+    0 28px 60px -12px rgba(0,0,0,.95),
+    0 0 44px -8px rgba(212,175,55,.36),
+    inset 0 1.5px 1.5px rgba(255,255,255,.92),
+    inset 0 -2px 3px rgba(66,46,4,.72);
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.pure-gold-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0px,rgba(255,255,255,.05) 1px,rgba(0,0,0,.03) 1px,rgba(0,0,0,.03) 2px),
+    radial-gradient(circle at 16% 14%,rgba(255,255,255,.45),transparent 58%);
+}
+
+.gold-card-sheen{
+  position:absolute;
+  inset:-45%;
+  pointer-events:none;
+  z-index:2;
+  mix-blend-mode:soft-light;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.78) 0%,rgba(255,246,204,.26) 28%,transparent 62%);
+}
+
+.elite-rank-badge{
+  background:linear-gradient(145deg,#181612,#070706);
+  border:1px solid rgba(255,245,204,.4);
+  color:var(--gold-light);
+  padding:5px 11px;
+  border-radius:999px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+.locker-pill{
+  margin-top:12px;
+  padding:13px 16px;
+  border-radius:18px;
+  background:rgba(228,196,104,.07);
+  border:1px solid rgba(228,196,104,.25);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+/* Elite Control Navigation Tabs (4 Modern Tabs) */
+.control-tabs{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:5px;
+  padding:5px;
+  border-radius:16px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(228,196,104,.2);
+  margin-bottom:14px;
+}
+
+.control-tab{
+  border:0;
+  min-height:42px;
+  border-radius:12px;
+  background:transparent;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  transition:all .2s var(--ease);
+}
+
+.control-tab.active{
+  background:linear-gradient(135deg,#fff6d6 0%,#e0c064 100%);
+  color:#140f03;
+  box-shadow:0 6px 18px rgba(212,175,55,.26);
+}
+
+/* Stock Selection Grid (Screen 1 of Stocks) */
+.stocks-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+
+.stock-select-card{
+  text-align:left;
+  padding:13px 14px;
+  border-radius:16px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(228,196,104,.18);
+  color:var(--ink);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform .15s var(--ease),border-color .18s,background .18s;
+}
+
+.stock-select-card:hover{
+  background:rgba(228,196,104,.11);
+  border-color:rgba(228,196,104,.45);
+}
+
+.stock-select-card:active{transform:scale(.97)}
+
+.stock-code{
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:700;
+  color:var(--gold-light);
+  letter-spacing:.04em;
+}
+
+.stock-pct{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  margin-top:4px;
+  display:block;
+}
+
+.stock-pct.up{color:var(--mint)}
+.stock-pct.down{color:var(--red)}
+
+.stock-val{
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--muted);
+  margin-top:2px;
+  display:block;
+}
+
+/* Live Trade Screen (Screen 2 of Stocks) */
+.trade-chart-box{
+  border-radius:18px;
+  padding:14px 14px 10px;
+  margin-bottom:14px;
+  background:rgba(0,0,0,.44);
+  border:1px solid rgba(228,196,104,.22);
+}
+
+.chip-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin:10px 0 12px;
+}
+
+.amt-chip{
+  border:1px solid rgba(228,196,104,.26);
+  background:rgba(228,196,104,.07);
+  color:var(--gold-light);
+  border-radius:10px;
+  padding:8px 4px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  transition:background .15s;
+}
+
+.amt-chip:active{background:rgba(228,196,104,.22)}
+
+.position-box{
+  border-radius:18px;
+  padding:15px;
+  margin-bottom:4px;
+  background:linear-gradient(145deg,rgba(36,29,14,.92),rgba(12,11,9,.96));
+  border:1px solid rgba(228,196,104,.42);
+}
+
+.activity-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  font-size:12px;
+}
+
+.activity-item:last-child{border-bottom:0;padding-bottom:0}
+
+.perk-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.perk-row:last-child{border-bottom:0;padding-bottom:0}
+
+/* Overlays & Modals */
+.loading-veil{
+  position:fixed;
+  inset:0;
+  z-index:220;
+  background:rgba(4,4,6,.72);
+  backdrop-filter:blur(8px);
+  display:none;
+  place-items:center;
+}
+
+.loading-veil.show{display:grid}
+
+.loading-pill{
+  background:rgba(22,19,14,.96);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px 22px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--gold-light);
+  box-shadow:0 20px 44px rgba(0,0,0,.8);
+}
+
+.spin-ring{
+  width:20px;
+  height:20px;
+  border:2.5px solid rgba(228,196,104,.22);
+  border-top-color:var(--gold);
+  border-radius:50%;
+  animation:spin360 .75s linear infinite;
+}
+
+@keyframes spin360{to{transform:rotate(360deg)}}
+
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:350;
+  background:rgba(4,4,6,.84);
+  backdrop-filter:blur(14px);
+  display:none;
+  place-items:center;
+  padding:20px;
+}
+
+.modal-backdrop.show{display:grid}
+
+.toast-rack{
+  position:fixed;
+  z-index:380;
+  top:calc(14px + var(--safe-top));
+  left:50%;
+  transform:translateX(-50%);
+  width:min(92vw,420px);
+  pointer-events:none;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.toast-card{
+  background:rgba(22,19,14,.96);
+  border:1px solid rgba(228,196,104,.38);
+  color:var(--gold-light);
+  padding:12px 15px;
+  border-radius:16px;
+  font-size:12px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 14px 34px rgba(0,0,0,.82);
+  animation:panelRise .25s var(--ease);
+}
+
+.toast-card.err{
+  border-color:rgba(251,113,133,.5);
+  color:#fecdd3;
+}
+
+.blocked-overlay{
+  position:fixed;
+  inset:0;
+  z-index:420;
+  background:rgba(4,4,6,.96);
+  backdrop-filter:blur(20px);
+  display:none;
+  place-items:center;
+  padding:20px;
+}
+
+.blocked-overlay.show{display:grid}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
 </head>
 <body>
 
-    <button class="theme-toggle" id="themeToggle">🌙</button>
+<!-- Hidden Offscreen YouTube IFrame Audio Player (77PsqaWzwG0) -->
+<div aria-hidden="true" style="position:fixed;top:-20px;left:-20px;width:2px;height:2px;opacity:.001;pointer-events:none;overflow:hidden;z-index:-1">
+  <div id="yt-score-player"></div>
+</div>
 
-    <div class="container" id="mainCard">
-        <div class="logo">Cloud Redeem</div>
-        <div class="subtitle">Redeem a Code!</div>
+<!-- Loading Veil -->
+<div id="loadingVeil" class="loading-veil" aria-live="polite">
+  <div class="loading-pill">
+    <span class="spin-ring"></span>
+    <span id="loadingText">Syncing…</span>
+  </div>
+</div>
 
-        <div class="input-group">
-            <input type="text" id="codeInput" placeholder="Enter Your Code" maxlength="20" autocomplete="off">
-        </div>
-
-        <div class="info-box">
-            <p>Redeem codes can be obtained via official vouchers or gift cards. All redemptions are processed instantly upon validation.</p>
-        </div>
-
-        <button id="redeemBtn" class="btn-redeem">
-            <span id="btnText">Redeem Code</span>
-            <div class="spinner" id="btnSpinner"></div>
-        </button>
-        
-        <div id="statusMsg" class="status-msg"></div>
+<!-- Confirmation Modal -->
+<div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+  <div class="lux-panel" style="width:min(100%,390px);text-align:center">
+    <div id="confirmModalIcon" style="width:52px;height:52px;border-radius:18px;margin:0 auto 12px;display:grid;place-items:center;background:rgba(228,196,104,.14);border:1px solid rgba(228,196,104,.36);color:var(--gold);font-size:20px">
+      <i class="fa-solid fa-shield-halved"></i>
     </div>
+    <h3 id="confirmModalTitle" class="champagne-title" style="font-size:26px;margin:0;line-height:1.15">Confirm</h3>
+    <p id="confirmModalBody" style="margin:10px 0 20px;font-size:12px;color:var(--muted);line-height:1.6"></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button type="button" id="confirmCancelBtn" class="ghost-btn" style="justify-content:center;min-height:46px;border-radius:14px">Cancel</button>
+      <button type="button" id="confirmProceedBtn" class="gold-btn" style="min-height:46px;border-radius:14px">Confirm</button>
+    </div>
+  </div>
+</div>
 
-    <div id="modalOverlay" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <span id="modalTitle" style="font-weight:700">Content Unlocked</span>
-                <button id="modalClose" class="modal-close">&times;</button>
+<!-- Toast Notifications -->
+<div id="toastRack" class="toast-rack" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Blocked Account Overlay -->
+<div id="blockedOverlay" class="blocked-overlay">
+  <div class="lux-panel" style="width:min(100%,390px);text-align:center;border-color:rgba(251,113,133,.4)">
+    <div style="width:56px;height:56px;border-radius:20px;margin:0 auto 14px;display:grid;place-items:center;background:rgba(251,113,133,.14);color:var(--red);font-size:22px">
+      <i class="fa-solid fa-ban"></i>
+    </div>
+    <h2 style="margin:0;font-size:22px;color:#fff">Account Blocked</h2>
+    <p style="margin:10px 0 20px;font-size:12px;color:var(--muted);line-height:1.6">
+      This wallet is blocked in Playcentrix.
+    </p>
+    <button type="button" class="gold-btn btn-full" onclick="logoutEliteSession()">
+      <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </button>
+  </div>
+</div>
+
+<div class="app-shell">
+  <div class="container">
+
+    <!-- Top Bar (Clean: Logo + Sound Pill Only) -->
+    <header class="topbar">
+      <div class="logo-with-pin">
+        <div class="brand-orb">
+          <i class="fa-solid fa-crown"></i>
+          <span class="logo-pin-badge"><i class="fa-solid fa-thumbtack"></i></span>
+        </div>
+        <div>
+          <div class="brand-name">Playcentrix</div>
+          <div class="brand-sub">Elite Club</div>
+        </div>
+      </div>
+
+      <button type="button" id="soundToggleBtn" class="sound-pill" onclick="toggleAudioMute()">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="soundStatusText">Locked</span>
+      </button>
+    </header>
+
+    <!-- ====================================================================
+         STAGE 1: DAILY 7-DIGIT ACCESS CODE (DDMMYW0)
+         ==================================================================== -->
+    <section id="stageJoinCode" class="view-stage active">
+      <div class="lux-panel" style="text-align:center">
+        <div style="display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(228,196,104,.12);border:1px solid rgba(228,196,104,.32);color:var(--gold);font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px">
+          <i class="fa-solid fa-key"></i> Elite Pass
+        </div>
+        <h1 class="champagne-title" style="font-size:34px;margin:0 0 18px;line-height:1.12">Access Code</h1>
+
+        <form id="joinCodeForm">
+          <input
+            id="inviteCodeInput"
+            class="lux-input"
+            type="text"
+            inputmode="numeric"
+            maxlength="7"
+            placeholder="0000000"
+            style="text-align:center;font-size:22px;letter-spacing:.3em;font-weight:700"
+            required
+          >
+          <div id="joinCodeError" class="err-msg" role="alert"></div>
+          <button type="submit" class="gold-btn btn-full">
+            Verify <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STAGE 2: FINGERPRINT SENSOR (2.2s HOLD)
+         ==================================================================== -->
+    <section id="stageFingerprint" class="view-stage">
+      <div class="lux-panel" style="text-align:center">
+        <div style="display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(228,196,104,.12);border:1px solid rgba(228,196,104,.32);color:var(--gold);font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px">
+          <i class="fa-solid fa-fingerprint"></i> Biometric
+        </div>
+        <h2 class="champagne-title" style="font-size:31px;margin:0;line-height:1.12">Hold Sensor</h2>
+
+        <div class="dial-box">
+          <svg viewBox="0 0 220 220" style="position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none">
+            <defs>
+              <linearGradient id="ringGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff8de"/>
+                <stop offset="55%" stop-color="#e5c76b"/>
+                <stop offset="100%" stop-color="#b58c24"/>
+              </linearGradient>
+            </defs>
+            <circle cx="110" cy="110" r="92" fill="none" stroke="rgba(228,196,104,.15)" stroke-width="3"/>
+            <circle
+              id="fingerProgressCircle"
+              cx="110"
+              cy="110"
+              r="92"
+              fill="none"
+              stroke="url(#ringGoldGrad)"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-dasharray="578.05"
+              stroke-dashoffset="578.05"
+            />
+          </svg>
+
+          <button type="button" id="fingerHoldBtn" class="dial-btn" aria-label="Hold fingerprint sensor">
+            <i class="fa-solid fa-fingerprint" style="font-size:38px;color:var(--gold);margin-bottom:7px"></i>
+            <span id="fingerTimerLabel" style="font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em">0.0s / 2.2s</span>
+            <span id="fingerPromptLabel" style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:3px">Hold</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STAGE 3: LINK WALLET & CLAIM +100,000 PCX WELCOME CREDIT
+         ==================================================================== -->
+    <section id="stageClaimElite" class="view-stage">
+      <div class="lux-panel">
+        <div style="text-align:center;margin-bottom:18px">
+          <div style="width:52px;height:52px;border-radius:18px;margin:0 auto 12px;display:grid;place-items:center;background:rgba(228,196,104,.14);border:1px solid rgba(228,196,104,.38);color:var(--gold);font-size:20px">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <h2 class="champagne-title" style="font-size:32px;margin:0;line-height:1.12">Link Wallet</h2>
+          <p style="font-size:12px;color:var(--muted);margin:6px 0 0">+100,000 PCX Welcome Credit</p>
+        </div>
+
+        <form id="claimEliteForm">
+          <div style="margin-bottom:12px">
+            <label for="claimWalletId" style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:6px">
+              Wallet ID
+            </label>
+            <input id="claimWalletId" class="lux-input" type="text" inputmode="numeric" maxlength="5" placeholder="12345" required>
+          </div>
+
+          <div style="margin-bottom:6px">
+            <label for="claimPin" style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:6px">
+              Wallet PIN
+            </label>
+            <input id="claimPin" class="lux-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required>
+          </div>
+
+          <div id="claimError" class="err-msg" role="alert"></div>
+          <button type="submit" id="claimSubmitBtn" class="gold-btn btn-full">
+            <i class="fa-solid fa-gem"></i> Enter Elite Vault
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         RETURNING USER: 4-DIGIT PIN UNLOCK
+         ==================================================================== -->
+    <section id="stageReturnPin" class="view-stage">
+      <div class="lux-panel" style="text-align:center">
+        <div style="width:52px;height:52px;border-radius:18px;margin:0 auto 14px;display:grid;place-items:center;background:rgba(228,196,104,.14);border:1px solid rgba(228,196,104,.36);color:var(--gold);font-size:20px">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h2 class="champagne-title" style="font-size:30px;margin:0;line-height:1.15">PIN Unlock</h2>
+        <p id="returnPinSub" style="font-size:12px;color:var(--muted);margin:8px auto 0"></p>
+
+        <div id="returnPinDots" class="pin-dots" aria-label="PIN digits">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+
+        <div id="returnKeypad" class="keypad" aria-label="Numeric PIN keypad"></div>
+        <div id="returnPinError" class="err-msg" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ELITE VAULT: PURE 24K GOLD TOKEN CARD
+         ==================================================================== -->
+    <section id="stageEliteCard" class="view-stage top-aligned">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;padding:0 2px">
+        <h2 class="champagne-title" style="font-size:28px;margin:0;line-height:1.1">Elite Vault</h2>
+        <span class="elite-rank-badge"><i class="fa-solid fa-crown" style="color:var(--gold)"></i> ELITE</span>
+      </div>
+
+      <div class="gold-card-stage">
+        <div id="pureGoldCard" class="pure-gold-card">
+          <div id="pureGoldSheen" class="gold-card-sheen"></div>
+
+          <div style="position:relative;z-index:3;display:flex;align-items:flex-start;justify-content:space-between">
+            <div>
+              <div style="display:flex;align-items:center;gap:7px">
+                <i class="fa-solid fa-crown" style="font-size:13px;color:#161003"></i>
+                <span style="font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.18em;color:#161003">PLAYCENTRIX</span>
+              </div>
+              <span style="display:block;font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.2em;color:rgba(22,16,3,.75);margin-top:2px">
+                24K GOLD TOKEN
+              </span>
             </div>
-            <div id="modalBody" class="modal-body"></div>
+            <span class="elite-rank-badge">ELITE</span>
+          </div>
+
+          <div style="position:relative;z-index:3;margin:auto 0">
+            <span style="display:block;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.2em;color:rgba(22,16,3,.72);text-transform:uppercase">
+              Wallet Balance
+            </span>
+            <div style="font-size:clamp(28px,6vw,35px);font-weight:800;letter-spacing:-1.2px;color:#120d02;line-height:1.12;margin-top:3px">
+              <span id="cardBalanceText">0</span> <span style="font-size:13.5px;font-family:var(--mono);letter-spacing:.08em">PCX</span>
+            </div>
+          </div>
+
+          <div style="position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:space-between">
+            <div>
+              <span style="display:block;font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.18em;color:rgba(22,16,3,.68)">ID</span>
+              <span id="cardWalletIdText" style="font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.24em;color:#161003">-----</span>
+            </div>
+            <div style="text-align:right">
+              <span style="display:block;font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.18em;color:rgba(22,16,3,.68)">MEMBER</span>
+              <span id="cardHolderText" style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#161003">ELITE</span>
+            </div>
+          </div>
         </div>
-    </div>
+      </div>
 
-    <script>
-        const DATABASE = {
-            "TESTINGTEXT": { type: "text", title: "Cloud Redeem", content: "The Text Type Function Is Working Properly!" },
-            "GOLDPORTAL": { type: "iframe", title: "🔑Gold Portal", content: "https://llamacoder.together.ai/share/v2/02zI_cUWLzNeTNVM" }
-        };
+      <button type="button" class="gold-btn btn-full" style="min-height:54px" onclick="openEliteControl('stocks')">
+        <i class="fa-solid fa-sliders"></i> Elite Control
+      </button>
 
-        const body = document.body;
-        const codeInput = document.getElementById('codeInput');
-        const redeemBtn = document.getElementById('redeemBtn');
-        const btnText = document.getElementById('btnText');
-        const btnSpinner = document.getElementById('btnSpinner');
-        const statusMsg = document.getElementById('statusMsg');
-        const themeToggle = document.getElementById('themeToggle');
-        const modalOverlay = document.getElementById('modalOverlay');
-        const modalBody = document.getElementById('modalBody');
-        const mainCard = document.getElementById('mainCard');
+      <!-- Locker Reserve Pill -->
+      <div class="locker-pill">
+        <div>
+          <span style="display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase">Locker Reserve</span>
+          <strong style="font-family:var(--mono);font-size:15px;color:var(--gold-light)"><span id="cardLockerText">0</span> PCX</strong>
+        </div>
+        <button type="button" class="ghost-btn" onclick="openEliteControl('settings')">
+          <i class="fa-solid fa-gear"></i> Settings
+        </button>
+      </div>
 
-        /* --- THEME PERSISTENCE --- */
-        const savedTheme = localStorage.getItem('redeem-theme');
-        if (savedTheme === 'light') {
-            body.classList.add('light-mode');
-            themeToggle.innerText = '☀️';
+      <div class="lux-panel" style="padding:16px 18px;margin-top:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <span style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase">Elite Ledger</span>
+          <span style="font-family:var(--mono);font-size:9.5px;color:var(--muted)">Saved Locally</span>
+        </div>
+        <div id="eliteActivityList"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ELITE CONTROL: STOCKS (2-SCREEN) · BAN 1M · CLUB · SETTINGS
+         ==================================================================== -->
+    <section id="stageEliteControl" class="view-stage top-aligned">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <h2 class="champagne-title" style="font-size:28px;margin:0;line-height:1.1">Elite Control</h2>
+        <button type="button" class="ghost-btn" onclick="handleBackFromControl()">
+          <i class="fa-solid fa-arrow-left"></i> Vault
+        </button>
+      </div>
+
+      <div class="lux-panel" style="padding:13px 16px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <span style="display:block;font-size:10px;color:var(--muted);font-weight:700">Wallet</span>
+          <span style="font-family:var(--mono);font-size:15px;font-weight:700;color:var(--gold-light)">
+            <span id="controlBalanceText">0</span> <span style="color:var(--gold);font-size:10.5px">PCX</span>
+          </span>
+        </div>
+        <div style="text-align:right">
+          <span style="display:block;font-size:10px;color:var(--muted);font-weight:700">Locker</span>
+          <span style="font-family:var(--mono);font-size:14px;font-weight:700;color:var(--gold)">
+            <span id="controlLockerText">0</span> PCX
+          </span>
+        </div>
+      </div>
+
+      <div class="control-tabs">
+        <button type="button" id="tabStocksBtn" class="control-tab active" onclick="setControlTab('stocks')">
+          <i class="fa-solid fa-chart-line"></i> Stocks
+        </button>
+        <button type="button" id="tabBanBtn" class="control-tab" onclick="setControlTab('ban')">
+          <i class="fa-solid fa-gavel"></i> Ban 1M
+        </button>
+        <button type="button" id="tabClubBtn" class="control-tab" onclick="setControlTab('club')">
+          <i class="fa-solid fa-crown"></i> Club
+        </button>
+        <button type="button" id="tabSettingsBtn" class="control-tab" onclick="setControlTab('settings')">
+          <i class="fa-solid fa-gear"></i> Settings
+        </button>
+      </div>
+
+      <!-- ================================================================
+           STOCKS SCREEN 1: SELECT A STOCK
+           ================================================================ -->
+      <div id="panelStocksSelect" class="lux-panel" style="padding:18px 16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div>
+            <h3 style="margin:0;font-size:15.5px;color:var(--gold-light)">Select a Stock</h3>
+            <span style="font-family:var(--mono);font-size:9.5px;color:var(--muted)">Tap a ticker to open live trade screen</span>
+          </div>
+          <span id="sessionClockText" style="font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--gold)">02:00</span>
+        </div>
+
+        <div id="stocksGrid" class="stocks-grid"></div>
+      </div>
+
+      <!-- ================================================================
+           STOCKS SCREEN 2: PROPER LIVE TRADE PAGE (GREEN PROFIT / RED LOSS)
+           ================================================================ -->
+      <div id="panelStocksTrade" class="lux-panel hidden" style="padding:18px 16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <button type="button" class="ghost-btn" onclick="handleBackToStockList()">
+            <i class="fa-solid fa-chevron-left"></i> Stocks
+          </button>
+          <div style="text-align:right">
+            <strong id="tradeScreenTicker" style="font-family:var(--mono);font-size:14px;color:var(--gold-light);display:block">PCX-XXX002</strong>
+            <span id="tradeScreenSpotPrice" style="font-family:var(--mono);font-size:10.5px;color:var(--muted)">1,000 PCX</span>
+          </div>
+        </div>
+
+        <!-- Live Chart with Entry Line + Green Profit / Red Loss Line -->
+        <div class="trade-chart-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span id="chartModeLabel" style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)">Market Feed</span>
+            <span id="chartLiveDeltaLabel" style="font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--mint)">+0.00%</span>
+          </div>
+
+          <svg id="tradeChartSvg" viewBox="0 0 320 116" style="width:100%;height:116px;display:block;overflow:visible">
+            <defs>
+              <linearGradient id="tradeAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop id="tradeAreaStopTop" offset="0%" stop-color="rgba(52,211,153,0.34)"/>
+                <stop id="tradeAreaStopBot" offset="100%" stop-color="rgba(52,211,153,0.0)"/>
+              </linearGradient>
+            </defs>
+            <!-- Entry Baseline (shown when invested) -->
+            <line id="tradeEntryLine" x1="0" y1="58" x2="320" y2="58" stroke="rgba(255,249,230,0.42)" stroke-width="1.2" stroke-dasharray="4 4" class="hidden"/>
+            <text id="tradeEntryTag" x="4" y="53" fill="rgba(255,249,230,0.75)" font-family="JetBrains Mono, monospace" font-size="8.5" class="hidden">ENTRY</text>
+
+            <path id="tradeChartArea" fill="url(#tradeAreaGrad)" d="M0,116 L320,116 Z"/>
+            <polyline id="tradeChartLine" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="0,58 320,58"/>
+            <circle id="tradeChartDot" cx="320" cy="58" r="4" fill="#34d399"/>
+          </svg>
+        </div>
+
+        <!-- Active Position Telemetry -->
+        <div id="activeTradeBox" class="position-box hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span style="font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase">Live Position</span>
+            <span id="tradePnlBadge" style="font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--mint)">+0.00% (0 PCX)</span>
+          </div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
+            <div>
+              <span style="font-size:10px;color:var(--muted);display:block">Current Value</span>
+              <strong id="tradeCurrentValText" style="font-family:var(--mono);font-size:23px;color:var(--gold-light)">0 PCX</strong>
+            </div>
+            <div style="text-align:right">
+              <span style="font-size:10px;color:var(--muted);display:block">Invested</span>
+              <span id="tradePrincipalText" style="font-family:var(--mono);font-size:12px;color:var(--muted)">0 PCX</span>
+            </div>
+          </div>
+          <button type="button" id="settleTradeBtn" class="gold-btn btn-full" style="min-height:48px" onclick="settleStockTrade()">
+            <i class="fa-solid fa-check-circle"></i> Settle Position
+          </button>
+        </div>
+
+        <!-- Trade Investment Entry -->
+        <div id="tradeEntryBox">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <label for="tradeAmountInput" style="font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em">
+              Invest Amount
+            </label>
+            <span style="font-family:var(--mono);font-size:9.5px;color:var(--muted)">Max 1,000,000 PCX</span>
+          </div>
+
+          <input
+            id="tradeAmountInput"
+            class="lux-input"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            max="1000000"
+            step="1"
+            placeholder="PCX amount"
+          >
+
+          <div class="chip-grid">
+            <button type="button" class="amt-chip" onclick="presetTradeAmount(25000)">25K</button>
+            <button type="button" class="amt-chip" onclick="presetTradeAmount(100000)">100K</button>
+            <button type="button" class="amt-chip" onclick="presetTradeAmount(500000)">500K</button>
+            <button type="button" class="amt-chip" onclick="presetTradeAmount(1000000)">1M</button>
+          </div>
+
+          <button type="button" id="openTradeBtn" class="gold-btn btn-full" onclick="openStockTrade()">
+            <i class="fa-solid fa-arrow-trend-up"></i> Invest & Open Position
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           BAN PANEL (1,000,000 PCX + CONFIRMATION)
+           ================================================================ -->
+      <div id="panelBan" class="lux-panel hidden">
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:14px">
+          <div style="width:42px;height:42px;border-radius:14px;background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.36);display:grid;place-items:center;color:var(--red);font-size:17px">
+            <i class="fa-solid fa-user-slash"></i>
+          </div>
+          <div>
+            <h3 style="margin:0;font-size:15.5px;color:var(--gold-light)">Ban Wallet</h3>
+            <span style="font-family:var(--mono);font-size:10px;color:var(--gold)">Cost: 1,000,000 PCX</span>
+          </div>
+        </div>
+
+        <form id="banUserForm">
+          <label for="banWalletInput" style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:6px">
+            Target Wallet ID
+          </label>
+          <input id="banWalletInput" class="lux-input" type="text" inputmode="numeric" maxlength="5" placeholder="12345" required>
+
+          <div id="banPreviewBox" class="hidden" style="margin-top:11px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(228,196,104,.22);display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <strong id="banPreviewName" style="display:block;font-size:12.5px;color:var(--gold-light)">Account</strong>
+              <small id="banPreviewSub" style="font-family:var(--mono);font-size:10px;color:var(--muted)">ID: -----</small>
+            </div>
+            <span id="banPreviewBadge" style="font-family:var(--mono);font-size:9px;padding:4px 8px;border-radius:999px;background:rgba(52,211,153,.15);color:var(--mint)">ACTIVE</span>
+          </div>
+
+          <div id="banErrorMsg" class="err-msg" role="alert"></div>
+          <button type="submit" id="banSubmitBtn" class="gold-btn btn-full">
+            <i class="fa-solid fa-gavel"></i> Ban · 1,000,000 PCX
+          </button>
+        </form>
+      </div>
+
+      <!-- ================================================================
+           EXCLUSIVE CLUB LOUNGE & LOCKER SAVE PANEL
+           ================================================================ -->
+      <div id="panelClub" class="lux-panel hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <h3 class="champagne-title" style="font-size:24px;margin:0">Elite Lounge</h3>
+          <span class="elite-rank-badge"><i class="fa-solid fa-gem" style="color:var(--gold)"></i> VIP</span>
+        </div>
+
+        <div class="perk-row">
+          <div>
+            <strong style="display:block;font-size:12.5px;color:var(--gold-light)">Today's Access Code</strong>
+            <small id="clubDailyCodeText" style="font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--gold)">-------</small>
+          </div>
+          <span style="font-family:var(--mono);font-size:9.5px;color:var(--muted)">DAILY</span>
+        </div>
+
+        <div class="perk-row">
+          <div>
+            <strong style="display:block;font-size:12.5px;color:var(--gold-light)">Elite Earned Audit</strong>
+            <small style="font-size:11px;color:var(--muted)">Total credited via Elite Club</small>
+          </div>
+          <span id="clubTotalEarnedText" style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--mint)">0 PCX</span>
+        </div>
+
+        <!-- Save Wallet PCX into Locker -->
+        <form id="saveLockerForm" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)">
+          <label for="lockerDepositInput" style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:6px">
+            Save to Locker
+          </label>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
+            <input id="lockerDepositInput" class="lux-input" type="number" inputmode="numeric" min="1" step="1" placeholder="PCX amount">
+            <button type="submit" id="saveLockerBtn" class="gold-btn" style="padding:0 16px">Save</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ================================================================
+           SETTINGS PANEL (DISPLAY NAME · LEAVE ELITE CLUB · LOGOUT)
+           ================================================================ -->
+      <div id="panelSettings" class="lux-panel hidden">
+        <h3 class="champagne-title" style="font-size:24px;margin:0 0 14px">Settings</h3>
+
+        <!-- Update Display Name (Requires Wallet PIN) -->
+        <form id="updateNameForm" style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.08)">
+          <div style="margin-bottom:10px">
+            <label for="newDisplayNameInput" style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:6px">
+              Display Name
+            </label>
+            <input id="newDisplayNameInput" class="lux-input text-mode" type="text" maxlength="24" placeholder="Enter display name" required>
+          </div>
+
+          <div style="margin-bottom:6px">
+            <label for="nameConfirmPinInput" style="display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:6px">
+              Wallet PIN
+            </label>
+            <input id="nameConfirmPinInput" class="lux-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required>
+          </div>
+
+          <div id="updateNameError" class="err-msg" role="alert"></div>
+          <button type="submit" id="updateNameBtn" class="gold-btn btn-full">
+            <i class="fa-solid fa-pen"></i> Update Display Name
+          </button>
+        </form>
+
+        <!-- Leave Elite Club (Reclaims all Elite earnings & reverts rank to BASIC) -->
+        <div style="margin-bottom:14px">
+          <button type="button" id="leaveEliteBtn" class="danger-btn btn-full" onclick="handleLeaveEliteClub()">
+            <i class="fa-solid fa-door-open"></i> Leave Elite Club
+          </button>
+        </div>
+
+        <!-- Logout -->
+        <button type="button" class="ghost-btn btn-full" style="justify-content:center;min-height:46px;border-radius:15px" onclick="handleLogoutClick()">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ============================================================================
+   MOBILE TOUCH & ZOOM LOCK
+   ============================================================================ */
+(function enforceTouchZoomLock(){
+  const preventZoom = event => {
+    if (event.cancelable) event.preventDefault();
+  };
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(evt => {
+    document.addEventListener(evt, preventZoom, { passive: false });
+  });
+  document.addEventListener('touchmove', event => {
+    if (event.touches && event.touches.length > 1 && event.cancelable) {
+      event.preventDefault();
+    }
+  }, { passive: false });
+  document.addEventListener('wheel', event => {
+    if (event.ctrlKey && event.cancelable) event.preventDefault();
+  }, { passive: false });
+  let lastTap = 0;
+  document.addEventListener('touchend', event => {
+    const target = event.target;
+    const isFormOrBtn = target && target.closest && target.closest('button,input,select,textarea,label');
+    const now = Date.now();
+    if (!isFormOrBtn && now - lastTap < 300 && event.cancelable) {
+      event.preventDefault();
+    }
+    lastTap = now;
+  }, { passive: false });
+})();
+
+/* ============================================================================
+   CONSTANTS & LOCAL STORAGE STATE
+   ============================================================================ */
+const API_URL = 'https://wallet-database.playcentrix.workers.dev/db';
+const ELITE_WELCOME_PCX = 100000;
+const BAN_COST_PCX = 1000000;
+const MAX_TRADE_PCX = 1000000;
+const ELITE_BALANCE_CAP = 250000000;
+const YOUTUBE_VIDEO_ID = '77PsqaWzwG0';
+
+const STORAGE_KEYS = {
+  activeWalletId: 'pcx_elite_active_wallet_id_v3',
+  statePrefix: 'pcx_elite_local_state_v3_'
+};
+
+const $ = id => document.getElementById(id);
+const num = v => Number.isFinite(Number(v)) ? Number(v) : 0;
+const fmt = v => Math.floor(Math.max(0, num(v))).toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+
+let db = { users: [] };
+let users = [];
+let currentUser = null;
+let isBusy = false;
+let returnPinBuffer = '';
+let isCheckingReturnPin = false;
+let syncTimer = null;
+let pendingConfirmResolver = null;
+
+function setLoading(show, text = 'Syncing…'){
+  $('loadingText').textContent = text;
+  $('loadingVeil').classList.toggle('show', !!show);
+}
+
+function showToast(message, kind = 'gold'){
+  const el = document.createElement('div');
+  el.className = 'toast-card' + (kind === 'error' ? ' err' : '');
+  el.innerHTML = `<i class="fa-solid ${kind === 'error' ? 'fa-circle-exclamation' : 'fa-crown'}"></i><span>${esc(message)}</span>`;
+  $('toastRack').appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(-6px)';
+    setTimeout(() => el.remove(), 220);
+  }, 3000);
+}
+
+/* ============================================================================
+   CONFIRMATION MODAL HELPER
+   ============================================================================ */
+function openConfirmModal({ title, body, confirmLabel = 'Confirm', cancelLabel = 'Cancel', icon = 'fa-shield-halved' }){
+  return new Promise(resolve => {
+    pendingConfirmResolver = resolve;
+    $('confirmModalTitle').textContent = title;
+    $('confirmModalBody').textContent = body;
+    $('confirmProceedBtn').textContent = confirmLabel;
+    $('confirmCancelBtn').textContent = cancelLabel;
+    $('confirmModalIcon').innerHTML = `<i class="fa-solid ${icon}"></i>`;
+    $('confirmModal').classList.add('show');
+  });
+}
+
+function closeConfirmModal(result){
+  $('confirmModal').classList.remove('show');
+  const resolver = pendingConfirmResolver;
+  pendingConfirmResolver = null;
+  if (typeof resolver === 'function') resolver(!!result);
+}
+
+$('confirmProceedBtn').addEventListener('click', () => closeConfirmModal(true));
+$('confirmCancelBtn').addEventListener('click', () => closeConfirmModal(false));
+$('confirmModal').addEventListener('click', e => {
+  if (e.target === $('confirmModal')) closeConfirmModal(false);
+});
+
+/* ============================================================================
+   SINGLE DAILY 7-DIGIT ACCESS CODE: DD + MM + Y + W + 0
+   - DD: 2-digit day of month (01..31)
+   - MM: 2-digit month (01..12)
+   - Y : last digit of full year (e.g. 2026 -> 6)
+   - W : day of week (Monday=1, Tuesday=2, ..., Friday=5, Saturday=6, Sunday=7)
+   - 0 : permanent last digit '0'
+   ============================================================================ */
+function getDailyAccessCode(dateObj = new Date()){
+  const dd = String(dateObj.getDate()).padStart(2, '0');
+  const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const y = String(dateObj.getFullYear()).slice(-1);
+  const jsDay = dateObj.getDay(); // 0 = Sun, 1 = Mon .. 6 = Sat
+  const w = jsDay === 0 ? '7' : String(jsDay);
+  return `${dd}${mm}${y}${w}0`;
+}
+
+/* ============================================================================
+   LOCAL STORAGE PERSISTENCE & ELITE EARNINGS LEDGER
+   ============================================================================ */
+function getWalletLocalState(walletId){
+  const id = String(walletId || '').trim();
+  const fallback = {
+    walletId: id,
+    welcomeClaimed: false,
+    welcomeAmount: 0,
+    displayName: '',
+    rank: 'ELITE',
+    history: []
+  };
+  if (!id) return fallback;
+  try{
+    const raw = localStorage.getItem(STORAGE_KEYS.statePrefix + id);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return {
+      ...fallback,
+      ...parsed,
+      history: Array.isArray(parsed.history) ? parsed.history : []
+    };
+  }catch(_){
+    return fallback;
+  }
+}
+
+function saveWalletLocalState(walletId, patch){
+  const id = String(walletId || '').trim();
+  if (!id) return null;
+  const prev = getWalletLocalState(id);
+  const next = { ...prev, ...patch, walletId: id, updatedAt: new Date().toISOString() };
+  localStorage.setItem(STORAGE_KEYS.statePrefix + id, JSON.stringify(next));
+  return next;
+}
+
+function clearWalletLocalState(walletId){
+  const id = String(walletId || '').trim();
+  if (!id) return;
+  localStorage.removeItem(STORAGE_KEYS.statePrefix + id);
+}
+
+function recordActivity(entry){
+  if (!currentUser) return;
+  const id = String(currentUser.walletId || '');
+  const state = getWalletLocalState(id);
+  const item = {
+    id: Date.now() + '-' + Math.random().toString(16).slice(2, 7),
+    at: new Date().toISOString(),
+    ...entry
+  };
+  state.history.unshift(item);
+  state.history = state.history.slice(0, 60);
+  saveWalletLocalState(id, { history: state.history });
+  renderActivityFeed();
+}
+
+function computeTotalEliteEarned(walletId){
+  const state = getWalletLocalState(walletId);
+  let total = state.welcomeClaimed ? num(state.welcomeAmount || ELITE_WELCOME_PCX) : 0;
+  for (const item of state.history){
+    if (item.type === 'stock_gain' && num(item.amount) > 0){
+      total += num(item.amount);
+    }
+  }
+  return Math.max(0, Math.floor(total));
+}
+
+function renderActivityFeed(){
+  const holder = $('eliteActivityList');
+  if (!holder || !currentUser) return;
+  const state = getWalletLocalState(currentUser.walletId);
+  const list = state.history || [];
+
+  if (!list.length){
+    holder.innerHTML = `<div style="padding:12px 4px;text-align:center;color:var(--muted);font-size:11.5px">No activity yet.</div>`;
+    return;
+  }
+
+  holder.innerHTML = '';
+  list.slice(0, 6).forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'activity-item';
+    const isPos = item.dir === 'in';
+    const sign = item.amount ? (isPos ? '+' : '−') : '';
+    const color = item.amount ? (isPos ? 'var(--mint)' : 'var(--red)') : 'var(--gold-light)';
+    row.innerHTML = `
+      <div>
+        <strong style="display:block;font-size:12px;color:var(--gold-light)">${esc(item.title)}</strong>
+        <small style="font-size:10px;color:var(--muted)">${esc(item.note || '')}</small>
+      </div>
+      <span style="font-family:var(--mono);font-size:11.5px;font-weight:700;color:${color}">${sign}${fmt(item.amount)} PCX</span>
+    `;
+    holder.appendChild(row);
+  });
+}
+
+/* ============================================================================
+   AUDIO ENGINE (YOUTUBE 77PsqaWzwG0 + FADE + EARLY LOOP)
+   ============================================================================ */
+let ytPlayer = null;
+let ytReady = false;
+let audioUnlockedByCode = false;
+let audioMuted = false;
+let fadeInterval = null;
+let loopMonitorInterval = null;
+let isLoopingEarly = false;
+let synthCtx = null;
+let synthTimer = null;
+
+(function loadYouTubeApi(){
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  const first = document.getElementsByTagName('script')[0];
+  first.parentNode.insertBefore(tag, first);
+})();
+
+window.onYouTubeIframeAPIReady = function(){
+  try{
+    ytPlayer = new YT.Player('yt-score-player', {
+      height: '2',
+      width: '2',
+      videoId: YOUTUBE_VIDEO_ID,
+      playerVars: {
+        autoplay: 0,
+        mute: 1,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        loop: 0,
+        modestbranding: 1,
+        playsinline: 1,
+        rel: 0
+      },
+      events: {
+        onReady: function(ev){
+          ytReady = true;
+          try{ ev.target.setVolume(0); }catch(_){}
+        },
+        onStateChange: function(ev){
+          if (ev.data === YT.PlayerState.ENDED && audioUnlockedByCode && !audioMuted){
+            restartTrackWithFadeIn();
+          }
+        },
+        onError: function(){
+          if (audioUnlockedByCode && !audioMuted) startGentleSynthFallback();
         }
+      }
+    });
+  }catch(_){
+    ytReady = false;
+  }
+};
 
-        themeToggle.addEventListener('click', () => {
-            const isLight = body.classList.toggle('light-mode');
-            themeToggle.innerText = isLight ? '☀️' : '🌙';
-            localStorage.setItem('redeem-theme', isLight ? 'light' : 'dark');
+function updateSoundPillUI(){
+  const btn = $('soundToggleBtn');
+  const txt = $('soundStatusText');
+  if (!btn || !txt) return;
+  if (!audioUnlockedByCode){
+    btn.classList.remove('active');
+    txt.textContent = 'Locked';
+  }else if (audioMuted){
+    btn.classList.remove('active');
+    txt.textContent = 'Muted';
+  }else{
+    btn.classList.add('active');
+    txt.textContent = 'Score';
+  }
+}
+
+function fadeYouTubeVolume(targetVol, durationMs = 1100, onDone){
+  if (fadeInterval) clearInterval(fadeInterval);
+  if (!ytReady || !ytPlayer || typeof ytPlayer.getVolume !== 'function'){
+    if (typeof onDone === 'function') onDone();
+    return;
+  }
+  let currentVol = 0;
+  try{ currentVol = Number(ytPlayer.getVolume()) || 0; }catch(_){ currentVol = 0; }
+  const steps = Math.max(8, Math.floor(durationMs / 50));
+  const delta = (targetVol - currentVol) / steps;
+  let stepCount = 0;
+
+  fadeInterval = setInterval(() => {
+    stepCount++;
+    const next = stepCount >= steps ? targetVol : Math.max(0, Math.min(100, currentVol + delta * stepCount));
+    try{
+      if (next > 0 && typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+      ytPlayer.setVolume(Math.round(next));
+      if (next <= 0 && typeof ytPlayer.mute === 'function') ytPlayer.mute();
+    }catch(_){}
+
+    if (stepCount >= steps){
+      clearInterval(fadeInterval);
+      fadeInterval = null;
+      if (typeof onDone === 'function') onDone();
+    }
+  }, 50);
+}
+
+function startGentleSynthFallback(){
+  if (synthTimer) return;
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!synthCtx) synthCtx = new Ctx();
+    if (synthCtx.state === 'suspended') synthCtx.resume();
+    const progression = [
+      [130.81, 196.00, 233.08],
+      [103.83, 155.56, 207.65],
+      [87.31, 130.81, 196.00],
+      [98.00, 146.83, 220.00]
+    ];
+    let idx = 0;
+    const tick = () => {
+      if (!audioUnlockedByCode || audioMuted || !synthCtx) return;
+      const now = synthCtx.currentTime;
+      const notes = progression[idx % progression.length];
+      notes.forEach((freq, i) => {
+        const osc = synthCtx.createOscillator();
+        const gain = synthCtx.createGain();
+        osc.type = i === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0008, now);
+        gain.gain.exponentialRampToValueAtTime(i === 0 ? 0.075 : 0.038, now + 0.35);
+        gain.gain.exponentialRampToValueAtTime(0.0005, now + 2.3);
+        osc.connect(gain);
+        gain.connect(synthCtx.destination);
+        osc.start(now);
+        osc.stop(now + 2.35);
+      });
+      idx++;
+    };
+    tick();
+    synthTimer = setInterval(tick, 2200);
+  }catch(_){}
+}
+
+function stopGentleSynthFallback(){
+  if (synthTimer){
+    clearInterval(synthTimer);
+    synthTimer = null;
+  }
+}
+
+function restartTrackWithFadeIn(){
+  if (!audioUnlockedByCode || audioMuted) return;
+  if (ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function'){
+    try{
+      ytPlayer.setVolume(0);
+      ytPlayer.unMute();
+      ytPlayer.seekTo(0, true);
+      ytPlayer.playVideo();
+      fadeYouTubeVolume(85, 1200);
+    }catch(_){
+      startGentleSynthFallback();
+    }
+  }else{
+    startGentleSynthFallback();
+  }
+}
+
+function startEarlyLoopMonitor(){
+  if (loopMonitorInterval) clearInterval(loopMonitorInterval);
+  loopMonitorInterval = setInterval(() => {
+    if (!audioUnlockedByCode || audioMuted || isLoopingEarly) return;
+    if (!ytReady || !ytPlayer || typeof ytPlayer.getDuration !== 'function' || typeof ytPlayer.getCurrentTime !== 'function') return;
+    try{
+      const duration = ytPlayer.getDuration();
+      const current = ytPlayer.getCurrentTime();
+      if (duration > 15 && current >= duration - 10){
+        isLoopingEarly = true;
+        fadeYouTubeVolume(0, 1200, () => {
+          try{
+            ytPlayer.seekTo(0, true);
+            ytPlayer.playVideo();
+          }catch(_){}
+          fadeYouTubeVolume(85, 1200, () => {
+            isLoopingEarly = false;
+          });
         });
+      }
+    }catch(_){}
+  }, 600);
+}
 
-        /* --- INPUT HANDLING --- */
-        codeInput.addEventListener('input', (e) => {
-            const cleaned = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-            e.target.value = cleaned;
-            statusMsg.innerText = '';
-        });
+function beginScoreAfterVerification(){
+  audioUnlockedByCode = true;
+  audioMuted = false;
+  updateSoundPillUI();
+  startEarlyLoopMonitor();
 
-        /* --- REDEMPTION CORE --- */
-        redeemBtn.addEventListener('click', () => {
-            const val = codeInput.value.trim();
+  if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function'){
+    try{
+      ytPlayer.setVolume(0);
+      ytPlayer.unMute();
+      ytPlayer.playVideo();
+      fadeYouTubeVolume(85, 1300);
+      setTimeout(() => {
+        try{
+          if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() !== 1 && !audioMuted){
+            startGentleSynthFallback();
+          }
+        }catch(_){}
+      }, 1500);
+    }catch(_){
+      startGentleSynthFallback();
+    }
+  }else{
+    startGentleSynthFallback();
+  }
+}
 
-            if (val.length < 8) {
-                showError("Minimum key length is 8 characters");
-                return;
-            }
-
-            // Start Loading State
-            redeemBtn.disabled = true;
-            
-            // FIX: Use display none so the spinner is the only item flexbox sees
-            btnText.style.display = 'none'; 
-            btnSpinner.style.display = 'block';
-
-            // Fixed 2 Second Processing
-            setTimeout(() => {
-                btnSpinner.style.display = 'none';
-                btnText.style.display = 'block'; // Restore text
-                redeemBtn.disabled = false;
-
-                if (DATABASE[val]) {
-                    showSuccess(DATABASE[val]);
-                } else {
-                    showError("Invalid or expired key");
-                }
-            }, 5000);
-        });
-
-        function showError(msg) {
-            statusMsg.innerText = msg;
-            statusMsg.className = 'status-msg error';
-            mainCard.style.animation = 'none';
-            void mainCard.offsetWidth; 
-            mainCard.style.animation = 'shake 0.4s ease-in-out';
+function toggleAudioMute(){
+  if (!audioUnlockedByCode){
+    showToast('Enter today’s 7-digit code first.', 'error');
+    return;
+  }
+  audioMuted = !audioMuted;
+  updateSoundPillUI();
+  if (audioMuted){
+    stopGentleSynthFallback();
+    fadeYouTubeVolume(0, 800, () => {
+      try{ if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo(); }catch(_){}
+    });
+  }else{
+    try{
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function'){
+        ytPlayer.unMute();
+        ytPlayer.playVideo();
+      }
+    }catch(_){}
+    fadeYouTubeVolume(85, 1000);
+    setTimeout(() => {
+      try{
+        if (!ytReady || (ytPlayer.getPlayerState && ytPlayer.getPlayerState() !== 1)){
+          startGentleSynthFallback();
         }
+      }catch(_){
+        startGentleSynthFallback();
+      }
+    }, 900);
+  }
+}
 
-        function showSuccess(data) {
-            document.getElementById('modalTitle').innerText = data.title;
-            if (data.type === 'text') {
-                modalBody.innerHTML = `<p style="font-size: 1.1rem; color: var(--text-main);">${data.content}</p>`;
-            } else {
-                modalBody.innerHTML = `<iframe src="${data.content}" class="iframe-wrapper"></iframe>`;
-            }
-            modalOverlay.classList.add('active');
+/* ============================================================================
+   DATABASE CLIENT
+   ============================================================================ */
+function normalizeUserRecord(u){
+  if (!u || typeof u !== 'object') return u;
+  return {
+    ...u,
+    balance: num(u.balance),
+    lockerBalance: num(u.lockerBalance),
+    plan: String(u.plan || 'BASIC').trim().toUpperCase(),
+    walletId: String(u.walletId || '').trim(),
+    isBlocked: !!u.isBlocked
+  };
+}
+
+async function loadDatabase(){
+  const res = await fetch(API_URL, {
+    method: 'GET',
+    cache: 'no-store',
+    headers: { 'Accept': 'application/json' }
+  });
+  if (!res.ok) throw new Error(`Sync error (${res.status})`);
+  const data = await res.json();
+  if (!data || !Array.isArray(data.users)) throw new Error('Invalid database');
+  db = data;
+  users = data.users.map(normalizeUserRecord);
+  db.users = users;
+  if (currentUser){
+    const fresh = users.find(x => String(x.walletId) === String(currentUser.walletId));
+    if (fresh){
+      currentUser = fresh;
+      enforceBlockedCheck(currentUser);
+    }
+  }
+  return db;
+}
+
+async function saveDatabase(){
+  db.users = users;
+  const res = await fetch(API_URL, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(db)
+  });
+  if (!res.ok) throw new Error(`Save failed (${res.status})`);
+  return true;
+}
+
+function enforceBlockedCheck(user){
+  if (user && user.isBlocked){
+    stopStocksLoop();
+    $('blockedOverlay').classList.add('show');
+    return true;
+  }
+  $('blockedOverlay').classList.remove('show');
+  return false;
+}
+
+/* ============================================================================
+   STAGES & UI SYNC
+   ============================================================================ */
+function showStage(stageId){
+  document.querySelectorAll('.view-stage').forEach(el => {
+    el.classList.toggle('active', el.id === stageId);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncCardView(){
+  if (!currentUser) return;
+  const id = String(currentUser.walletId || '');
+  const localState = getWalletLocalState(id);
+  const resolvedName = String(localState.displayName || currentUser.displayName || currentUser.username || 'ELITE').trim();
+
+  $('cardBalanceText').textContent = fmt(currentUser.balance);
+  $('controlBalanceText').textContent = fmt(currentUser.balance);
+  $('cardLockerText').textContent = fmt(currentUser.lockerBalance);
+  $('controlLockerText').textContent = fmt(currentUser.lockerBalance);
+  $('cardWalletIdText').textContent = id || '-----';
+  $('cardHolderText').textContent = resolvedName.toUpperCase();
+
+  if ($('clubDailyCodeText')) $('clubDailyCodeText').textContent = getDailyAccessCode();
+  if ($('clubTotalEarnedText')) $('clubTotalEarnedText').textContent = `${fmt(computeTotalEliteEarned(id))} PCX`;
+  if ($('newDisplayNameInput') && document.activeElement !== $('newDisplayNameInput')){
+    $('newDisplayNameInput').value = resolvedName;
+  }
+
+  renderActivityFeed();
+}
+
+/* ============================================================================
+   BOOT FLOW
+   ============================================================================ */
+async function initEliteApp(){
+  updateSoundPillUI();
+  buildReturnKeypad();
+
+  const savedWalletId = localStorage.getItem(STORAGE_KEYS.activeWalletId);
+  setLoading(true, 'Connecting…');
+
+  try{
+    await loadDatabase();
+    if (savedWalletId && /^\d{5}$/.test(savedWalletId)){
+      const found = users.find(u => String(u.walletId) === savedWalletId);
+      if (found){
+        currentUser = found;
+        if (enforceBlockedCheck(found)){
+          setLoading(false);
+          return;
         }
+        $('returnPinSub').textContent = `Wallet ${found.walletId}`;
+        resetReturnPin();
+        showStage('stageReturnPin');
+        setLoading(false);
+        return;
+      }
+    }
+    showStage('stageJoinCode');
+  }catch(_){
+    showStage('stageJoinCode');
+    showToast('Connection error.', 'error');
+  }finally{
+    setLoading(false);
+  }
 
-        /* --- MODAL CONTROL --- */
-        const closeModal = () => {
-            modalOverlay.classList.remove('active');
-            setTimeout(() => { modalBody.innerHTML = ''; }, 300);
-        };
+  if (syncTimer) clearInterval(syncTimer);
+  syncTimer = setInterval(async () => {
+    if (!currentUser || isBusy || activePosition) return;
+    try{
+      await loadDatabase();
+      if (currentUser && !enforceBlockedCheck(currentUser)){
+        if ($('stageEliteCard').classList.contains('active') || $('stageEliteControl').classList.contains('active')){
+          syncCardView();
+        }
+      }
+    }catch(_){}
+  }, 12000);
+}
 
-        document.getElementById('modalClose').addEventListener('click', closeModal);
-        modalOverlay.addEventListener('click', (e) => { if(e.target === modalOverlay) closeModal(); });
-        codeInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') redeemBtn.click(); });
+function logoutEliteSession(){
+  stopStocksLoop();
+  activePosition = null;
+  stockTradeViewMode = 'select';
+  localStorage.removeItem(STORAGE_KEYS.activeWalletId);
+  currentUser = null;
+  $('blockedOverlay').classList.remove('show');
+  $('inviteCodeInput').value = '';
+  $('joinCodeError').textContent = '';
+  showStage('stageJoinCode');
+}
 
-    </script>
+async function handleLogoutClick(){
+  if (activePosition){
+    const ok = await openConfirmModal({
+      title: 'Settle Position?',
+      body: `Your ${activePosition.ticker} position (${fmt(activePosition.currentVal)} PCX) will be settled before logging out.`,
+      confirmLabel: 'Settle & Logout',
+      icon: 'fa-right-from-bracket'
+    });
+    if (!ok) return;
+    await settleStockTrade();
+  }
+  logoutEliteSession();
+  showToast('Logged out');
+}
+
+/* ============================================================================
+   STAGE 1: SINGLE DAILY 7-DIGIT CODE VERIFICATION (DDMMYW0)
+   ============================================================================ */
+$('inviteCodeInput').addEventListener('input', () => {
+  $('inviteCodeInput').value = $('inviteCodeInput').value.replace(/\D/g, '').slice(0, 7);
+  $('joinCodeError').textContent = '';
+});
+
+$('joinCodeForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const entered = $('inviteCodeInput').value.trim();
+  const expectedTodayCode = getDailyAccessCode();
+
+  if (entered !== expectedTodayCode){
+    $('joinCodeError').textContent = 'Invalid daily 7-digit code.';
+    return;
+  }
+
+  beginScoreAfterVerification();
+  resetFingerprintDial();
+  showStage('stageFingerprint');
+});
+
+/* ============================================================================
+   STAGE 2: FINGERPRINT HOLD (2.2s)
+   ============================================================================ */
+const FINGER_DURATION_MS = 2200;
+const FINGER_CIRCUMFERENCE = 2 * Math.PI * 92;
+let fingerPressing = false;
+let fingerStartTime = 0;
+let fingerRaf = null;
+let fingerDone = false;
+
+function setFingerProgress(ratio){
+  const clamped = Math.max(0, Math.min(1, ratio));
+  $('fingerProgressCircle').style.strokeDashoffset = (FINGER_CIRCUMFERENCE * (1 - clamped)).toFixed(2);
+  $('fingerTimerLabel').textContent = `${(clamped * (FINGER_DURATION_MS / 1000)).toFixed(1)}s / 2.2s`;
+}
+
+function resetFingerprintDial(){
+  fingerPressing = false;
+  fingerDone = false;
+  cancelAnimationFrame(fingerRaf);
+  $('fingerHoldBtn').classList.remove('pressing');
+  $('fingerPromptLabel').textContent = 'Hold';
+  setFingerProgress(0);
+}
+
+function tickFingerprint(now){
+  if (!fingerPressing || fingerDone) return;
+  const ratio = (now - fingerStartTime) / FINGER_DURATION_MS;
+  setFingerProgress(ratio);
+
+  if (ratio >= 1){
+    fingerDone = true;
+    fingerPressing = false;
+    cancelAnimationFrame(fingerRaf);
+    $('fingerHoldBtn').classList.remove('pressing');
+    $('fingerPromptLabel').textContent = 'Verified';
+    if (navigator.vibrate) try{ navigator.vibrate([35, 30, 70]); }catch(_){}
+
+    setTimeout(() => {
+      $('claimWalletId').value = '';
+      $('claimPin').value = '';
+      $('claimError').textContent = '';
+      showStage('stageClaimElite');
+      setTimeout(() => $('claimWalletId').focus(), 100);
+    }, 220);
+  }else{
+    fingerRaf = requestAnimationFrame(tickFingerprint);
+  }
+}
+
+function beginFingerprintPress(e){
+  if (fingerDone) return;
+  if (e.cancelable) e.preventDefault();
+  fingerPressing = true;
+  fingerStartTime = performance.now();
+  $('fingerHoldBtn').classList.add('pressing');
+  $('fingerPromptLabel').textContent = 'Scanning';
+  if (navigator.vibrate) try{ navigator.vibrate(15); }catch(_){}
+  cancelAnimationFrame(fingerRaf);
+  fingerRaf = requestAnimationFrame(tickFingerprint);
+}
+
+function endFingerprintPress(){
+  if (!fingerPressing || fingerDone) return;
+  resetFingerprintDial();
+}
+
+const fingerBtnEl = $('fingerHoldBtn');
+fingerBtnEl.addEventListener('pointerdown', beginFingerprintPress);
+window.addEventListener('pointerup', endFingerprintPress);
+window.addEventListener('pointercancel', endFingerprintPress);
+fingerBtnEl.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ============================================================================
+   STAGE 3: LINK WALLET -> IF RANK !== ELITE AWARD +100,000 PCX & UPGRADE ELITE
+   ============================================================================ */
+$('claimWalletId').addEventListener('input', () => {
+  $('claimWalletId').value = $('claimWalletId').value.replace(/\D/g, '').slice(0, 5);
+  $('claimError').textContent = '';
+});
+
+$('claimPin').addEventListener('input', () => {
+  $('claimPin').value = $('claimPin').value.replace(/\D/g, '').slice(0, 4);
+  $('claimError').textContent = '';
+});
+
+$('claimEliteForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (isBusy) return;
+
+  const walletId = $('claimWalletId').value.trim();
+  const pin = $('claimPin').value.trim();
+  const errEl = $('claimError');
+  errEl.textContent = '';
+
+  if (!/^\d{5}$/.test(walletId)){
+    errEl.textContent = 'Enter a 5-digit Wallet ID.';
+    return;
+  }
+  if (!/^\d{4}$/.test(pin)){
+    errEl.textContent = 'Enter a 4-digit PIN.';
+    return;
+  }
+
+  isBusy = true;
+  $('claimSubmitBtn').disabled = true;
+  setLoading(true, 'Linking Wallet…');
+
+  try{
+    await loadDatabase();
+    const target = users.find(u => String(u.walletId) === walletId);
+    if (!target) throw new Error('Wallet ID not found.');
+    if (enforceBlockedCheck(target)) throw new Error('Account is blocked.');
+    if (String(target.pin ?? '') !== pin) throw new Error('Invalid PIN.');
+
+    const currentRank = String(target.plan || 'BASIC').trim().toUpperCase();
+    const localState = getWalletLocalState(walletId);
+    const shouldAwardWelcome = (currentRank !== 'ELITE') && !localState.welcomeClaimed;
+
+    if (shouldAwardWelcome){
+      target.plan = 'ELITE';
+      target.balance = num(target.balance) + ELITE_WELCOME_PCX;
+      db.users = users;
+      await saveDatabase();
+      await loadDatabase();
+
+      currentUser = users.find(u => String(u.walletId) === walletId) || target;
+      localStorage.setItem(STORAGE_KEYS.activeWalletId, walletId);
+      saveWalletLocalState(walletId, {
+        welcomeClaimed: true,
+        welcomeAmount: ELITE_WELCOME_PCX,
+        rank: 'ELITE',
+        displayName: String(currentUser.displayName || currentUser.username || '').trim()
+      });
+
+      recordActivity({
+        type: 'welcome_credit',
+        title: 'Welcome Credit',
+        note: 'Elite Club upgrade',
+        amount: ELITE_WELCOME_PCX,
+        dir: 'in'
+      });
+
+      showToast('+100,000 PCX Welcome Credit');
+    }else{
+      if (currentRank !== 'ELITE'){
+        target.plan = 'ELITE';
+        db.users = users;
+        await saveDatabase();
+        await loadDatabase();
+      }
+      currentUser = users.find(u => String(u.walletId) === walletId) || target;
+      localStorage.setItem(STORAGE_KEYS.activeWalletId, walletId);
+      saveWalletLocalState(walletId, {
+        welcomeClaimed: true,
+        rank: 'ELITE',
+        displayName: String(localState.displayName || currentUser.displayName || currentUser.username || '').trim()
+      });
+      showToast('Elite Vault Unlocked');
+    }
+
+    setLoading(false);
+    syncCardView();
+    showStage('stageEliteCard');
+  }catch(err){
+    setLoading(false);
+    errEl.textContent = err.message || 'Verification failed.';
+  }finally{
+    $('claimSubmitBtn').disabled = false;
+    isBusy = false;
+  }
+});
+
+/* ============================================================================
+   RETURNING USER PIN KEYPAD
+   ============================================================================ */
+function buildReturnKeypad(){
+  const pad = $('returnKeypad');
+  pad.innerHTML = '';
+  [1,2,3,4,5,6,7,8,9].forEach(n => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'key-btn';
+    b.textContent = String(n);
+    b.onclick = () => pressReturnPin(String(n));
+    pad.appendChild(b);
+  });
+
+  const clearBtn = document.createElement('button');
+  clearBtn.type = 'button';
+  clearBtn.className = 'key-btn util';
+  clearBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+  clearBtn.onclick = () => {
+    if (!isCheckingReturnPin) resetReturnPin();
+  };
+  pad.appendChild(clearBtn);
+
+  const zeroBtn = document.createElement('button');
+  zeroBtn.type = 'button';
+  zeroBtn.className = 'key-btn';
+  zeroBtn.textContent = '0';
+  zeroBtn.onclick = () => pressReturnPin('0');
+  pad.appendChild(zeroBtn);
+
+  const backBtn = document.createElement('button');
+  backBtn.type = 'button';
+  backBtn.className = 'key-btn util';
+  backBtn.innerHTML = '<i class="fa-solid fa-delete-left"></i>';
+  backBtn.onclick = () => {
+    if (!isCheckingReturnPin && returnPinBuffer.length > 0){
+      returnPinBuffer = returnPinBuffer.slice(0, -1);
+      updateReturnDots();
+    }
+  };
+  pad.appendChild(backBtn);
+}
+
+function resetReturnPin(){
+  returnPinBuffer = '';
+  isCheckingReturnPin = false;
+  $('returnPinError').textContent = '';
+  updateReturnDots();
+}
+
+function updateReturnDots(){
+  const dots = $('returnPinDots').querySelectorAll('.pin-dot');
+  dots.forEach((d, i) => d.classList.toggle('active', i < returnPinBuffer.length));
+}
+
+function pressReturnPin(digit){
+  if (isCheckingReturnPin || returnPinBuffer.length >= 4) return;
+  returnPinBuffer += digit;
+  $('returnPinError').textContent = '';
+  updateReturnDots();
+  if (returnPinBuffer.length === 4){
+    verifyReturnPin();
+  }
+}
+
+async function verifyReturnPin(){
+  if (isCheckingReturnPin) return;
+  isCheckingReturnPin = true;
+  setLoading(true, 'Unlocking…');
+
+  try{
+    await loadDatabase();
+    const savedId = localStorage.getItem(STORAGE_KEYS.activeWalletId);
+    const acc = users.find(u => String(u.walletId) === String(currentUser?.walletId || savedId || ''));
+    if (!acc) throw new Error('Wallet not found.');
+    if (enforceBlockedCheck(acc)) throw new Error('Account is blocked.');
+    if (String(acc.pin ?? '') !== returnPinBuffer) throw new Error('Incorrect PIN.');
+
+    currentUser = acc;
+    beginScoreAfterVerification();
+    setLoading(false);
+    syncCardView();
+    showStage('stageEliteCard');
+  }catch(err){
+    setLoading(false);
+    $('returnPinError').textContent = err.message || 'PIN error.';
+    returnPinBuffer = '';
+    updateReturnDots();
+    isCheckingReturnPin = false;
+  }
+}
+
+/* ============================================================================
+   PURE GOLD TOKEN CARD 3D TILT
+   ============================================================================ */
+const goldCardEl = $('pureGoldCard');
+const goldSheenEl = $('pureGoldSheen');
+
+function updateGoldCardTilt(clientX, clientY){
+  if (!goldCardEl || !goldSheenEl) return;
+  const rect = goldCardEl.getBoundingClientRect();
+  const x = clientX - rect.left;
+  const y = clientY - rect.top;
+  const rx = ((y - rect.height / 2) / (rect.height / 2)) * -7.5;
+  const ry = ((x - rect.width / 2) / (rect.width / 2)) * 9.5;
+  goldCardEl.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  goldSheenEl.style.setProperty('--gx', `${((x / rect.width) * 100).toFixed(1)}%`);
+  goldSheenEl.style.setProperty('--gy', `${((y / rect.height) * 100).toFixed(1)}%`);
+}
+
+function clearGoldCardTilt(){
+  if (!goldCardEl) return;
+  goldCardEl.style.transform = 'rotateX(0deg) rotateY(0deg)';
+}
+
+goldCardEl.addEventListener('mousemove', e => updateGoldCardTilt(e.clientX, e.clientY));
+goldCardEl.addEventListener('mouseleave', clearGoldCardTilt);
+goldCardEl.addEventListener('touchmove', e => {
+  if (e.touches && e.touches.length) updateGoldCardTilt(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
+goldCardEl.addEventListener('touchend', clearGoldCardTilt);
+
+/* ============================================================================
+   ELITE CONTROL NAVIGATION & TAB SWITCHING
+   ============================================================================ */
+let stockTradeViewMode = 'select'; // 'select' | 'trade'
+
+function openEliteControl(defaultTab = 'stocks'){
+  if (!currentUser || enforceBlockedCheck(currentUser)) return;
+  syncCardView();
+  showStage('stageEliteControl');
+  ensureStocksReady();
+  setControlTab(defaultTab);
+}
+
+async function handleBackFromControl(){
+  if (activePosition){
+    const ok = await openConfirmModal({
+      title: 'Position Will Be Settled',
+      body: `Closing this page will settle your ${activePosition.ticker} position at ${fmt(activePosition.currentVal)} PCX.`,
+      confirmLabel: 'Settle & Exit',
+      icon: 'fa-scale-balanced'
+    });
+    if (!ok) return;
+    await settleStockTrade();
+  }
+  stopStocksLoop();
+  stockTradeViewMode = 'select';
+  syncCardView();
+  showStage('stageEliteCard');
+}
+
+function setControlTab(tab){
+  $('tabStocksBtn').classList.toggle('active', tab === 'stocks');
+  $('tabBanBtn').classList.toggle('active', tab === 'ban');
+  $('tabClubBtn').classList.toggle('active', tab === 'club');
+  $('tabSettingsBtn').classList.toggle('active', tab === 'settings');
+
+  const isStocks = tab === 'stocks';
+  $('panelStocksSelect').classList.toggle('hidden', !isStocks || stockTradeViewMode !== 'select');
+  $('panelStocksTrade').classList.toggle('hidden', !isStocks || stockTradeViewMode !== 'trade');
+  $('panelBan').classList.toggle('hidden', tab !== 'ban');
+  $('panelClub').classList.toggle('hidden', tab !== 'club');
+  $('panelSettings').classList.toggle('hidden', tab !== 'settings');
+
+  if (tab === 'club' || tab === 'settings') syncCardView();
+}
+
+/* Browser close / tab reload pop-up if a trade position is open */
+window.addEventListener('beforeunload', event => {
+  if (activePosition){
+    event.preventDefault();
+    event.returnValue = 'Your trading position will be settled when closing this page.';
+    return event.returnValue;
+  }
+});
+
+/* ============================================================================
+   TWO-SCREEN STOCKS ENGINE:
+   SCREEN 1: SELECT STOCK -> SCREEN 2: LIVE TRADE SCREEN WITH GREEN/RED LINE
+   ============================================================================ */
+let stocksList = [];
+let selectedStockIdx = 0;
+let activePosition = null; // { ticker, principal, currentVal, entryPrice, priceHistory: [] }
+let stocksLoopTimer = null;
+let sessionSecondsLeft = 120;
+
+function buildTenRandomStocks(){
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const used = new Set();
+  const out = [];
+
+  for (let i = 0; i < 10; i++){
+    let ticker = '';
+    do{
+      const a = letters[Math.floor(Math.random() * letters.length)];
+      const b = letters[Math.floor(Math.random() * letters.length)];
+      const c = letters[Math.floor(Math.random() * letters.length)];
+      const seq = String(i + 2).padStart(3, '0');
+      ticker = `PCX-${a}${b}${c}${seq}`;
+    }while(used.has(ticker));
+    used.add(ticker);
+
+    const startPrice = Math.floor(400 + Math.random() * 1200);
+    const pct = Number((((Math.random() * 16) - 7.5) * 0.5).toFixed(2));
+    const history = Array.from({ length: 16 }, (_, k) => {
+      const wave = Math.sin((k + i) * 0.65) * 0.012 + ((Math.random() - 0.5) * 0.01);
+      return Math.max(10, Math.round(startPrice * (1 + wave)));
+    });
+
+    out.push({ ticker, price: startPrice, pct, history });
+  }
+  return out;
+}
+
+/* 50% reduced swing amplitude */
+function nextHalfSwingTickPct(){
+  const rawSwing = (Math.random() * 0.24) - 0.11;
+  return rawSwing * 0.50;
+}
+
+function ensureStocksReady(){
+  if (!stocksList.length){
+    stocksList = buildTenRandomStocks();
+    selectedStockIdx = 0;
+  }
+  sessionSecondsLeft = 120;
+  renderStocksGrid();
+  renderTradeScreen();
+  startStocksLoop();
+}
+
+function openStockTradeScreen(index){
+  selectedStockIdx = index;
+  stockTradeViewMode = 'trade';
+  $('panelStocksSelect').classList.add('hidden');
+  $('panelStocksTrade').classList.remove('hidden');
+  renderTradeScreen();
+}
+
+async function handleBackToStockList(){
+  if (activePosition){
+    const ok = await openConfirmModal({
+      title: 'Settle Position?',
+      body: `Returning to the stock list will settle ${activePosition.ticker} at ${fmt(activePosition.currentVal)} PCX.`,
+      confirmLabel: 'Settle & Back',
+      icon: 'fa-scale-balanced'
+    });
+    if (!ok) return;
+    await settleStockTrade();
+  }
+  stockTradeViewMode = 'select';
+  $('panelStocksTrade').classList.add('hidden');
+  $('panelStocksSelect').classList.remove('hidden');
+  renderStocksGrid();
+}
+
+function startStocksLoop(){
+  stopStocksLoop();
+  stocksLoopTimer = setInterval(() => {
+    sessionSecondsLeft = sessionSecondsLeft > 1 ? sessionSecondsLeft - 1 : 120;
+    const mm = String(Math.floor(sessionSecondsLeft / 60)).padStart(2, '0');
+    const ss = String(sessionSecondsLeft % 60).padStart(2, '0');
+    if ($('sessionClockText')) $('sessionClockText').textContent = `${mm}:${ss}`;
+
+    stocksList.forEach(st => {
+      const tickPct = nextHalfSwingTickPct();
+      st.pct = Number((tickPct * 100).toFixed(2));
+      st.price = Math.max(1, Math.round(st.price * (1 + tickPct)));
+      st.history.push(st.price);
+      if (st.history.length > 22) st.history.shift();
+    });
+
+    if (activePosition){
+      const currentStock = stocksList.find(s => s.ticker === activePosition.ticker) || stocksList[selectedStockIdx];
+      const swing = currentStock ? (currentStock.pct / 100) : nextHalfSwingTickPct();
+      activePosition.currentVal = Math.max(0, Math.round(activePosition.currentVal * (1 + swing)));
+      activePosition.valueHistory.push(activePosition.currentVal);
+      if (activePosition.valueHistory.length > 24) activePosition.valueHistory.shift();
+    }
+
+    renderStocksGrid();
+    renderTradeScreen();
+  }, 2000);
+}
+
+function stopStocksLoop(){
+  if (stocksLoopTimer){
+    clearInterval(stocksLoopTimer);
+    stocksLoopTimer = null;
+  }
+}
+
+function renderStocksGrid(){
+  const grid = $('stocksGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  stocksList.forEach((st, index) => {
+    const isUp = st.pct >= 0;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stock-select-card';
+    btn.onclick = () => openStockTradeScreen(index);
+    btn.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+        <span class="stock-code">${esc(st.ticker)}</span>
+        <i class="fa-solid fa-chevron-right" style="font-size:10px;color:var(--muted)"></i>
+      </div>
+      <span class="stock-pct ${isUp ? 'up' : 'down'}">${isUp ? '+' : ''}${st.pct.toFixed(2)}%</span>
+      <span class="stock-val">${fmt(st.price)} PCX</span>
+    `;
+    grid.appendChild(btn);
+  });
+}
+
+function renderTradeScreen(){
+  const st = stocksList[selectedStockIdx];
+  if (!st) return;
+
+  $('tradeScreenTicker').textContent = st.ticker;
+  $('tradeScreenSpotPrice').textContent = `${fmt(st.price)} PCX`;
+
+  const w = 320;
+  const h = 116;
+
+  if (activePosition && activePosition.ticker === st.ticker){
+    // Invested Mode: Show Entry Reference Line + Green Line for Profit / Red Line for Loss
+    const { principal, currentVal, valueHistory } = activePosition;
+    const net = currentVal - principal;
+    const pct = principal > 0 ? (net / principal) * 100 : 0;
+    const isProfit = currentVal >= principal;
+    const strokeColor = isProfit ? '#34d399' : '#fb7185';
+    const topFill = isProfit ? 'rgba(52,211,153,0.34)' : 'rgba(251,113,133,0.34)';
+
+    $('chartModeLabel').textContent = isProfit ? 'In Profit' : 'In Loss';
+    $('chartModeLabel').style.color = strokeColor;
+    $('chartLiveDeltaLabel').textContent = `${isProfit ? '+' : ''}${pct.toFixed(2)}%`;
+    $('chartLiveDeltaLabel').style.color = strokeColor;
+
+    $('tradeAreaStopTop').setAttribute('stop-color', topFill);
+    $('tradeChartLine').setAttribute('stroke', strokeColor);
+    $('tradeChartDot').setAttribute('fill', strokeColor);
+
+    const series = valueHistory.length >= 2 ? valueHistory : [principal, currentVal];
+    const allVals = [...series, principal];
+    const minV = Math.min(...allVals);
+    const maxV = Math.max(...allVals);
+    const span = Math.max(1, maxV - minV);
+
+    const mapY = val => h - 12 - (((val - minV) / span) * (h - 24));
+    const entryY = mapY(principal);
+
+    $('tradeEntryLine').classList.remove('hidden');
+    $('tradeEntryTag').classList.remove('hidden');
+    $('tradeEntryLine').setAttribute('y1', entryY.toFixed(1));
+    $('tradeEntryLine').setAttribute('y2', entryY.toFixed(1));
+    $('tradeEntryTag').setAttribute('y', Math.max(11, entryY - 5).toFixed(1));
+
+    const pts = series.map((v, idx) => {
+      const x = (idx / (series.length - 1)) * w;
+      const y = mapY(v);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    const lastPt = pts[pts.length - 1].split(',');
+
+    $('tradeChartLine').setAttribute('points', pts.join(' '));
+    $('tradeChartArea').setAttribute('d', `M0,${h} L${pts.join(' L ')} L${w},${h} Z`);
+    $('tradeChartDot').setAttribute('cx', lastPt[0]);
+    $('tradeChartDot').setAttribute('cy', lastPt[1]);
+
+    // Update position readout
+    $('tradeCurrentValText').textContent = `${fmt(currentVal)} PCX`;
+    $('tradePrincipalText').textContent = `${fmt(principal)} PCX`;
+    $('tradePnlBadge').textContent = `${isProfit ? '+' : ''}${pct.toFixed(2)}% (${isProfit ? '+' : '−'}${fmt(Math.abs(net))} PCX)`;
+    $('tradePnlBadge').style.color = strokeColor;
+  }else{
+    // Pre-investment Live Market Feed
+    const isUp = st.pct >= 0;
+    const strokeColor = isUp ? '#34d399' : '#fb7185';
+    const topFill = isUp ? 'rgba(52,211,153,0.28)' : 'rgba(251,113,133,0.28)';
+
+    $('chartModeLabel').textContent = 'Live Price';
+    $('chartModeLabel').style.color = 'var(--gold)';
+    $('chartLiveDeltaLabel').textContent = `${isUp ? '+' : ''}${st.pct.toFixed(2)}%`;
+    $('chartLiveDeltaLabel').style.color = strokeColor;
+
+    $('tradeEntryLine').classList.add('hidden');
+    $('tradeEntryTag').classList.add('hidden');
+    $('tradeAreaStopTop').setAttribute('stop-color', topFill);
+    $('tradeChartLine').setAttribute('stroke', strokeColor);
+    $('tradeChartDot').setAttribute('fill', strokeColor);
+
+    const series = st.history.length >= 2 ? st.history : [st.price, st.price];
+    const minV = Math.min(...series);
+    const maxV = Math.max(...series);
+    const span = Math.max(1, maxV - minV);
+
+    const pts = series.map((v, idx) => {
+      const x = (idx / (series.length - 1)) * w;
+      const y = h - 12 - (((v - minV) / span) * (h - 24));
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    const lastPt = pts[pts.length - 1].split(',');
+
+    $('tradeChartLine').setAttribute('points', pts.join(' '));
+    $('tradeChartArea').setAttribute('d', `M0,${h} L${pts.join(' L ')} L${w},${h} Z`);
+    $('tradeChartDot').setAttribute('cx', lastPt[0]);
+    $('tradeChartDot').setAttribute('cy', lastPt[1]);
+  }
+}
+
+function presetTradeAmount(val){
+  const cap = Math.min(MAX_TRADE_PCX, num(currentUser?.balance));
+  $('tradeAmountInput').value = Math.max(0, Math.min(val, cap));
+}
+
+async function openStockTrade(){
+  if (isBusy || activePosition || !currentUser) return;
+  const amount = Number($('tradeAmountInput').value);
+
+  if (!Number.isSafeInteger(amount) || amount < 1){
+    showToast('Enter a valid amount.', 'error');
+    return;
+  }
+  if (amount > MAX_TRADE_PCX){
+    showToast('Max 1,000,000 PCX.', 'error');
+    return;
+  }
+  if (amount > num(currentUser.balance)){
+    showToast('Insufficient balance.', 'error');
+    return;
+  }
+
+  const chosen = stocksList[selectedStockIdx];
+  isBusy = true;
+  $('openTradeBtn').disabled = true;
+  setLoading(true, 'Opening Position…');
+
+  try{
+    await loadDatabase();
+    const me = users.find(u => String(u.walletId) === String(currentUser.walletId));
+    if (!me) throw new Error('Account not found.');
+    if (enforceBlockedCheck(me)) throw new Error('Account is blocked.');
+    if (num(me.balance) < amount) throw new Error('Insufficient balance.');
+
+    me.balance = num(me.balance) - amount;
+    db.users = users;
+    await saveDatabase();
+    currentUser = me;
+    syncCardView();
+
+    activePosition = {
+      ticker: chosen.ticker,
+      principal: amount,
+      currentVal: amount,
+      valueHistory: [amount, amount]
+    };
+
+    $('tradeEntryBox').classList.add('hidden');
+    $('activeTradeBox').classList.remove('hidden');
+    renderTradeScreen();
+    setLoading(false);
+    showToast(`${chosen.ticker} Invested`);
+  }catch(err){
+    setLoading(false);
+    showToast(err.message || 'Trade failed.', 'error');
+  }finally{
+    $('openTradeBtn').disabled = false;
+    isBusy = false;
+  }
+}
+
+async function settleStockTrade(){
+  if (isBusy || !activePosition || !currentUser) return;
+  const pos = { ...activePosition };
+  isBusy = true;
+  $('settleTradeBtn').disabled = true;
+  setLoading(true, 'Settling…');
+
+  try{
+    await loadDatabase();
+    const me = users.find(u => String(u.walletId) === String(currentUser.walletId));
+    if (!me) throw new Error('Account not found.');
+
+    const payout = Math.max(0, Math.floor(pos.currentVal));
+    me.balance = Math.min(ELITE_BALANCE_CAP, num(me.balance) + payout);
+    db.users = users;
+
+    await saveDatabase();
+    await loadDatabase();
+
+    currentUser = users.find(u => String(u.walletId) === String(currentUser.walletId)) || me;
+    syncCardView();
+
+    const net = payout - pos.principal;
+    recordActivity({
+      type: net >= 0 ? 'stock_gain' : 'stock_loss',
+      title: `${pos.ticker} ${net >= 0 ? 'Profit' : 'Loss'}`,
+      note: `Settled ${fmt(payout)} PCX`,
+      amount: Math.abs(net),
+      dir: net >= 0 ? 'in' : 'out'
+    });
+
+    activePosition = null;
+    $('activeTradeBox').classList.add('hidden');
+    $('tradeEntryBox').classList.remove('hidden');
+    $('tradeAmountInput').value = '';
+    renderTradeScreen();
+    setLoading(false);
+    showToast(`Settled ${fmt(payout)} PCX`);
+  }catch(err){
+    setLoading(false);
+    showToast(err.message || 'Settle failed.', 'error');
+  }finally{
+    $('settleTradeBtn').disabled = false;
+    isBusy = false;
+  }
+}
+
+/* ============================================================================
+   BAN ANYONE (1,000,000 PCX + CONFIRMATION)
+   ============================================================================ */
+$('banWalletInput').addEventListener('input', () => {
+  const id = $('banWalletInput').value.replace(/\D/g, '').slice(0, 5);
+  $('banWalletInput').value = id;
+  $('banErrorMsg').textContent = '';
+
+  const box = $('banPreviewBox');
+  if (id.length === 5){
+    const target = users.find(u => String(u.walletId) === id);
+    if (target){
+      $('banPreviewName').textContent = target.displayName || target.username || ('Wallet ' + id);
+      $('banPreviewSub').textContent = `ID: ${id} · ${fmt(target.balance)} PCX`;
+      $('banPreviewBadge').textContent = target.isBlocked ? 'BLOCKED' : 'ACTIVE';
+      $('banPreviewBadge').style.color = target.isBlocked ? 'var(--red)' : 'var(--mint)';
+    }else{
+      $('banPreviewName').textContent = 'Target Wallet';
+      $('banPreviewSub').textContent = `ID: ${id}`;
+      $('banPreviewBadge').textContent = 'LOOKUP';
+      $('banPreviewBadge').style.color = 'var(--gold)';
+    }
+    box.classList.remove('hidden');
+  }else{
+    box.classList.add('hidden');
+  }
+});
+
+$('banUserForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (isBusy || !currentUser) return;
+
+  const targetId = $('banWalletInput').value.trim();
+  const errEl = $('banErrorMsg');
+  errEl.textContent = '';
+
+  if (!/^\d{5}$/.test(targetId)){
+    errEl.textContent = 'Enter a 5-digit Wallet ID.';
+    return;
+  }
+  if (targetId === String(currentUser.walletId)){
+    errEl.textContent = 'Cannot ban your own wallet.';
+    return;
+  }
+  if (num(currentUser.balance) < BAN_COST_PCX){
+    errEl.textContent = 'Requires 1,000,000 PCX.';
+    return;
+  }
+
+  const confirmed = await openConfirmModal({
+    title: 'Confirm Ban',
+    body: `Deduct 1,000,000 PCX to ban Wallet ${targetId}?`,
+    confirmLabel: 'Ban User',
+    icon: 'fa-gavel'
+  });
+  if (!confirmed) return;
+
+  isBusy = true;
+  $('banSubmitBtn').disabled = true;
+  setLoading(true, 'Applying Ban…');
+
+  try{
+    await loadDatabase();
+    const me = users.find(u => String(u.walletId) === String(currentUser.walletId));
+    const target = users.find(u => String(u.walletId) === targetId);
+
+    if (!me) throw new Error('Account not found.');
+    if (enforceBlockedCheck(me)) throw new Error('Account is blocked.');
+    if (num(me.balance) < BAN_COST_PCX) throw new Error('Insufficient PCX (1,000,000 required).');
+    if (!target) throw new Error(`Wallet ${targetId} not found.`);
+    if (target.isBlocked) throw new Error(`Wallet ${targetId} is already blocked.`);
+
+    me.balance = num(me.balance) - BAN_COST_PCX;
+    target.isBlocked = true;
+    db.users = users;
+
+    await saveDatabase();
+    await loadDatabase();
+
+    currentUser = users.find(u => String(u.walletId) === String(currentUser.walletId)) || me;
+    syncCardView();
+
+    recordActivity({
+      type: 'ban_spend',
+      title: `Banned ${targetId}`,
+      note: '1M PCX ban',
+      amount: BAN_COST_PCX,
+      dir: 'out'
+    });
+
+    $('banWalletInput').value = '';
+    $('banPreviewBox').classList.add('hidden');
+    setLoading(false);
+    showToast(`Wallet ${targetId} banned · −1,000,000 PCX`);
+  }catch(err){
+    setLoading(false);
+    errEl.textContent = err.message || 'Ban failed.';
+  }finally{
+    $('banSubmitBtn').disabled = false;
+    isBusy = false;
+  }
+});
+
+/* ============================================================================
+   CLUB LOUNGE: SAVE PCX INTO LOCKER
+   ============================================================================ */
+$('saveLockerForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (isBusy || !currentUser) return;
+
+  const amount = Number($('lockerDepositInput').value);
+  if (!Number.isSafeInteger(amount) || amount < 1){
+    showToast('Enter a valid amount.', 'error');
+    return;
+  }
+  if (amount > num(currentUser.balance)){
+    showToast('Insufficient wallet balance.', 'error');
+    return;
+  }
+
+  isBusy = true;
+  $('saveLockerBtn').disabled = true;
+  setLoading(true, 'Saving to Locker…');
+
+  try{
+    await loadDatabase();
+    const me = users.find(u => String(u.walletId) === String(currentUser.walletId));
+    if (!me) throw new Error('Account not found.');
+    if (num(me.balance) < amount) throw new Error('Insufficient wallet balance.');
+
+    me.balance = num(me.balance) - amount;
+    me.lockerBalance = num(me.lockerBalance) + amount;
+    db.users = users;
+
+    await saveDatabase();
+    await loadDatabase();
+
+    currentUser = users.find(u => String(u.walletId) === String(currentUser.walletId)) || me;
+    syncCardView();
+
+    recordActivity({
+      type: 'locker_save',
+      title: 'Saved to Locker',
+      note: `Locker: ${fmt(currentUser.lockerBalance)} PCX`,
+      amount: amount,
+      dir: 'out'
+    });
+
+    $('lockerDepositInput').value = '';
+    setLoading(false);
+    showToast(`Saved ${fmt(amount)} PCX to Locker`);
+  }catch(err){
+    setLoading(false);
+    showToast(err.message || 'Locker save failed.', 'error');
+  }finally{
+    $('saveLockerBtn').disabled = false;
+    isBusy = false;
+  }
+});
+
+/* ============================================================================
+   SETTINGS: UPDATE DISPLAY NAME (WITH PIN) & LEAVE ELITE CLUB (FULL CLAWBACK)
+   ============================================================================ */
+$('nameConfirmPinInput').addEventListener('input', () => {
+  $('nameConfirmPinInput').value = $('nameConfirmPinInput').value.replace(/\D/g, '').slice(0, 4);
+  $('updateNameError').textContent = '';
+});
+
+$('updateNameForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (isBusy || !currentUser) return;
+
+  const cleanName = $('newDisplayNameInput').value.trim();
+  const pin = $('nameConfirmPinInput').value.trim();
+  const errEl = $('updateNameError');
+  errEl.textContent = '';
+
+  if (!cleanName || cleanName.length < 2){
+    errEl.textContent = 'Enter at least 2 characters.';
+    return;
+  }
+  if (!/^\d{4}$/.test(pin)){
+    errEl.textContent = 'Enter your 4-digit Wallet PIN.';
+    return;
+  }
+
+  isBusy = true;
+  $('updateNameBtn').disabled = true;
+  setLoading(true, 'Updating Name…');
+
+  try{
+    await loadDatabase();
+    const me = users.find(u => String(u.walletId) === String(currentUser.walletId));
+    if (!me) throw new Error('Account not found.');
+    if (String(me.pin ?? '') !== pin) throw new Error('Incorrect Wallet PIN.');
+
+    me.displayName = cleanName;
+    db.users = users;
+    await saveDatabase();
+    await loadDatabase();
+
+    currentUser = users.find(u => String(u.walletId) === String(currentUser.walletId)) || me;
+    saveWalletLocalState(currentUser.walletId, { displayName: cleanName });
+    syncCardView();
+
+    $('nameConfirmPinInput').value = '';
+    setLoading(false);
+    showToast('Display Name Updated');
+  }catch(err){
+    setLoading(false);
+    errEl.textContent = err.message || 'Update failed.';
+  }finally{
+    $('updateNameBtn').disabled = false;
+    isBusy = false;
+  }
+});
+
+/* Leave Elite Club:
+   - Settles any open stock position first
+   - Audits all Elite Club earnings from history (Welcome 100K + stock profits)
+   - Reclaims total earned from Wallet Balance first, then Locker Balance
+   - If total available < earned, sets both Wallet Balance & Locker Balance to 0
+   - Reverts user rank (`plan`) back to 'BASIC'
+   - Clears local Elite state and logs out */
+async function handleLeaveEliteClub(){
+  if (isBusy || !currentUser) return;
+
+  if (activePosition){
+    const settleOk = await openConfirmModal({
+      title: 'Settle Position First?',
+      body: `Leaving Elite Club requires settling ${activePosition.ticker} (${fmt(activePosition.currentVal)} PCX) first.`,
+      confirmLabel: 'Settle & Continue',
+      icon: 'fa-scale-balanced'
+    });
+    if (!settleOk) return;
+    await settleStockTrade();
+  }
+
+  const totalEarned = computeTotalEliteEarned(currentUser.walletId);
+  const confirmed = await openConfirmModal({
+    title: 'Leave Elite Club?',
+    body: `All Elite Club earnings (${fmt(totalEarned)} PCX) will be reclaimed from your wallet and locker (zeroed if less) and your rank will revert to BASIC.`,
+    confirmLabel: 'Leave & Reclaim',
+    icon: 'fa-door-open'
+  });
+  if (!confirmed) return;
+
+  isBusy = true;
+  $('leaveEliteBtn').disabled = true;
+  setLoading(true, 'Reclaiming Elite Earnings…');
+
+  try{
+    await loadDatabase();
+    const me = users.find(u => String(u.walletId) === String(currentUser.walletId));
+    if (!me) throw new Error('Account not found.');
+
+    const walletBal = num(me.balance);
+    const lockerBal = num(me.lockerBalance);
+    const combined = walletBal + lockerBal;
+
+    if (combined <= totalEarned){
+      me.balance = 0;
+      me.lockerBalance = 0;
+    }else if (walletBal >= totalEarned){
+      me.balance = walletBal - totalEarned;
+    }else{
+      const remainingToDeduct = totalEarned - walletBal;
+      me.balance = 0;
+      me.lockerBalance = Math.max(0, lockerBal - remainingToDeduct);
+    }
+
+    me.plan = 'BASIC';
+    db.users = users;
+    await saveDatabase();
+
+    clearWalletLocalState(me.walletId);
+    setLoading(false);
+    logoutEliteSession();
+    showToast('Left Elite Club · Rank reverted to BASIC');
+  }catch(err){
+    setLoading(false);
+    showToast(err.message || 'Could not leave Elite Club.', 'error');
+  }finally{
+    $('leaveEliteBtn').disabled = false;
+    isBusy = false;
+  }
+}
+
+/* Physical keyboard support for Returning PIN stage */
+document.addEventListener('keydown', event => {
+  if ($('stageReturnPin').classList.contains('active')){
+    if (/^\d$/.test(event.key)){
+      event.preventDefault();
+      pressReturnPin(event.key);
+    }else if (event.key === 'Backspace' && !isCheckingReturnPin && returnPinBuffer.length > 0){
+      returnPinBuffer = returnPinBuffer.slice(0, -1);
+      updateReturnDots();
+    }else if (event.key === 'Escape' && !isCheckingReturnPin){
+      resetReturnPin();
+    }
+  }
+});
+
+initEliteApp();
+</script>
 </body>
 </html>

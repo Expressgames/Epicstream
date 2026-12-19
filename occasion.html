@@ -3,869 +3,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#21140f">
-<meta name="description" content="Occasion Cake Shop. Beautiful cakes, rich chocolate creations and unforgettable celebrations in Mumbai.">
-<title>Occasion — A Taste Worth Celebrating</title>
+<meta name="theme-color" content="#291811">
+<meta name="description" content="Occasion Cake Shop — cakes, pastries and custom celebration creations. Independent website concept by Designs Dynamix.">
+<title>Occasion Cake Shop | Make Every Moment Sweeter</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
---bg:#21140f;
---bg2:#2d1b14;
---brown:#40271c;
---cream:#f4eee5;
---white:#fffaf3;
---caramel:#c49a6c;
---muted:#a89889;
---line:rgba(226,204,179,.17);
---serif:'Playfair Display',serif;
---sans:'DM Sans',sans-serif;
+--dark:#291811;--brown:#482b20;--cream:#fff9f1;--paper:#fffdf9;
+--soft:#f4e8dc;--gold:#c99868;--berry:#8f493f;--text:#33231b;
+--muted:#887568;--line:#eadccf;--serif:'Playfair Display',Georgia,serif;
+--sans:'DM Sans',Arial,sans-serif;--pad:clamp(20px,6vw,88px);
+--ease:cubic-bezier(.2,.75,.25,1);--radius:23px
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:var(--white);color:var(--bg);font-family:var(--sans);overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+body{font-family:var(--sans);background:var(--cream);color:var(--text);overflow-x:clip;min-width:320px;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+a{text-decoration:none;color:inherit}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-img{display:block;width:100%;object-fit:cover}
-::selection{background:var(--caramel);color:var(--bg)}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+img{width:100%;height:100%;display:block;object-fit:cover}
+::selection{background:#d9b38e;color:var(--dark)}
+.topline{height:4px;background:linear-gradient(90deg,#885331,#e0bd96,#885331)}
+.announcement{height:31px;background:var(--dark);color:#e8c9a9;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:500}
 
-.topline{height:3px;background:var(--caramel)}
+/* INTRO DISCLAIMER */
+.consent{position:fixed;inset:0;z-index:1000;background:#1b100df2;display:grid;place-items:center;padding:20px;opacity:1;visibility:visible;transition:opacity .65s var(--ease),visibility .65s}
+.consent.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.consent-card{width:min(100%,510px);background:var(--cream);border-radius:26px;padding:clamp(26px,6vw,45px);box-shadow:0 30px 100px #0007;transform:translateY(20px) scale(.98);transition:transform .65s var(--ease)}
+.consent:not(.hidden) .consent-card{transform:none}
+.consent-kicker{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#a47750;font-weight:800}
+.consent h1{font:600 clamp(34px,7vw,47px)/1.12 var(--serif);margin:15px 0}
+.consent h1 em{color:#a8754b}
+.consent-copy{font-size:12px;line-height:1.9;color:#79685c}
+.consent-notice{background:#f2e6d9;border:1px solid #e7d6c4;padding:17px;border-radius:15px;margin:21px 0}
+.consent-notice strong{display:block;font-size:11px;margin-bottom:7px;color:#563726}
+.consent-notice p{font-size:10px;line-height:1.8;color:#79685c}
+.consent-button{width:100%;border:0;background:var(--dark);color:white;padding:16px;border-radius:13px;font-size:11px;font-weight:700;transition:background .25s,transform .25s}
+.consent-button:hover{background:#65412d;transform:translateY(-2px)}
+.consent-foot{font-size:9px;text-align:center;color:#9a897c;margin-top:15px}
 
-.announcement{
-height:32px;
-background:var(--bg);
-color:#d7c2ad;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:9px;
-letter-spacing:2px;
-text-transform:uppercase;
-}
-
+/* HEADER */
 .header{
-height:78px;
-padding:0 7%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-background:var(--white);
-position:sticky;
-top:0;
-z-index:100;
-border-bottom:1px solid #e8ded2;
+height:76px;padding:0 var(--pad);display:flex;align-items:center;
+justify-content:space-between;position:sticky;top:0;z-index:100;
+background:rgba(255,249,241,.76);
+backdrop-filter:blur(28px) saturate(175%);
+-webkit-backdrop-filter:blur(28px) saturate(175%);
+border-bottom:1px solid rgba(234,220,207,.65);
+box-shadow:0 8px 30px rgba(41,24,17,.045);
+transition:background .3s,border-color .3s
 }
-
-.brand{display:flex;align-items:center;gap:11px}
-.brand-icon{
-width:37px;height:37px;
-border:1px solid var(--caramel);
-display:grid;place-items:center;
-font:25px var(--serif);
-color:#865333;
-}
-.brand-name{font:24px var(--serif);line-height:1}
-.brand-name small{
-display:block;
-font:700 8px var(--sans);
-letter-spacing:3px;
-margin-top:6px;
-color:#966b48;
-}
-
-.nav{display:flex;align-items:center;gap:34px}
-.nav a{
-font-size:10px;
-font-weight:600;
-letter-spacing:1px;
-text-transform:uppercase;
-transition:.25s;
-}
-.nav a:hover{color:#a16d43}
-.nav .nav-cta{
-background:var(--bg);
-color:white;
-padding:14px 22px;
-}
-.nav .nav-cta:hover{background:#68442e;color:white}
-
+.brand{display:flex;align-items:center;flex-shrink:0}
+.brand-name{font:600 25px var(--serif);line-height:1}
+.brand-name small{display:block;font:800 8px var(--sans);letter-spacing:2.8px;color:#9b704d;margin-top:6px}
+.nav{display:flex;align-items:center;gap:clamp(17px,3vw,35px)}
+.nav a{font-size:11px;font-weight:700;color:#604b3d;transition:color .2s}
+.nav a:hover{color:#b27b4d}
+.nav .nav-cta{background:var(--dark);color:white;padding:13px 20px;border-radius:12px}
+.nav .nav-cta:hover{background:#67422d;color:white}
 .menu-toggle{
-display:none;
-border:0;background:none;
-font-size:23px;
+display:none;border:1px solid #eadccf;background:#fff9f1a8;
+font-size:21px;color:var(--dark);width:43px;height:43px;
+border-radius:14px;align-items:center;justify-content:center;
+backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
 }
 
-.hero{
-position:relative;
-min-height:700px;
-height:calc(88svh - 113px);
-max-height:850px;
-background:var(--bg);
-color:white;
-overflow:hidden;
-display:flex;
-align-items:center;
-}
+/* HERO */
+.hero{position:relative;min-height:min(780px,calc(100svh - 110px));background:var(--dark);color:white;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-copy{padding:clamp(55px,9vw,120px) 4vw clamp(65px,8vw,100px) var(--pad);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#bd936b;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.eyebrow:before{content:"";width:23px;height:2px;background:currentColor;border-radius:5px}
+.hero h1{font:600 clamp(55px,7vw,91px)/1.05 var(--serif);letter-spacing:-2.8px;margin:26px 0 22px;animation:rise .9s .15s both}
+.hero h1 em{color:#d7ad81;font-weight:500}
+.hero-copy>p{max-width:410px;font-size:13px;line-height:1.95;color:#d2c1b4;animation:rise .9s .3s both}
+.hero-buttons{display:flex;align-items:center;gap:12px;margin-top:32px;flex-wrap:wrap;animation:rise .9s .45s both}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:0 22px;border-radius:13px;font-size:10px;font-weight:800;letter-spacing:.4px;border:1px solid transparent;transition:transform .3s var(--ease),background .3s,border-color .3s}
+.button:hover{transform:translateY(-3px)}
+.button-primary{background:#d5a779;color:#29180f}
+.button-primary:hover{background:#e8c49e}
+.button-outline{border-color:#8d705a;color:#f5e4d2}
+.button-outline:hover{background:#ffffff13}
+.hero-photo{position:relative;overflow:hidden;min-height:560px;border-radius:0 0 0 100px}
+.hero-photo img{position:absolute;inset:0;animation:photoReveal 1.5s var(--ease) both}
+.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark),transparent 25%),linear-gradient(0deg,#1e100b4a,transparent 55%)}
+.hero-note{position:absolute;z-index:2;right:9%;bottom:9%;width:118px;height:118px;border-radius:50%;border:1px solid #ffffff8a;display:grid;place-items:center;text-align:center;color:white;background:#29180f70;backdrop-filter:blur(10px);font:italic 15px/1.5 var(--serif)}
+.hero-bottom{position:absolute;bottom:26px;left:var(--pad);font-size:9px;letter-spacing:2px;color:#b9a18e}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@keyframes photoReveal{from{opacity:.3;transform:scale(1.1)}to{opacity:1;transform:scale(1)}}
 
-.hero-image{
-position:absolute;
-inset:0;
-background:
-linear-gradient(90deg,rgba(27,15,10,.96) 0%,rgba(27,15,10,.82) 36%,rgba(27,15,10,.16) 100%),
-url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=2200&q=90') center/cover;
-transform:scale(1.08);
-animation:heroImage 1.7s cubic-bezier(.2,.7,.2,1) forwards;
-}
-
-@keyframes heroImage{to{transform:scale(1)}}
-
-.hero-content{
-position:relative;
-z-index:2;
-padding:70px 10%;
-max-width:900px;
-}
-
-.hero-label{
-display:flex;
-align-items:center;
-gap:13px;
-color:var(--caramel);
-font-size:10px;
-font-weight:600;
-letter-spacing:3px;
-text-transform:uppercase;
-}
-
-.hero-label:before{
-content:"";
-width:32px;
-height:1px;
-background:var(--caramel);
-}
-
-.hero h1{
-font:400 clamp(65px,8vw,112px)/1.02 var(--serif);
-margin:35px 0 25px;
-letter-spacing:-2px;
-animation:contentIn 1s .15s both;
-}
-
-.hero h1 em{color:#d4ad83;font-weight:400}
-
-.hero-description{
-max-width:390px;
-font-size:13px;
-line-height:2;
-color:#d6c6b7;
-animation:contentIn 1s .3s both;
-}
-
-.hero-buttons{
-display:flex;
-align-items:center;
-gap:25px;
-margin-top:36px;
-animation:contentIn 1s .45s both;
-}
-
-.button{
-height:52px;
-padding:0 27px;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-font-size:10px;
-font-weight:700;
-letter-spacing:1.3px;
-text-transform:uppercase;
-transition:.3s;
-border:1px solid transparent;
-}
-
-.button-primary{
-background:var(--caramel);
-color:#21140f;
-}
-.button-primary:hover{
-background:#e4c29d;
-transform:translateY(-3px);
-}
-
-.button-text{
-color:white;
-border-bottom:1px solid #a78b71;
-height:auto;
-padding:12px 0;
-}
-
-.button-text:hover{color:var(--caramel)}
-
-@keyframes contentIn{
-from{opacity:0;transform:translateY(22px)}
-to{opacity:1;transform:translateY(0)}
-}
-
-.hero-index{
-position:absolute;
-right:7%;
-bottom:35px;
-color:#e2c9ad;
-font:italic 17px var(--serif);
-}
-
-.hero-bottom{
-position:absolute;
-left:7%;
-bottom:35px;
-color:#bba995;
-font-size:9px;
-letter-spacing:2px;
-text-transform:uppercase;
-}
+/* SHARED SECTIONS */
+.section{padding:clamp(75px,9vw,112px) var(--pad)}
+.section-heading{text-align:center;margin-bottom:42px}
+.section-heading .eyebrow{justify-content:center}
+.heading{font:600 clamp(38px,5vw,59px)/1.15 var(--serif);letter-spacing:-1.5px;margin-top:15px}
+.heading em{color:#a8754b}
+.section-description{font-size:12px;line-height:1.9;color:var(--muted);max-width:490px;margin:13px auto 0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
 
 /* INTRO */
+.intro{background:var(--soft);padding-top:72px;padding-bottom:72px}
+.intro-grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:clamp(30px,6vw,85px);max-width:1180px;margin:auto}
+.intro-image{height:365px;position:relative;overflow:hidden;border-radius:24px 75px 24px 24px}
+.intro-image img{transition:transform 1s var(--ease)}
+.intro-image:hover img{transform:scale(1.045)}
+.image-label{position:absolute;bottom:15px;left:15px;background:#fffaf1ed;padding:11px 15px;border-radius:11px;font:italic 13px var(--serif)}
+.intro-copy h2{font:600 clamp(36px,4.3vw,54px)/1.12 var(--serif);margin:15px 0}
+.intro-copy h2 em{color:#a8754b}
+.intro-copy p{font-size:12px;line-height:1.9;color:#79685b;margin-top:12px;max-width:470px}
+.signature{font:italic 19px var(--serif);color:#a77750;margin-top:18px}
 
-.intro{
-padding:110px 8%;
-background:var(--cream);
-text-align:center;
-}
-
-.eyebrow{
-color:#936c4b;
-font-size:9px;
-font-weight:700;
-letter-spacing:3px;
-text-transform:uppercase;
-}
-
-.heading{
-font:400 clamp(38px,5vw,62px)/1.2 var(--serif);
-letter-spacing:-1px;
-}
-
-.heading em{color:#95633e}
-
-.intro .heading{margin:20px 0}
-
-.intro p{
-max-width:560px;
-margin:auto;
-font-size:12px;
-line-height:2;
-color:#827267;
-}
-
-/* CATEGORIES */
-
-.categories{
-padding:95px 7%;
-background:var(--white);
-}
-
-.section-head{
-display:flex;
-align-items:end;
-justify-content:space-between;
-gap:20px;
-margin-bottom:35px;
-}
-
-.section-head .heading{margin-top:12px}
-
-.section-link{
-font-size:10px;
-font-weight:700;
-letter-spacing:1px;
-text-transform:uppercase;
-border-bottom:1px solid var(--caramel);
-padding-bottom:8px;
-white-space:nowrap;
-}
-
-.category-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:16px;
-}
-
-.category{
-position:relative;
-height:390px;
-overflow:hidden;
-background:var(--bg);
-color:white;
-}
-
-.category img{
-height:100%;
-transition:transform .8s cubic-bezier(.2,.7,.2,1);
-}
-
+/* OCCASIONS */
+.categories{background:var(--cream)}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.category{height:365px;position:relative;overflow:hidden;border-radius:22px;color:white;background:var(--brown)}
+.category img{transition:transform .9s var(--ease)}
 .category:hover img{transform:scale(1.07)}
-
-.category:after{
-content:"";
-position:absolute;
-inset:0;
-background:linear-gradient(transparent 35%,rgba(24,13,9,.82));
-}
-
-.category-content{
-position:absolute;
-z-index:2;
-bottom:26px;
-left:25px;
-}
-
-.category-content small{
-font-size:9px;
-letter-spacing:2px;
-text-transform:uppercase;
-color:#e0bb94;
-}
-
-.category-content h3{
-font:30px var(--serif);
-margin-top:7px;
-}
-
-.category-content p{
-font-size:10px;
-color:#e2d2c3;
-margin-top:7px;
-}
+.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1b100be8,transparent 68%)}
+.category-content{position:absolute;z-index:2;bottom:24px;left:23px;right:18px}
+.category-content small{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:#e6bd94}
+.category-content h3{font:600 29px var(--serif);margin:8px 0}
+.category-content p{font-size:10px;color:#eadbcd}
 
 /* PRODUCTS */
-
-.products-section{
-background:var(--bg);
-color:white;
-padding:105px 7%;
-}
-
+.products-section{background:var(--dark);color:white}
 .products-section .heading{color:white}
-.products-section .eyebrow{color:var(--caramel)}
+.products-section .section-description{color:#b9a697}
+.product-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:34px}
+.product-tab{border:1px solid #765643;background:transparent;color:#d5c1b0;border-radius:30px;padding:11px 19px;font-size:10px;transition:.25s}
+.product-tab.active,.product-tab:hover{background:#d3a574;color:#281710;border-color:#d3a574}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.product{min-width:0;background:#38231a;border-radius:19px;overflow:hidden;transition:transform .4s var(--ease),background .3s,box-shadow .4s}
+.product:hover{transform:translateY(-6px);background:#432b20;box-shadow:0 18px 35px #0002}
+.product-image{height:270px;position:relative;overflow:hidden}
+.product-image img{transition:transform .8s var(--ease)}
+.product:hover .product-image img{transform:scale(1.06)}
+.product-number{position:absolute;top:13px;left:13px;padding:8px 11px;background:#281710d9;border-radius:20px;color:#f1c99e;font-size:9px}
+.product-info{padding:18px}
+.product-title{font:600 21px var(--serif)}
+.product-description{font-size:10px;line-height:1.8;color:#bba99b;margin-top:7px;min-height:36px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #ffffff1b;margin-top:15px;padding-top:13px}
+.product-price{font:600 22px var(--serif);color:#e2b88e}
+.product-unit{font-size:9px;color:#b8a293;margin-top:3px}
+.order-button{border:1px solid #9c7858;background:transparent;color:#e9c49f;padding:10px 13px;border-radius:10px;font-size:9px;font-weight:800;transition:.2s}
+.order-button:hover{background:#d3a574;color:#281710}
 
-.product-header{
-display:flex;
-justify-content:space-between;
-align-items:end;
-gap:25px;
-margin-bottom:35px;
-}
+/* CUSTOM CAKE */
+.custom{display:grid;grid-template-columns:1fr 1fr;background:#f1e5d8}
+.custom-image{min-height:500px;overflow:hidden;border-radius:0 65px 65px 0}
+.custom-image img{height:100%;transition:transform .9s var(--ease)}
+.custom-image:hover img{transform:scale(1.04)}
+.custom-copy{padding:clamp(45px,7vw,90px);display:flex;flex-direction:column;justify-content:center}
+.custom-copy h2{font:600 clamp(39px,5vw,58px)/1.1 var(--serif);margin-top:17px}
+.custom-copy h2 em{color:#a8754b}
+.custom-copy p{font-size:12px;line-height:1.9;color:#79685b;margin:18px 0 25px;max-width:410px}
+.custom-copy .button{align-self:flex-start}
 
-.product-tabs{
-display:flex;
-gap:23px;
-flex-wrap:wrap;
-}
-
-.product-tab{
-background:none;
-border:0;
-border-bottom:1px solid transparent;
-color:#b6a392;
-font-size:10px;
-letter-spacing:1px;
-padding:12px 0;
-transition:.25s;
-}
-
-.product-tab.active{
-color:var(--caramel);
-border-color:var(--caramel);
-}
-
-.product-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:23px;
-}
-
-.product{
-min-width:0;
-}
-
-.product-image{
-height:310px;
-overflow:hidden;
-position:relative;
-background:#362319;
-}
-
-.product-image img{
-height:100%;
-transition:transform .7s;
-}
-
-.product:hover .product-image img{
-transform:scale(1.055);
-}
-
-.product-number{
-position:absolute;
-left:15px;
-top:15px;
-font-size:9px;
-letter-spacing:2px;
-background:#21140fbd;
-padding:9px 12px;
-color:#e3c19e;
-}
-
-.product-info{
-padding:20px 0 0;
-}
-
-.product-title{
-font:24px var(--serif);
-}
-
-.product-description{
-color:#a99889;
-font-size:10px;
-line-height:1.8;
-margin-top:7px;
-min-height:35px;
-}
-
-.product-bottom{
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-top:1px solid var(--line);
-margin-top:17px;
-padding-top:16px;
-}
-
-.product-price{
-font:24px var(--serif);
-color:#e0b88d;
-}
-
-.product-unit{
-display:block;
-font:9px var(--sans);
-color:#a18e7d;
-margin-top:3px;
-}
-
-.order-button{
-border:1px solid #876746;
-background:transparent;
-color:#e2c09b;
-padding:12px 16px;
-font-size:9px;
-font-weight:700;
-letter-spacing:1px;
-text-transform:uppercase;
-transition:.25s;
-}
-
-.order-button:hover{
-background:var(--caramel);
-border-color:var(--caramel);
-color:var(--bg);
-}
-
-/* FEATURED CUSTOM */
-
-.custom{
-display:grid;
-grid-template-columns:1fr 1fr;
-min-height:630px;
-background:#efe4d7;
-}
-
-.custom-image{
-background:url('https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1200&q=90') center/cover;
-}
-
-.custom-content{
-padding:90px 12%;
-display:flex;
-flex-direction:column;
-justify-content:center;
-}
-
-.custom-content .heading{margin-top:18px}
-
-.custom-content p{
-font-size:12px;
-line-height:2;
-color:#7e6d5e;
-margin:20px 0 30px;
-max-width:420px;
-}
-
-.custom-content .button{
-align-self:flex-start;
-}
-
-/* VISUAL SECTION */
-
-.visual{
-background:var(--bg2);
-color:white;
-padding:95px 7%;
-}
-
-.visual-head{
-text-align:center;
-margin-bottom:45px;
-}
-
-.visual-head .heading{margin-top:14px}
-
-.visual-grid{
-display:grid;
-grid-template-columns:1.2fr .8fr .8fr;
-grid-template-rows:230px 230px;
-gap:12px;
-}
-
-.visual-grid div{overflow:hidden}
-.visual-grid img{
-height:100%;
-transition:transform .7s;
-}
-.visual-grid div:hover img{transform:scale(1.06)}
-.visual-grid div:first-child{grid-row:span 2}
+/* GALLERY */
+.gallery{background:#fffaf3;padding-top:72px;padding-bottom:72px}
+.gallery .section-heading{margin-bottom:30px}
+.gallery-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:175px 175px;gap:12px}
+.gallery-item{overflow:hidden;border-radius:17px;min-width:0;min-height:0}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item img{transition:transform .8s var(--ease)}
+.gallery-item:hover img{transform:scale(1.06)}
 
 /* ORDER */
-
-.order{
-padding:100px 8%;
-background:var(--cream);
-}
-
-.order-wrap{
-max-width:800px;
-margin:auto;
-}
-
-.order-head{text-align:center;margin-bottom:40px}
-.order-head .heading{margin:15px 0}
-
-.order-head p{
-font-size:12px;
-color:#827267;
-line-height:1.8;
-}
-
-.form-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:17px;
-}
-
-.field{
-display:flex;
-flex-direction:column;
-gap:8px;
-}
-
+.order{background:var(--soft)}
+.order-wrap{max-width:790px;margin:auto}
+.order-form{background:#fffdf9;border:1px solid #eee2d5;border-radius:23px;padding:clamp(23px,5vw,43px);box-shadow:0 16px 55px #563b2410}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .field.full{grid-column:span 2}
+.field label{font-size:10px;font-weight:800;color:#695548}
+.field input,.field select,.field textarea{width:100%;height:49px;border:1px solid #e5d8ca;background:#fffaf4;padding:0 13px;border-radius:11px;outline:none;font-size:16px;color:var(--text);min-width:0}
+.field textarea{height:105px;padding-top:13px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#b48458;box-shadow:0 0 0 3px #c996641c}
+.form-submit{grid-column:span 2;width:100%;border:0;margin-top:8px}
 
-.field label{
-font-size:10px;
-font-weight:700;
-letter-spacing:.5px;
-}
-
-.field input,.field select,.field textarea{
-width:100%;
-height:49px;
-border:1px solid #ded0c0;
-background:var(--white);
-padding:0 14px;
-outline:none;
-font-size:12px;
-color:var(--bg);
-border-radius:0;
-}
-
-.field textarea{
-height:100px;
-padding-top:14px;
-resize:vertical;
-}
-
-.field input:focus,.field select:focus,.field textarea:focus{
-border-color:#a77950;
-}
-
-.form-submit{
-grid-column:span 2;
-border:0;
-width:100%;
-margin-top:7px;
-}
-
-/* LOCATION */
-
-.location{
-padding:95px 8%;
-background:var(--white);
-}
-
-.location-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:1px;
-background:#e7ded3;
-margin-top:40px;
-border:1px solid #e7ded3;
-}
-
-.location-card{
-background:white;
-padding:35px;
-}
-
-.location-card small{
-font-size:9px;
-letter-spacing:2px;
-text-transform:uppercase;
-color:#956b49;
-font-weight:700;
-}
-
-.location-card h3{
-font:30px var(--serif);
-margin:15px 0;
-}
-
-.location-card p{
-font-size:11px;
-line-height:2;
-color:#857469;
-}
-
-.location-actions{
-display:flex;
-gap:25px;
-margin-top:23px;
-}
-
-.location-actions a{
-font-size:10px;
-font-weight:700;
-text-transform:uppercase;
-letter-spacing:.8px;
-color:#95633e;
-border-bottom:1px solid #c6a27d;
-padding-bottom:5px;
-}
+/* BRANCHES */
+.location{background:var(--cream)}
+.branch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:36px}
+.location-card{background:white;border:1px solid var(--line);border-radius:19px;padding:25px;transition:transform .35s var(--ease),box-shadow .35s}
+.location-card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #563b2410}
+.location-card small{font-size:9px;letter-spacing:1.7px;text-transform:uppercase;color:#a2734b;font-weight:800}
+.location-card h3{font:600 27px var(--serif);margin:10px 0}
+.location-card p{font-size:11px;line-height:1.9;color:#817064}
+.location-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.location-actions a{padding:11px 14px;border:1px solid #e5d6c6;border-radius:10px;font-size:9px;font-weight:800;color:#8d603e;transition:.2s}
+.location-actions a:hover{background:var(--dark);color:white;border-color:var(--dark)}
+.branch-note{font-size:10px;color:#948276;text-align:center;margin-top:18px;line-height:1.8}
 
 /* FOOTER */
-
-.footer{
-background:#180e0a;
-color:white;
-padding:65px 8% 25px;
-}
-
-.footer-top{
-display:grid;
-grid-template-columns:2fr 1fr 1fr;
-gap:55px;
-padding-bottom:50px;
-}
-
-.footer-brand p{
-max-width:330px;
-font-size:11px;
-color:#a99687;
-line-height:2;
-margin-top:20px;
-}
-
-.footer-column h4{
-font-size:9px;
-letter-spacing:2px;
-color:var(--caramel);
-margin-bottom:20px;
-}
-
-.footer-column a{
-display:block;
-font-size:11px;
-color:#c1b0a2;
-margin:13px 0;
-transition:.2s;
-}
-
+.footer{background:#1d100b;color:white;padding:60px var(--pad) 25px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:45px;padding-bottom:40px}
+.footer-brand p{max-width:350px;font-size:11px;color:#b5a293;line-height:2;margin-top:17px}
+.footer-column h4{font-size:9px;letter-spacing:1.8px;color:#d2a779;margin-bottom:17px}
+.footer-column a{display:block;font-size:11px;color:#c9b9ac;margin:12px 0;transition:color .2s}
 .footer-column a:hover{color:white}
+.footer-bottom{border-top:1px solid #49352a;padding-top:21px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:9px;color:#a18d7d;line-height:1.8}
+.disclaimer{width:100%;max-width:950px;color:#b3a090}
 
-.footer-bottom{
-border-top:1px solid #49352a;
-padding-top:23px;
-display:flex;
-justify-content:space-between;
-flex-wrap:wrap;
-gap:12px;
-font-size:9px;
-color:#998576;
-}
+/* FLOATING */
+.watermark{position:fixed;z-index:200;bottom:13px;left:13px;background:#20120df0;color:#fff;border:1px solid #ffffff2b;border-radius:10px;padding:10px 13px;font-size:8px;letter-spacing:1px;pointer-events:none;backdrop-filter:blur(12px);box-shadow:0 5px 20px #0002}
+.watermark span{color:#e3b98d}
+.whatsapp{position:fixed;right:19px;bottom:19px;width:52px;height:52px;border-radius:17px;background:#218b58;color:white;display:grid;place-items:center;font-size:23px;z-index:150;box-shadow:0 6px 24px #0003;transition:transform .3s var(--ease)}
+.whatsapp:hover{transform:translateY(-4px) scale(1.04)}
+.whatsapp svg{width:23px;height:23px;fill:currentColor}
 
-.notice{
-width:100%;
-font-size:9px;
-line-height:1.8;
-color:#857267;
-margin-top:10px;
-}
-
-/* FLOATING WHATSAPP */
-
-.whatsapp{
-position:fixed;
-right:25px;
-bottom:24px;
-width:52px;
-height:52px;
-display:grid;
-place-items:center;
-background:#218b58;
-color:white;
-font-size:22px;
-z-index:110;
-box-shadow:0 5px 20px #0003;
-transition:.25s;
-}
-
-.whatsapp:hover{transform:translateY(-4px)}
-
-/* ANIMATIONS */
-
-.reveal{
-opacity:0;
-transform:translateY(28px);
-transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1);
-}
-
-.reveal.visible{
-opacity:1;
-transform:translateY(0);
-}
-
-.product,.category{transition:transform .4s}
-
+/* RESPONSIVE */
 @media(max-width:900px){
-.header{padding:0 5%}
-.nav{gap:17px}
-.nav a{font-size:9px}
-.product-image{height:260px}
-.custom-content{padding:65px 8%}
+.nav{gap:14px}.nav a{font-size:10px}
+.product-image{height:240px}
+.custom-copy{padding:40px}
 }
-
 @media(max-width:650px){
-.announcement{font-size:8px;letter-spacing:1px}
-.header{height:68px;padding:0 5%}
-.brand-icon{width:34px;height:34px}
-.brand-name{font-size:21px}
-.menu-toggle{display:block}
-
+.announcement{font-size:8px;letter-spacing:.9px}
+.header{
+height:66px;padding:0 18px;
+background:rgba(255,249,241,.78);
+backdrop-filter:blur(25px) saturate(180%);
+-webkit-backdrop-filter:blur(25px) saturate(180%);
+border-bottom:1px solid rgba(234,220,207,.65);
+box-shadow:0 7px 24px rgba(41,24,17,.06)
+}
+.brand-name{font-size:23px}
+.menu-toggle{display:flex}
 .nav{
-display:none;
-position:absolute;
-top:68px;
-left:0;
-width:100%;
-background:var(--white);
-padding:25px 7%;
-flex-direction:column;
-align-items:stretch;
-gap:23px;
-border-bottom:1px solid var(--line);
+display:none;position:absolute;top:calc(100% + 8px);left:12px;right:12px;
+background:rgba(255,250,243,.94);padding:12px 18px 18px;
+flex-direction:column;align-items:stretch;gap:0;
+border:1px solid rgba(234,220,207,.8);border-radius:19px;
+box-shadow:0 18px 45px rgba(36,21,14,.13);
+backdrop-filter:blur(28px) saturate(170%);
+-webkit-backdrop-filter:blur(28px) saturate(170%);
 }
-.nav.open{display:flex}
-.nav a{font-size:11px}
-
-.hero{
-height:760px;
-min-height:0;
-max-height:86svh;
-}
-
-.hero-image{
-background-position:58% center;
-background-image:
-linear-gradient(90deg,rgba(27,15,10,.9),rgba(27,15,10,.52)),
-url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1100&q=85');
-}
-
-.hero-content{padding:35px 7%}
-.hero h1{font-size:65px;margin:28px 0}
-.hero-description{font-size:12px}
-.hero-buttons{gap:20px;flex-wrap:wrap}
-.button{height:49px;padding:0 18px;font-size:9px}
-.hero-index{font-size:12px;right:6%;bottom:20px}
-.hero-bottom{left:6%;bottom:23px;font-size:8px}
-
-.intro{padding:80px 7%}
-
-.categories{padding:75px 6%}
-.section-head{align-items:flex-start;flex-direction:column}
-.category-grid{grid-template-columns:1fr 1fr;gap:10px}
-.category{height:245px}
-.category-content{left:13px;bottom:15px}
-.category-content h3{font-size:22px}
-.category-content p{font-size:9px}
-
-.products-section{padding:75px 6%}
-.product-header{display:block}
-.product-tabs{margin-top:22px;gap:19px}
-.product-grid{grid-template-columns:1fr 1fr;gap:23px 12px}
-.product-image{height:190px}
-.product-title{font-size:18px}
-.product-description{font-size:9px;min-height:50px}
-.product-price{font-size:20px}
+.nav.open{display:flex;animation:menuIn .25s var(--ease) both}
+@keyframes menuIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+.nav a{padding:14px 4px;border-bottom:1px solid #eadccf;font-size:12px}
+.nav .nav-cta{text-align:center;margin-top:12px;border:0;padding:15px}
+.hero{grid-template-columns:1fr;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:0}
+.hero-copy{padding:59px 23px 35px}
+.hero h1{font-size:clamp(56px,13vw,77px);letter-spacing:-2px;margin:22px 0 18px}
+.hero-copy>p{font-size:12px;max-width:340px}
+.hero-buttons{margin-top:24px;gap:9px}
+.button{min-height:47px;padding:0 17px;font-size:9px}
+.hero-photo{min-height:0;height:74vw;max-height:370px;border-radius:65px 0 0 0;margin-left:11%;margin-top:8px}
+.hero-photo:after{background:linear-gradient(0deg,#1e100b35,transparent)}
+.hero-note{width:88px;height:88px;font-size:12px;right:8%;bottom:8%}
+.hero-bottom{display:none}
+.section{padding:70px 21px}
+.heading{font-size:clamp(37px,10vw,49px)}
+.section-heading{margin-bottom:31px}
+.intro{padding-top:59px;padding-bottom:59px}
+.intro-grid{grid-template-columns:1fr;gap:25px}
+.intro-image{height:67vw;max-height:330px;border-radius:20px 65px 20px 20px}
+.intro-copy h2{font-size:42px}
+.category-grid{grid-template-columns:1fr;gap:13px}
+.category{height:85vw;max-height:350px;border-radius:19px}
+.category-content{left:20px;bottom:20px}
+.category-content h3{font-size:27px}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+.product-image{height:55vw;max-height:245px}
+.product{border-radius:15px}
+.product-info{padding:12px}
+.product-title{font-size:16px;line-height:1.3}
+.product-description{font-size:9px;min-height:48px}
+.product-price{font-size:19px}
 .product-unit{font-size:8px}
-.order-button{padding:10px 9px;font-size:8px}
-
+.order-button{padding:9px 9px;font-size:8px;border-radius:8px}
+.product-bottom{gap:5px}
+.product-controls{gap:7px}
+.product-tab{padding:10px 13px;font-size:9px}
 .custom{grid-template-columns:1fr}
-.custom-image{height:330px;min-height:0}
-.custom-content{padding:65px 7%}
-
-.visual{padding:75px 6%}
-.visual-grid{
-grid-template-columns:1fr 1fr;
-grid-template-rows:190px 150px 150px;
-gap:9px;
-}
-.visual-grid div:first-child{grid-row:span 2}
-
-.order{padding:75px 6%}
-.form-grid{grid-template-columns:1fr}
+.custom-image{height:70vw;min-height:0;max-height:340px;border-radius:0 55px 0 0}
+.custom-copy{padding:51px 23px 58px}
+.custom-copy h2{font-size:46px}
+.gallery{padding-top:57px;padding-bottom:57px}
+.gallery .section-heading{margin-bottom:25px}
+.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:38vw 38vw 38vw;gap:9px}
+.gallery-item:first-child{grid-row:span 2}
+.branch-grid{grid-template-columns:1fr;gap:12px}
+.location-card{padding:22px}
+.form-grid{grid-template-columns:1fr;gap:14px}
 .field.full,.form-submit{grid-column:span 1}
-
-.location{padding:75px 6%}
-.location-grid{grid-template-columns:1fr}
-.location-card{padding:27px}
-
-.footer{padding:55px 7% 23px}
-.footer-top{grid-template-columns:1fr 1fr;gap:30px}
+.order-form{padding:21px 16px}
+.footer-top{grid-template-columns:1fr 1fr;gap:25px}
 .footer-brand{grid-column:span 2}
-.whatsapp{width:48px;height:48px;right:15px;bottom:15px}
+.footer{padding:49px 22px 25px}
+.watermark{bottom:9px;left:8px;padding:8px 9px;font-size:7px}
+.whatsapp{right:10px;bottom:10px;width:47px;height:47px;border-radius:15px}
+.consent{padding:14px}
+.consent-card{padding:25px 21px;border-radius:21px}
+.consent h1{font-size:37px}
 }
-
 @media(max-width:370px){
-.hero h1{font-size:56px}
-.product-grid{gap:20px 9px}
-.product-image{height:165px}
-.product-title{font-size:16px}
-.category{height:215px}
+.hero h1{font-size:53px}
+.product-title{font-size:14px}
+.product-info{padding:10px}
+.product-image{height:53vw}
+.order-button{padding:8px 6px;font-size:7px}
 }
-
 @media(prefers-reduced-motion:reduce){
 *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .reveal{opacity:1;transform:none}
@@ -873,390 +317,416 @@ gap:9px;
 </style>
 </head>
 
-<body>
+<body class="locked">
 
+<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+ <div class="consent-card">
+  <div class="consent-kicker">Before you enter · Please read</div>
+  <h1 id="consentTitle">A concept made<br>with <em>creative intent.</em></h1>
+  <p class="consent-copy">You're viewing an independent website concept created and owned by Designs Dynamix as a design demonstration for Occasion Cake Shop Pvt. Ltd.</p>
+  <div class="consent-notice">
+   <strong>Ownership, permission & commercial use</strong>
+   <p>This website, its design, layout, code, animations and creative presentation are owned by Designs Dynamix. It is not the official website of Occasion Cake Shop and has not been authorised, adopted or approved by the business. Occasion Cake Shop has no ownership or licence to use this concept. No commercial use, publication, reproduction, deployment or transfer of this website is permitted without prior written permission from Designs Dynamix. Business names and trademarks remain the property of their respective owners.</p>
+  </div>
+  <button class="consent-button" id="enterButton">Acknowledge & view concept</button>
+  <p class="consent-foot">DESIGNS DYNAMIX · INDEPENDENT CONCEPT PRESENTATION</p>
+ </div>
+</div>
+
+<div class="progress" id="progress"></div>
 <div class="topline"></div>
-<div class="announcement">A little indulgence. A lot of happiness. · Mumbai</div>
+<div class="announcement">Freshly made happiness · Five locations across Mumbai</div>
 
 <header class="header">
-<a href="#home" class="brand">
-<div class="brand-icon">O</div>
-<div class="brand-name">Occasion<small>CAKE SHOP</small></div>
-</a>
-
-<nav class="nav" id="nav">
-<a href="#home">Home</a>
-<a href="#occasions">Occasions</a>
-<a href="#menu">Our Collection</a>
-<a href="#custom">Custom Cakes</a>
-<a href="#location">Find Us</a>
-<a href="#menu" class="nav-cta">Explore Cakes ↗</a>
-</nav>
-
-<button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+ <a href="#home" class="brand" aria-label="Occasion Cake Shop home">
+  <div class="brand-name">Occasion<small>CAKE SHOP PVT. LTD.</small></div>
+ </a>
+ <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+ <nav class="nav" id="nav">
+  <a href="#home">Home</a>
+  <a href="#occasions">Occasions</a>
+  <a href="#menu">Our Cakes</a>
+  <a href="#custom">Custom Cakes</a>
+  <a href="#location">Our Branches</a>
+  <a href="#menu" class="nav-cta">Explore Collection</a>
+ </nav>
 </header>
 
 <main>
-
 <section class="hero" id="home">
-<div class="hero-image"></div>
-<div class="hero-content">
-<div class="hero-label">A taste worth celebrating</div>
-
-<h1>Indulge in<br>something<br><em>beautiful.</em></h1>
-
-<p>Rich chocolate, delightful flavours and beautiful creations. Discover the perfect cake for life's sweetest moments.</p>
-
-<div class="hero-buttons">
-<a href="#menu" class="button button-primary">Explore our cakes ↗</a>
-<a href="#custom" class="button button-text">Create your own &nbsp; →</a>
-</div>
-</div>
-
-<div class="hero-bottom">THE ART OF CELEBRATION</div>
-<div class="hero-index">01 — Made with love.</div>
+ <div class="hero-copy">
+  <div class="eyebrow">A taste worth celebrating</div>
+  <h1>Make every<br>moment a little<br><em>sweeter.</em></h1>
+  <p>Beautiful cakes, delicious flavours and delightful creations. Find something special for birthdays, celebrations and all of life's sweetest moments.</p>
+  <div class="hero-buttons">
+   <a href="#menu" class="button button-primary">Explore our cakes</a>
+   <a href="#custom" class="button button-outline">Create your own</a>
+  </div>
+ </div>
+ <div class="hero-photo">
+  <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1500&q=90" alt="Chocolate celebration cake" fetchpriority="high">
+  <div class="hero-note">Made with<br>love &amp; a little<br>magic</div>
+ </div>
+ <div class="hero-bottom">A LITTLE SWEETNESS GOES A LONG WAY</div>
 </section>
 
-<section class="intro reveal">
-<div class="eyebrow">Welcome to Occasion</div>
-<h2 class="heading">A little sweetness.<br><em>A lifetime of memories.</em></h2>
-<p>Some moments deserve more than ordinary. Discover delightful cakes and beautiful creations made to make every celebration special.</p>
+<section class="section intro">
+ <div class="intro-grid">
+  <div class="intro-image reveal">
+   <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=85" alt="Beautiful dessert with berries" loading="lazy">
+   <div class="image-label">A little moment of happiness.</div>
+  </div>
+  <div class="intro-copy reveal">
+   <div class="eyebrow">Welcome to Occasion</div>
+   <h2>A little sweetness for <em>every story.</em></h2>
+   <p>Some moments deserve something special. From birthday celebrations to thoughtful surprises, discover cakes and treats made to bring people together.</p>
+   <div class="signature">Sweet moments start here.</div>
+  </div>
+ </div>
 </section>
 
-<section class="categories" id="occasions">
-<div class="section-head reveal">
-<div>
-<div class="eyebrow">Find your favourite</div>
-<h2 class="heading">Made for every <em>occasion.</em></h2>
-</div>
-<a href="#menu" class="section-link">View collection ↗</a>
-</div>
-
-<div class="category-grid">
-
-<a href="#custom" class="category reveal">
-<img loading="lazy" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=85" alt="Birthday cake">
-<div class="category-content">
-<small>Celebrate life</small>
-<h3>Birthdays</h3>
-<p>Make their day memorable.</p>
-</div>
-</a>
-
-<a href="#custom" class="category reveal">
-<img loading="lazy" src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=800&q=85" alt="Celebration cake">
-<div class="category-content">
-<small>Made with love</small>
-<h3>Anniversaries</h3>
-<p>Celebrate togetherness.</p>
-</div>
-</a>
-
-<a href="#custom" class="category reveal">
-<img loading="lazy" src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=800&q=85" alt="Designer cake">
-<div class="category-content">
-<small>Something special</small>
-<h3>Custom Cakes</h3>
-<p>Your imagination, our creation.</p>
-</div>
-</a>
-
-</div>
+<section class="section categories" id="occasions">
+ <div class="section-heading reveal">
+  <div class="eyebrow">Made for your moments</div>
+  <h2 class="heading">What's the <em>occasion?</em></h2>
+  <p class="section-description">Big celebrations, little surprises or just because. There's always a reason for cake.</p>
+ </div>
+ <div class="category-grid">
+  <a href="#custom" class="category reveal">
+   <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=85" alt="Birthday cake" loading="lazy">
+   <div class="category-content"><small>Celebrate big</small><h3>Birthdays</h3><p>Make their special day unforgettable.</p></div>
+  </a>
+  <a href="#custom" class="category reveal">
+   <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=900&q=85" alt="Celebration cake" loading="lazy">
+   <div class="category-content"><small>Celebrate together</small><h3>Anniversaries</h3><p>A little sweetness for two.</p></div>
+  </a>
+  <a href="#custom" class="category reveal">
+   <img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=900&q=85" alt="Designer cake" loading="lazy">
+   <div class="category-content"><small>Made personal</small><h3>Custom Cakes</h3><p>Your ideas brought to life.</p></div>
+  </a>
+ </div>
 </section>
 
-<section class="products-section" id="menu">
-
-<div class="product-header reveal">
-<div>
-<div class="eyebrow">The Occasion collection</div>
-<h2 class="heading">A taste of <em>happiness.</em></h2>
-</div>
-
-<div class="product-tabs">
-<button class="product-tab active" onclick="showProducts('cakes',this)">Signature Cakes</button>
-<button class="product-tab" onclick="showProducts('pastries',this)">Pastries</button>
-<button class="product-tab" onclick="showProducts('special',this)">Special</button>
-</div>
-</div>
-
-<div class="product-grid" id="productGrid"></div>
-
+<section class="section products-section" id="menu">
+ <div class="section-heading reveal">
+  <div class="eyebrow">The occasion collection</div>
+  <h2 class="heading">Find your <em>favourite.</em></h2>
+  <p class="section-description">From chocolate-filled classics to little individual treats.</p>
+ </div>
+ <div class="product-controls">
+  <button class="product-tab active" data-category="cakes">Celebration Cakes</button>
+  <button class="product-tab" data-category="pastries">Pastries</button>
+  <button class="product-tab" data-category="special">Special Creations</button>
+ </div>
+ <div class="product-grid" id="productGrid"></div>
+ <p style="font-size:10px;color:#b5a395;line-height:1.8;margin-top:25px">Prices are indicative and subject to confirmation. Product availability, sizes and final prices may vary. Please confirm directly with the relevant branch.</p>
 </section>
 
 <section class="custom" id="custom">
-
-<div class="custom-image"></div>
-
-<div class="custom-content reveal">
-<div class="eyebrow">Made just for you</div>
-
-<h2 class="heading">Your moment.<br><em>Your masterpiece.</em></h2>
-
-<p>Have something special in mind? From personalised photo cakes to beautiful themed creations, tell us what you're imagining and let's make it memorable.</p>
-
-<a href="#order" class="button button-primary">Create your cake ↗</a>
-</div>
-
+ <div class="custom-image">
+  <img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1200&q=90" alt="Custom celebration cake" loading="lazy">
+ </div>
+ <div class="custom-copy reveal">
+  <div class="eyebrow">Dream it. Cake it.</div>
+  <h2>Your idea.<br><em>Your special cake.</em></h2>
+  <p>Got a theme in mind? A photo cake, a favourite character or a design made just for someone special? Share your idea and start planning your celebration.</p>
+  <a href="#order" class="button button-primary">Plan your custom cake</a>
+ </div>
 </section>
 
-<section class="visual">
-<div class="visual-head reveal">
-<div class="eyebrow">A feast for the senses</div>
-<h2 class="heading">Simply <em>irresistible.</em></h2>
-</div>
-
-<div class="visual-grid">
-<div><img loading="lazy" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85" alt="Chocolate cake"></div>
-<div><img loading="lazy" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=85" alt="Dessert"></div>
-<div><img loading="lazy" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=85" alt="Donuts"></div>
-<div><img loading="lazy" src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=85" alt="Chocolate dessert"></div>
-<div><img loading="lazy" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=85" alt="Celebration cake"></div>
-</div>
+<section class="section gallery">
+ <div class="section-heading reveal">
+  <div class="eyebrow">A little eye candy</div>
+  <h2 class="heading">Too sweet to <em>scroll past.</em></h2>
+  <p class="section-description">Sweet moments, beautifully made.</p>
+ </div>
+ <div class="gallery-grid reveal">
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Chocolate cake" loading="lazy"></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=85" alt="Dessert" loading="lazy"></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=85" alt="Sweet treats" loading="lazy"></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=85" alt="Chocolate dessert" loading="lazy"></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=800&q=85" alt="Celebration cake" loading="lazy"></div>
+ </div>
 </section>
 
-<section class="order" id="order">
-<div class="order-wrap">
-
-<div class="order-head reveal">
-<div class="eyebrow">Let's make it special</div>
-<h2 class="heading">Let's create your <em>cake.</em></h2>
-<p>Share your requirements and connect directly with our team on WhatsApp.</p>
-</div>
-
-<form class="form-grid" id="cakeForm">
-
-<div class="field">
-<label>Your Name</label>
-<input name="name" required placeholder="Enter your name">
-</div>
-
-<div class="field">
-<label>Phone Number</label>
-<input name="phone" required type="tel" placeholder="Your mobile number">
-</div>
-
-<div class="field">
-<label>Occasion</label>
-<select name="occasion">
-<option>Birthday</option>
-<option>Anniversary</option>
-<option>Wedding</option>
-<option>Other celebration</option>
-</select>
-</div>
-
-<div class="field">
-<label>Weight</label>
-<select name="weight">
-<option>500g</option>
-<option>1kg</option>
-<option>2kg</option>
-<option>3kg+</option>
-</select>
-</div>
-
-<div class="field">
-<label>Flavour</label>
-<input name="flavour" placeholder="Chocolate, Strawberry...">
-</div>
-
-<div class="field">
-<label>Egg Preference</label>
-<select name="egg">
-<option>Eggless</option>
-<option>With Egg</option>
-<option>No Preference</option>
-</select>
-</div>
-
-<div class="field full">
-<label>Required Date</label>
-<input name="date" type="date" required>
-</div>
-
-<div class="field full">
-<label>Your Requirements</label>
-<textarea name="details" placeholder="Describe your cake design or any special requirements..."></textarea>
-</div>
-
-<button class="button button-primary form-submit" type="submit">Send enquiry on WhatsApp ↗</button>
-
-</form>
-</div>
+<section class="section order" id="order">
+ <div class="order-wrap">
+  <div class="section-heading reveal">
+   <div class="eyebrow">Let's make something special</div>
+   <h2 class="heading">Tell us about your <em>cake.</em></h2>
+   <p class="section-description">Share your idea and we'll help you take the next step on WhatsApp.</p>
+  </div>
+  <form class="order-form reveal" id="cakeForm">
+   <div class="form-grid">
+    <div class="field"><label for="name">Your name</label><input id="name" name="name" required maxlength="60" placeholder="Enter your name"></div>
+    <div class="field"><label for="occasion">Occasion</label><select id="occasion" name="occasion"><option>Birthday</option><option>Anniversary</option><option>Wedding</option><option>Surprise</option><option>Other</option></select></div>
+    <div class="field"><label for="weight">Cake size</label><select id="weight" name="weight"><option>500g</option><option>1kg</option><option>2kg</option><option>3kg+</option></select></div>
+    <div class="field"><label for="flavour">Preferred flavour</label><input id="flavour" name="flavour" placeholder="Chocolate, strawberry..."></div>
+    <div class="field full"><label for="date">Required date</label><input id="date" name="date" type="date" required></div>
+    <div class="field full"><label for="details">Tell us your idea</label><textarea id="details" name="details" placeholder="Describe your design or special requirements..."></textarea></div>
+    <button class="button button-primary form-submit" type="submit">Continue on WhatsApp</button>
+   </div>
+  </form>
+ </div>
 </section>
 
-<section class="location" id="location">
-
-<div class="section-head reveal">
-<div>
-<div class="eyebrow">Visit Occasion</div>
-<h2 class="heading">Find us <em>near you.</em></h2>
-</div>
-</div>
-
-<div class="location-grid">
-
-<div class="location-card reveal">
-<small>Featured outlet</small>
-<h3>Kandivali East</h3>
-<p>Shop No. 2, Opposite Sports Authority of India Ground, Sambhaji Nagar, Shiv Sagar, Kandivali East, Mumbai, Maharashtra 400101.</p>
-<p style="margin-top:12px">Daily · 10:30 AM – 11:45 PM</p>
-
-<div class="location-actions">
-<a href="https://www.google.com/maps/search/?api=1&query=Occasion+Cake+Shop+Sambhaji+Nagar+Kandivali+East+Mumbai" target="_blank">Get directions ↗</a>
-<a href="tel:+919372430351">Call us ↗</a>
-</div>
-</div>
-
-<div class="location-card reveal">
-<small>Another outlet</small>
-<h3>Thakur Complex</h3>
-<p>Thakur Complex, Kandivali East, Mumbai, Maharashtra.</p>
-<p style="margin-top:12px">Contact the store for current timings and availability.</p>
-
-<div class="location-actions">
-<a href="https://www.google.com/maps/search/?api=1&query=Occasion+Cake+Shop+Thakur+Complex+Mumbai" target="_blank">Get directions ↗</a>
-<a href="tel:+919372430351">Call us ↗</a>
-</div>
-</div>
-
-</div>
+<section class="section location" id="location">
+ <div class="section-heading reveal">
+  <div class="eyebrow">Five locations across Mumbai</div>
+  <h2 class="heading">Find your <em>nearest Occasion.</em></h2>
+  <p class="section-description">Explore the branches listed on Occasion Cake Shop's official Instagram profile. Contact your preferred outlet for directions, timings and availability.</p>
+ </div>
+ <div class="branch-grid">
+  <article class="location-card reveal">
+   <small>Branch 01 · Kandivali East</small>
+   <h3>Kandivali</h3>
+   <p>Sambhaji Nagar, Kandivali East, Mumbai, Maharashtra.</p>
+   <div class="location-actions">
+    <a href="https://www.google.com/maps/search/?api=1&query=Occasion+Cake+Shop+Kandivali+East+Mumbai" target="_blank" rel="noopener">Google Maps</a>
+    <a href="tel:+919869631506">Call 98696 31506</a>
+   </div>
+  </article>
+  <article class="location-card reveal">
+   <small>Branch 02 · Thakur Complex</small>
+   <h3>Thakur Complex</h3>
+   <p>Thakur Complex, Kandivali East, Mumbai.</p>
+   <div class="location-actions">
+    <a href="https://www.google.com/maps/search/?api=1&query=Occasion+Cake+Shop+Thakur+Complex+Mumbai" target="_blank" rel="noopener">Google Maps</a>
+    <a href="tel:+919769331608">Call 97693 31608</a>
+   </div>
+  </article>
+  <article class="location-card reveal">
+   <small>Branch 03 · Charkop</small>
+   <h3>Charkop</h3>
+   <p>Charkop, Mumbai, Maharashtra.</p>
+   <div class="location-actions">
+    <a href="https://www.google.com/maps/search/?api=1&query=Occasion+Cake+Shop+Charkop+Mumbai" target="_blank" rel="noopener">Google Maps</a>
+    <a href="tel:+919867104352">Call 98671 04352</a>
+   </div>
+  </article>
+  <article class="location-card reveal">
+   <small>Branch 04 · Dahisar</small>
+   <h3>Dahisar</h3>
+   <p>Dahisar, Mumbai, Maharashtra.</p>
+   <div class="location-actions">
+    <a href="https://www.google.com/maps/search/?api=1&query=Occasion+Cake+Shop+Dahisar+Mumbai" target="_blank" rel="noopener">Google Maps</a>
+    <a href="tel:+919004003053">Call 90040 03053</a>
+   </div>
+  </article>
+  <article class="location-card reveal">
+   <small>Branch 05 · Santacruz</small>
+   <h3>Santacruz</h3>
+   <p>Santacruz, Mumbai, Maharashtra.</p>
+   <div class="location-actions">
+    <a href="https://www.google.com/maps/search/?api=1&query=Occasion+Cake+Shop+Santacruz+Mumbai" target="_blank" rel="noopener">Google Maps</a>
+    <a href="tel:+919167390339">Call 91673 90339</a>
+   </div>
+  </article>
+  <article class="location-card reveal">
+   <small>Social · Official profile</small>
+   <h3>Stay connected.</h3>
+   <p>Follow Occasion Cake Shop's main Instagram profile for updates and more information.</p>
+   <div class="location-actions">
+    <a href="https://www.instagram.com/occasioncakeshop.official/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.instagram.com/occasion_kandivalieast/" target="_blank" rel="noopener">Kandivali Instagram</a>
+   </div>
+  </article>
+ </div>
+ <p class="branch-note">Branch addresses, contact numbers, opening hours and map pins should be verified with the business before any official launch.</p>
 </section>
-
 </main>
 
 <footer class="footer">
-
-<div class="footer-top">
-
-<div class="footer-brand">
-<div class="brand">
-<div class="brand-icon" style="color:var(--caramel)">O</div>
-<div class="brand-name">Occasion<small style="color:var(--caramel)">CAKE SHOP</small></div>
-</div>
-<p>Beautiful cakes, delightful flavours and unforgettable celebrations. Because every moment deserves something special.</p>
-</div>
-
-<div class="footer-column">
-<h4>Discover</h4>
-<a href="#home">Home</a>
-<a href="#occasions">Occasions</a>
-<a href="#menu">Our Collection</a>
-<a href="#custom">Custom Cakes</a>
-</div>
-
-<div class="footer-column">
-<h4>Connect</h4>
-<a href="tel:+919372430351">+91 93724 30351</a>
-<a href="https://www.instagram.com/occasion_kandivalieast/" target="_blank">Instagram ↗</a>
-<a href="https://wa.me/919372430351" target="_blank">WhatsApp ↗</a>
-</div>
-
-</div>
-
-<div class="footer-bottom">
-<span>© 2026 Occasion Cake Shop · Concept Design</span>
-<span>Made for life's sweetest moments.</span>
-
-<p class="notice">
-Independent conceptual website currently owned and presented by Designs Dynamix. This is a design demonstration and is not the official website of Occasion Cake Shop. All trademarks belong to their respective owners. Product photographs are illustrative. Prices and business information are subject to confirmation.
-</p>
-</div>
-
+ <div class="footer-top">
+  <div class="footer-brand">
+   <div class="brand"><div class="brand-name" style="color:white">Occasion<small>CAKE SHOP PVT. LTD.</small></div></div>
+   <p>Delicious cakes, delightful flavours and beautiful creations for life's sweetest moments.</p>
+  </div>
+  <div class="footer-column">
+   <h4>EXPLORE</h4>
+   <a href="#home">Home</a><a href="#occasions">Occasions</a><a href="#menu">Our Cakes</a><a href="#custom">Custom Cakes</a>
+  </div>
+  <div class="footer-column">
+   <h4>CONNECT</h4>
+   <a href="https://www.instagram.com/occasioncakeshop.official/" target="_blank" rel="noopener">Official Instagram</a>
+   <a href="https://www.instagram.com/occasion_kandivalieast/" target="_blank" rel="noopener">Kandivali Instagram</a>
+   <a href="#location">All five branches</a>
+  </div>
+ </div>
+ <div class="footer-bottom">
+  <span>© <span id="year"></span> Occasion Cake Shop · Independent concept</span>
+  <span>Concept created by Designs Dynamix.</span>
+  <p class="disclaimer"><strong>Concept disclaimer:</strong> This independent conceptual website is owned and presented by Designs Dynamix. It is not the official website of Occasion Cake Shop Pvt. Ltd. and has not been authorised, approved, adopted or commissioned by the business. Occasion Cake Shop does not currently own or operate this website. The design, layout, code, animations and creative presentation remain the property of Designs Dynamix. Commercial use, reproduction, deployment, publication or transfer of this concept requires prior written permission from Designs Dynamix. Business names and trademarks belong to their respective owners. Images are illustrative. Prices, branch details and availability are subject to confirmation.</p>
+ </div>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/919372430351?text=Hello%20Occasion%20Cake%20Shop!" target="_blank" aria-label="WhatsApp">◉</a>
+<div class="watermark">INDEPENDENT CONCEPT · <span>DESIGNS DYNAMIX</span></div>
+
+<a class="whatsapp" href="https://wa.me/919372430351?text=Hello%20Occasion%20Cake%20Shop!" target="_blank" rel="noopener" aria-label="WhatsApp enquiry">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.87 9.87 0 0 0-8.49 14.91L2 22l5.25-1.38A9.94 9.94 0 1 0 12.04 2Zm0 18.16a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.97 3.85Zm4.5-6.14c-.25-.13-1.47-.73-1.7-.81-.23-.09-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.24-.75-.66-1.25-1.47-1.4-1.72-.15-.25-.02-.39.11-.52.11-.11.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.57-1.37-.78-1.88-.2-.49-.41-.42-.57-.43h-.49c-.17 0-.45.06-.68.32-.23.25-.89.87-.89 2.12s.91 2.46 1.04 2.63c.13.17 1.79 2.73 4.33 3.83.6.26 1.07.41 1.43.52.6.19 1.15.16 1.59.1.48-.07 1.47-.6 1.68-1.19.21-.58.21-1.08.15-1.19-.06-.1-.23-.17-.49-.3Z"/></svg>
+</a>
 
 <script>
 const PHONE="919372430351";
 
 const catalogue={
 cakes:[
-["Strawberry Cake",300,"A delightful strawberry-flavoured celebration cake.","photo-1563729784474-d77dbb933a9e"],
-["Chocolate Butterscotch",350,"Chocolate goodness meets delicious butterscotch.","photo-1578985545062-69928b1d9587"],
+["Strawberry Cake",300,"A delightful strawberry-flavoured celebration cake.","photo-1464349095431-e9a21285b5f3"],
+["Chocolate Butterscotch Cake",350,"Chocolate goodness with delicious butterscotch.","photo-1578985545062-69928b1d9587"],
 ["Dark & White Cake",350,"A beautiful combination of dark and white chocolate.","photo-1602351447937-745cb720612f"],
-["Swiss Choco Chips",380,"Rich chocolate with irresistible crunchy chips.","photo-1571115177098-24ec42ed204d"],
-["Crunchy Choco Chips",380,"Chocolate and crunch in every bite.","photo-1558301211-0d8c8ddee6ec"],
-["Chocolate Celebration Cake",380,"A chocolate-inspired celebration favourite.","photo-1464349095431-e9a21285b5f3"]
+["Swiss Choco Chips Cake",380,"Rich chocolate with irresistible chips.","photo-1571115177098-24ec42ed204d"],
+["Crunchy Choco Chips Cake",380,"Chocolate and crunch in every bite.","photo-1558301211-0d8c8ddee6ec"],
+["Black Forest Cake",350,"A timeless chocolate and cream favourite.","photo-1535254973040-607b474cb50d"]
 ],
 pastries:[
 ["Black Forest Pastry",60,"A classic chocolate and cream delight.","photo-1488477181946-6428a0291777"],
 ["Choco Chips Pastry",60,"A delicious chocolate treat.","photo-1571115177098-24ec42ed204d"],
 ["Pineapple Pastry",60,"A fruity and delightful dessert.","photo-1563729784474-d77dbb933a9e"],
 ["Dark Fantasy Pastry",70,"A rich chocolate-inspired indulgence.","photo-1578985545062-69928b1d9587"],
-["Rainbow Pastry",80,"A colourful treat for happy celebrations.","photo-1602351447937-745cb720612f"]
+["Rainbow Pastry",80,"A colourful treat for happy celebrations.","photo-1602351447937-745cb720612f"],
+["Chocolate Truffle Pastry",70,"A rich and smooth chocolate treat.","photo-1535141192574-5d4897c12636"]
 ],
 special:[
 ["Photo Cakes",null,"Personalised cakes featuring your favourite memories.","photo-1578985545062-69928b1d9587"],
 ["Theme Cakes",null,"Custom creations inspired by your imagination.","photo-1558301211-0d8c8ddee6ec"],
-["Designer Cakes",null,"Beautiful statement cakes for special moments.","photo-1464349095431-e9a21285b5f3"]
+["Designer Cakes",null,"Beautiful statement cakes for special moments.","photo-1464349095431-e9a21285b5f3"],
+["Multilayer Cakes",null,"Show-stopping cakes for bigger celebrations.","photo-1535254973040-607b474cb50d"],
+["Donuts & Treats",null,"Ask the branch about available sweet treats.","photo-1551024506-0bccd828d307"],
+["Celebration Cupcakes",null,"Delightful cupcakes for parties and special occasions.","photo-1486427944299-d1955d23e34d"]
 ]
 };
 
-function renderProducts(category){
-const list=catalogue[category];
-
-document.getElementById("productGrid").innerHTML=list.map((p,i)=>`
-<article class="product reveal visible">
-<div class="product-image">
-<img loading="lazy" src="https://images.unsplash.com/${p[3]}?auto=format&fit=crop&w=750&q=85" alt="${p[0]}">
-<span class="product-number">0${i+1} / ${String(list.length).padStart(2,"0")}</span>
-</div>
-<div class="product-info">
-<h3 class="product-title">${p[0]}</h3>
-<p class="product-description">${p[2]}</p>
-<div class="product-bottom">
-<div>
-<div class="product-price">${p[1]===null?"Enquire":"₹"+p[1]}</div>
-<span class="product-unit">${p[1]===null?"Custom pricing":category==="cakes"?"Indicative · 500g":"Indicative · Per piece"}</span>
-</div>
-<button class="order-button" onclick="order('${p[0]}')">${p[1]===null?"Enquire":"Order ↗"}</button>
-</div>
-</div>
-</article>
-`).join("");
-}
-
-function showProducts(category,button){
-document.querySelectorAll(".product-tab").forEach(x=>x.classList.remove("active"));
-button.classList.add("active");
-renderProducts(category);
-}
+const grid=document.getElementById("productGrid");
 
 function order(name){
-const msg=`Hello Occasion Cake Shop! I would like to enquire about ${name}. Please share availability and details.`;
-window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,"_blank");
+const msg=`Hello Occasion Cake Shop! I'd like to enquire about ${name}. Please share availability, sizes and details.`;
+window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
 }
 
-function toggleMenu(){
-document.getElementById("nav").classList.toggle("open");
+function renderProducts(category){
+grid.innerHTML="";
+catalogue[category].forEach((p,i)=>{
+const card=document.createElement("article");
+card.className="product";
+
+const image=document.createElement("div");
+image.className="product-image";
+
+const img=document.createElement("img");
+img.loading="lazy";
+img.src=`https://images.unsplash.com/${p[3]}?auto=format&fit=crop&w=750&q=85`;
+img.alt=p[0];
+
+const number=document.createElement("span");
+number.className="product-number";
+number.textContent=`${String(i+1).padStart(2,"0")} / ${String(catalogue[category].length).padStart(2,"0")}`;
+
+image.append(img,number);
+
+const info=document.createElement("div");
+info.className="product-info";
+
+const title=document.createElement("h3");
+title.className="product-title";
+title.textContent=p[0];
+
+const desc=document.createElement("p");
+desc.className="product-description";
+desc.textContent=p[2];
+
+const bottom=document.createElement("div");
+bottom.className="product-bottom";
+
+const price=document.createElement("div");
+const amount=document.createElement("div");
+amount.className="product-price";
+amount.textContent=p[1]===null?"Enquire":"₹"+p[1];
+
+const unit=document.createElement("span");
+unit.className="product-unit";
+unit.textContent=p[1]===null?"Custom pricing":category==="cakes"?"Indicative · 500g":"Indicative · Per piece";
+
+price.append(amount,unit);
+
+const btn=document.createElement("button");
+btn.className="order-button";
+btn.type="button";
+btn.textContent="Enquire";
+btn.addEventListener("click",()=>order(p[0]));
+
+bottom.append(price,btn);
+info.append(title,desc,bottom);
+card.append(image,info);
+grid.append(card);
+});
 }
 
-document.querySelectorAll(".nav a").forEach(a=>{
-a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open"));
+document.querySelectorAll(".product-tab").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".product-tab").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+renderProducts(button.dataset.category);
+});
 });
 
+/* CONSENT */
+const consent=document.getElementById("consent");
+const enter=document.getElementById("enterButton");
+
+enter.addEventListener("click",()=>{
+consent.classList.add("hidden");
+document.body.classList.remove("locked");
+setTimeout(()=>consent.remove(),700);
+});
+
+/* MOBILE NAVIGATION */
+const menuToggle=document.getElementById("menuToggle");
+const nav=document.getElementById("nav");
+
+function closeMenu(){
+nav.classList.remove("open");
+menuToggle.setAttribute("aria-expanded","false");
+menuToggle.textContent="☰";
+}
+
+menuToggle.addEventListener("click",()=>{
+const open=nav.classList.toggle("open");
+menuToggle.setAttribute("aria-expanded",String(open));
+menuToggle.textContent=open?"×":"☰";
+});
+
+nav.querySelectorAll("a").forEach(a=>{
+a.addEventListener("click",closeMenu);
+});
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeMenu();
+});
+
+document.addEventListener("click",e=>{
+if(!nav.contains(e.target)&&!menuToggle.contains(e.target))closeMenu();
+});
+
+/* CUSTOM CAKE WHATSAPP FORM */
 document.getElementById("cakeForm").addEventListener("submit",e=>{
 e.preventDefault();
-
 const d=new FormData(e.target);
 
-const msg=`Hello Occasion Cake Shop! I would like to enquire about a custom cake.
+const message=`Hello Occasion Cake Shop! I'd like to enquire about a custom cake.
 
 Name: ${d.get("name")}
-Phone: ${d.get("phone")}
 Occasion: ${d.get("occasion")}
 Weight: ${d.get("weight")}
-Flavour: ${d.get("flavour")}
-Egg preference: ${d.get("egg")}
-Date: ${d.get("date")}
-Requirements: ${d.get("details")}
+Flavour: ${d.get("flavour")||"Not specified"}
+Required date: ${d.get("date")}
+Details: ${d.get("details")||"Not specified"}
 
 Please share availability and pricing.`;
 
-window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,"_blank");
+window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`,"_blank","noopener");
 });
 
+/* SCROLL REVEALS */
 const observer=new IntersectionObserver(entries=>{
 entries.forEach(entry=>{
 if(entry.isIntersecting){
@@ -1268,8 +738,25 @@ observer.unobserve(entry.target);
 
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
+/* SCROLL PROGRESS */
+const progress=document.getElementById("progress");
+let ticking=false;
+
+window.addEventListener("scroll",()=>{
+if(!ticking){
+requestAnimationFrame(()=>{
+const max=document.documentElement.scrollHeight-innerHeight;
+progress.style.width=(max>0?scrollY/max*100:0)+"%";
+ticking=false;
+});
+ticking=true;
+}
+},{passive:true});
+
+/* FOOTER YEAR */
+document.getElementById("year").textContent=new Date().getFullYear();
+
 renderProducts("cakes");
 </script>
-
 </body>
 </html>

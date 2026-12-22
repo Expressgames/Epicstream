@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fb">
-<title>Playcentrix Review</title>
+<title>Playcentrix Account Review</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -14,14 +14,12 @@
 --bg:#f5f7fb;
 --white:#fff;
 --ink:#151b2b;
---muted:#8b93a5;
+--muted:#8992a5;
 --blue:#356cf6;
 --blue-soft:#eff3ff;
 --line:#e9edf4;
 --green:#18a779;
---green-soft:#edfaf5;
 --red:#e34e5d;
---red-soft:#fff1f2;
 --font:'Plus Jakarta Sans',sans-serif;
 --mono:'JetBrains Mono',monospace;
 }
@@ -47,8 +45,11 @@ font-family:var(--font);
 -webkit-font-smoothing:antialiased;
 }
 
-button{
+button,input{
 font:inherit;
+}
+
+button{
 cursor:pointer;
 }
 
@@ -59,16 +60,12 @@ width:100%;
 display:flex;
 flex-direction:column;
 overflow:hidden;
-padding:
-env(safe-area-inset-top)
-max(20px,env(safe-area-inset-right))
-env(safe-area-inset-bottom)
-max(20px,env(safe-area-inset-left));
+padding:env(safe-area-inset-top) max(18px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(18px,env(safe-area-inset-left));
 }
 
 .header{
-height:76px;
-min-height:76px;
+height:70px;
+min-height:70px;
 display:flex;
 align-items:center;
 justify-content:space-between;
@@ -82,15 +79,15 @@ gap:11px;
 }
 
 .logo{
-height:39px;
 width:39px;
+height:39px;
 border-radius:13px;
+background:var(--blue);
+color:white;
 display:grid;
 place-items:center;
-background:var(--blue);
-color:#fff;
 font-size:17px;
-box-shadow:0 5px 13px rgba(53,108,246,.2);
+box-shadow:0 5px 13px rgba(53,108,246,.18);
 }
 
 .brand-name{
@@ -100,75 +97,72 @@ letter-spacing:-.6px;
 }
 
 .brand-sub{
-font-size:10px;
-font-weight:700;
-letter-spacing:.5px;
+font-size:9px;
+font-weight:800;
+letter-spacing:.7px;
 color:var(--muted);
-margin-top:2px;
+margin-top:3px;
 }
 
-.admin-pill{
+.header-tag{
 display:flex;
 align-items:center;
 gap:7px;
-padding:9px 12px;
-background:#fff;
+background:white;
 border:1px solid var(--line);
 border-radius:30px;
-font-size:10px;
+padding:9px 12px;
+font-size:9px;
 font-weight:800;
-color:#687387;
+color:#657086;
 }
 
-.admin-dot{
-height:7px;
-width:7px;
-background:var(--green);
-border-radius:50%;
+.header-tag i{
+color:var(--blue);
 }
 
 .main{
 flex:1;
 min-height:0;
 display:flex;
-justify-content:center;
 align-items:center;
+justify-content:center;
 overflow:hidden;
-padding:12px 0;
+padding:10px 0;
 }
 
 .panel{
 width:100%;
-max-width:500px;
+max-width:510px;
 max-height:100%;
-background:#fff;
+background:white;
 border:1px solid var(--line);
-border-radius:25px;
-padding:clamp(19px,3.5vh,30px);
+border-radius:24px;
+padding:clamp(17px,3vh,27px);
 box-shadow:0 8px 35px rgba(30,45,80,.045);
 display:flex;
 flex-direction:column;
 overflow:hidden;
 }
 
-.panel-top{
+.panel-heading{
 display:flex;
 justify-content:space-between;
 align-items:center;
-margin-bottom:20px;
+margin-bottom:17px;
 }
 
-.label{
+.heading-label{
 display:flex;
 align-items:center;
-gap:9px;
+gap:8px;
 font-size:10px;
 font-weight:800;
-letter-spacing:1px;
+letter-spacing:.8px;
 color:var(--muted);
 }
 
-.label-icon{
+.heading-icon{
 width:29px;
 height:29px;
 border-radius:9px;
@@ -178,104 +172,68 @@ display:grid;
 place-items:center;
 }
 
-.status-pill{
-background:var(--blue-soft);
-color:var(--blue);
-padding:8px 11px;
+.pending{
+background:#fff7e9;
+color:#c18a35;
+padding:7px 10px;
 border-radius:30px;
 font-size:9px;
 font-weight:800;
 }
 
 h1{
-font-size:clamp(23px,5vw,29px);
+font-size:clamp(22px,5vw,28px);
+letter-spacing:-1px;
 font-weight:800;
-letter-spacing:-1.1px;
-margin:0 0 7px;
-line-height:1.2;
+margin:0 0 6px;
 }
 
-.sub{
-font-size:12px;
-line-height:1.65;
+.subtitle{
+font-size:11px;
 color:var(--muted);
-margin:0 0 22px;
+line-height:1.6;
+margin:0 0 17px;
 }
 
-.request-banner{
-display:flex;
-align-items:center;
-gap:13px;
-padding:15px;
-background:#f5f7ff;
-border:1px solid #e3eaff;
-border-radius:16px;
-margin-bottom:16px;
-}
-
-.request-icon{
-width:42px;
-height:42px;
-flex-shrink:0;
-border-radius:13px;
-display:grid;
-place-items:center;
-background:#e6edff;
-color:var(--blue);
-font-size:17px;
-}
-
-.request-title{
-font-size:12px;
+.section-title{
+font-size:9px;
 font-weight:800;
+letter-spacing:1px;
+color:#929bad;
+margin-bottom:9px;
 }
 
-.request-desc{
-font-size:10px;
-color:var(--muted);
-margin-top:4px;
-font-weight:600;
-}
-
-.info-title{
-font-size:10px;
-font-weight:800;
-letter-spacing:.7px;
-color:var(--muted);
-margin:3px 0 10px;
-}
-
-.details{
+.account-card{
+background:#f7f8fc;
 border:1px solid var(--line);
-border-radius:16px;
+border-radius:15px;
 overflow:hidden;
-margin-bottom:17px;
-background:#fff;
+margin-bottom:15px;
 }
 
-.detail{
+.account-row{
+min-height:41px;
+padding:10px 13px;
 display:flex;
-align-items:center;
 justify-content:space-between;
+align-items:center;
 gap:12px;
-padding:13px 14px;
-border-bottom:1px solid var(--line);
-min-height:48px;
+border-bottom:1px solid #ebedf3;
 }
 
-.detail:last-child{
+.account-row:last-child{
 border-bottom:0;
 }
 
-.detail-label{
-font-size:11px;
+.account-label{
+font-size:10px;
 font-weight:700;
-color:#788196;
+color:#7d879a;
 flex-shrink:0;
 }
 
-.detail-value{
-font-size:12px;
+.account-value{
+font-size:11px;
 font-weight:800;
 text-align:right;
 overflow-wrap:anywhere;
@@ -287,126 +245,148 @@ font-family:var(--mono);
 font-size:10px;
 }
 
-.username{
+.blue{
 color:var(--blue);
 }
 
-.pin-value{
+.password{
+color:#27344d;
+}
+
+.pin{
 letter-spacing:3px;
 }
 
-.hash-box{
-padding:13px;
-background:#f7f8fb;
+.config-card{
+background:white;
 border:1px solid var(--line);
-border-radius:13px;
-margin-bottom:17px;
+border-radius:15px;
+padding:14px;
+margin-bottom:14px;
 }
 
-.hash-heading{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:8px;
-}
-
-.hash-label{
-font-size:10px;
-font-weight:800;
-color:var(--muted);
-letter-spacing:.7px;
-}
-
-.hash-icon{
-color:var(--blue);
-font-size:12px;
-}
-
-.hash-value{
-font-family:var(--mono);
-font-size:10px;
-line-height:1.7;
-color:#62718c;
-overflow-wrap:anywhere;
-word-break:break-all;
-}
-
-.action-title{
-font-size:10px;
-font-weight:800;
-color:var(--muted);
-letter-spacing:.7px;
-margin-bottom:10px;
-}
-
-.actions{
+.config-grid{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:11px;
 }
 
-.btn{
+.config-field{
+min-width:0;
+}
+
+.config-field.full{
+grid-column:1/-1;
+}
+
+.config-field label{
+display:block;
+font-size:10px;
+font-weight:800;
+color:#657086;
+margin-bottom:7px;
+}
+
+.config-input{
+width:100%;
+height:43px;
+border:1px solid #e5e9f1;
+background:#f8f9fc;
+border-radius:11px;
+padding:0 11px;
+outline:none;
+font-size:12px;
+font-weight:800;
+color:var(--ink);
+min-width:0;
+appearance:none;
+-webkit-appearance:none;
+}
+
+.config-input:focus{
+border-color:var(--blue);
+background:white;
+box-shadow:0 0 0 3px rgba(53,108,246,.09);
+}
+
+.config-input.mono{
+font-family:var(--mono);
+font-size:11px;
+}
+
+.balance-prefix{
+position:relative;
+}
+
+.balance-prefix span{
+position:absolute;
+left:12px;
+top:50%;
+transform:translateY(-50%);
+font-size:11px;
+font-weight:800;
+color:var(--muted);
+pointer-events:none;
+}
+
+.balance-prefix input{
+padding-left:27px;
+}
+
+.approve-btn{
+width:100%;
 height:49px;
 border:0;
 border-radius:13px;
+background:var(--blue);
+color:white;
+font-size:12px;
+font-weight:800;
 display:flex;
 align-items:center;
 justify-content:center;
-gap:9px;
-font-size:12px;
-font-weight:800;
-transition:transform .15s;
+gap:10px;
+box-shadow:0 6px 15px rgba(53,108,246,.19);
+transition:.15s;
 }
 
-.btn:active{
-transform:scale(.975);
+.approve-btn:active{
+transform:scale(.985);
 }
 
-.approve{
-background:var(--green);
-color:white;
-box-shadow:0 5px 14px rgba(24,167,121,.15);
-}
-
-.deny{
-background:var(--red-soft);
-color:var(--red);
-border:1px solid #ffdade;
-}
-
-.btn:disabled{
+.approve-btn:disabled{
 opacity:.55;
 cursor:not-allowed;
 }
 
 .status{
-margin-top:14px;
-padding:12px 14px;
-border-radius:12px;
+margin-top:12px;
+padding:11px 13px;
+border-radius:11px;
 background:#f5f7fa;
 border:1px solid var(--line);
 color:#687387;
-font-size:11px;
+font-size:10px;
 font-weight:700;
 line-height:1.6;
 overflow-wrap:anywhere;
 }
 
 .status.ok{
-background:var(--green-soft);
+background:#edfaf5;
 border-color:#ccefe1;
 color:#13835d;
 }
 
 .status.err{
-background:var(--red-soft);
+background:#fff1f2;
 border-color:#ffd8dc;
 color:#b83141;
 }
 
 .footer{
-height:53px;
-min-height:53px;
+height:44px;
+min-height:44px;
 display:flex;
 align-items:center;
 justify-content:space-between;
@@ -426,142 +406,234 @@ gap:7px;
 color:var(--blue);
 }
 
-.footer-right{
+/* Confirmation popup */
+
+.modal-overlay{
+position:fixed;
+inset:0;
+z-index:10;
 display:flex;
 align-items:center;
-gap:6px;
+justify-content:center;
+padding:22px;
+background:rgba(17,25,43,.36);
+backdrop-filter:blur(9px);
+-webkit-backdrop-filter:blur(9px);
+opacity:0;
+visibility:hidden;
+transition:.22s;
+}
+
+.modal-overlay.show{
+opacity:1;
+visibility:visible;
+}
+
+.modal{
+width:100%;
+max-width:370px;
+background:white;
+border:1px solid rgba(255,255,255,.7);
+border-radius:23px;
+padding:25px;
+box-shadow:0 20px 70px rgba(20,30,55,.18);
+transform:translateY(12px) scale(.98);
+transition:.22s;
+}
+
+.modal-overlay.show .modal{
+transform:translateY(0) scale(1);
+}
+
+.modal-icon{
+width:51px;
+height:51px;
+border-radius:16px;
+background:#eaf8f2;
+color:var(--green);
+display:grid;
+place-items:center;
+font-size:21px;
+margin-bottom:16px;
+}
+
+.modal h2{
+font-size:21px;
+letter-spacing:-.7px;
+margin:0 0 7px;
+font-weight:800;
+}
+
+.modal-sub{
+font-size:11px;
+line-height:1.7;
+color:var(--muted);
+margin:0 0 17px;
+}
+
+.modal-summary{
+padding:13px;
+background:#f6f8fc;
+border:1px solid var(--line);
+border-radius:13px;
+margin-bottom:17px;
+}
+
+.summary-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin:5px 0;
+}
+
+.summary-label{
+font-size:10px;
+font-weight:700;
+color:var(--muted);
+}
+
+.summary-value{
+font-size:10px;
+font-weight:800;
+text-align:right;
+overflow-wrap:anywhere;
+}
+
+.modal-actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.modal-btn{
+height:45px;
+border:0;
+border-radius:12px;
+font-size:11px;
+font-weight:800;
+}
+
+.cancel-btn{
+background:#f1f3f8;
+color:#657086;
+}
+
+.confirm-btn{
+background:var(--green);
+color:white;
+}
+
+.modal-btn:disabled{
+opacity:.55;
 }
 
 @media(max-width:380px){
 .app{
-padding-left:14px;
-padding-right:14px;
+padding-left:13px;
+padding-right:13px;
 }
 
 .panel{
-padding:17px 15px;
+padding:15px 13px;
+}
+
+.account-row{
+padding:9px 10px;
+}
+
+.config-card{
+padding:11px;
 }
 
 .brand-name{
 font-size:14px;
 }
-
-.admin-pill{
-font-size:9px;
-padding:8px 9px;
 }
 
-.detail{
-padding:11px;
-}
-
-.detail-label{
-font-size:10px;
-}
-
-.detail-value{
-font-size:11px;
-}
-
-.mono{
-font-size:9px;
-}
-}
-
-@media(max-height:720px){
+@media(max-height:750px){
 .header{
-height:57px;
-min-height:57px;
+height:55px;
+min-height:55px;
 }
 
 .panel{
-padding:16px 19px;
+padding:13px 18px;
 }
 
-.panel-top{
-margin-bottom:12px;
+.panel-heading{
+margin-bottom:9px;
 }
 
-.sub{
-margin-bottom:13px;
+.subtitle{
+margin-bottom:10px;
 }
 
-.request-banner{
+.account-card{
+margin-bottom:9px;
+}
+
+.account-row{
+min-height:34px;
+padding:7px 11px;
+}
+
+.config-card{
 padding:10px;
-margin-bottom:10px;
+margin-bottom:9px;
 }
 
-.request-icon{
-width:35px;
-height:35px;
+.config-input{
+height:37px;
 }
 
-.detail{
-min-height:40px;
-padding:9px 12px;
+.config-grid{
+gap:8px;
 }
 
-.details{
-margin-bottom:10px;
-}
-
-.hash-box{
-padding:9px 12px;
-margin-bottom:10px;
-}
-
-.btn{
+.approve-btn{
 height:43px;
 }
 
 .footer{
-height:39px;
-min-height:39px;
-}
-}
-
-@media(max-height:590px){
-.panel{
-padding:11px 16px;
-}
-
-.panel-top{
-margin-bottom:8px;
-}
-
-.sub{
-margin-bottom:8px;
-}
-
-.request-banner{
-margin-bottom:7px;
-}
-
-.details{
-margin-bottom:7px;
-}
-
-.detail{
+height:34px;
 min-height:34px;
-padding:7px 10px;
+}
 }
 
-.hash-box{
-margin-bottom:7px;
-padding:7px 10px;
+@media(max-height:620px){
+.panel{
+padding:9px 15px;
 }
 
-.action-title{
+.panel-heading{
 margin-bottom:6px;
 }
 
-.btn{
-height:38px;
+.subtitle{
+margin-bottom:7px;
 }
 
-.status{
-margin-top:7px;
-padding:8px 10px;
+.account-row{
+min-height:29px;
+padding:5px 9px;
+}
+
+.account-card{
+margin-bottom:6px;
+}
+
+.config-card{
+padding:7px 9px;
+margin-bottom:6px;
+}
+
+.config-input{
+height:32px;
+}
+
+.approve-btn{
+height:37px;
 }
 }
 </style>
@@ -572,79 +644,85 @@ padding:8px 10px;
 <div class="app">
 
 <header class="header">
-
 <div class="brand">
 <div class="logo">
 <i class="fa-solid fa-layer-group"></i>
 </div>
-
 <div>
 <div class="brand-name">Playcentrix</div>
 <div class="brand-sub">WALLET SERVICES</div>
 </div>
 </div>
 
-<div class="admin-pill">
-<span class="admin-dot"></span>
-ADMIN REVIEW
+<div class="header-tag">
+<i class="fa-solid fa-user-check"></i>
+ACCOUNT APPROVAL
 </div>
-
 </header>
 
 <main class="main">
 
 <section class="panel">
 
-<div class="panel-top">
-<div class="label">
-<div class="label-icon">
-<i class="fa-solid fa-clipboard-check"></i>
+<div class="panel-heading">
+<div class="heading-label">
+<div class="heading-icon">
+<i class="fa-solid fa-fingerprint"></i>
 </div>
-ACCOUNT REQUEST
+REGISTRATION REVIEW
+</div>
+<div class="pending" id="pending">PENDING</div>
 </div>
 
-<div class="status-pill">PENDING REVIEW</div>
-</div>
+<h1>Approve Account</h1>
+<p class="subtitle">Review the account credentials and configure the initial wallet settings before approving registration.</p>
 
-<h1>Review Request</h1>
-<p class="sub">Review the submitted Playcentrix account information and choose an action below.</p>
+<div class="section-title">ACCOUNT INFORMATION</div>
 
-<div class="request-banner">
-<div class="request-icon">
-<i class="fa-solid fa-user-plus"></i>
-</div>
-<div>
-<div class="request-title">New Wallet Registration</div>
-<div class="request-desc">Playcentrix Forge · Account creation</div>
+<div class="account-card" id="details">
+<div class="account-row">
+<span class="account-label">Request</span>
+<span class="account-value">Reading...</span>
 </div>
 </div>
 
-<div class="info-title">ACCOUNT INFORMATION</div>
+<div class="section-title">WALLET CONFIGURATION</div>
 
-<div class="details" id="details">
-<div class="detail">
-<span class="detail-label">Request</span>
-<span class="detail-value">Reading hash...</span>
+<div class="config-card">
+<div class="config-grid">
+
+<div class="config-field full">
+<label for="walletId">Wallet ID</label>
+<input class="config-input mono" id="walletId" type="text" maxlength="20" autocomplete="off">
+</div>
+
+<div class="config-field">
+<label for="balance">AC Balance</label>
+<div class="balance-prefix">
+<span>AC</span>
+<input class="config-input" id="balance" type="number" min="0" step="any" value="0">
 </div>
 </div>
 
-<div class="action-title">REVIEW DECISION</div>
+<div class="config-field">
+<label for="lockerBalance">Locker Balance</label>
+<div class="balance-prefix">
+<span>AC</span>
+<input class="config-input" id="lockerBalance" type="number" min="0" step="any" value="0">
+</div>
+</div>
 
-<div class="actions">
-<button class="btn approve" id="approveBtn" type="button">
-<i class="fa-solid fa-check"></i>
-Approve
+</div>
+</div>
+
+<button class="approve-btn" id="approveBtn" type="button">
+<i class="fa-solid fa-check-circle"></i>
+Approve Account
 </button>
-
-<button class="btn deny" id="denyBtn" type="button">
-<i class="fa-solid fa-xmark"></i>
-Deny
-</button>
-</div>
 
 <div class="status" id="status">
 <i class="fa-regular fa-clock"></i>
-&nbsp; Waiting for decision.
+&nbsp; Waiting for approval.
 </div>
 
 </section>
@@ -656,13 +734,61 @@ Deny
 <i class="fa-solid fa-layer-group"></i>
 PLAYCENTRIX WALLET
 </div>
-
-<div class="footer-right">
-<i class="fa-solid fa-sliders"></i>
-ADMIN PANEL
-</div>
+<div>ACCOUNT MANAGEMENT</div>
 </footer>
 
+</div>
+
+<!-- FINAL CONFIRMATION -->
+
+<div class="modal-overlay" id="confirmModal">
+<div class="modal">
+
+<div class="modal-icon">
+<i class="fa-solid fa-check"></i>
+</div>
+
+<h2>Confirm Approval?</h2>
+
+<p class="modal-sub">
+You're about to create this Playcentrix Wallet account using the following configuration.
+</p>
+
+<div class="modal-summary">
+
+<div class="summary-row">
+<span class="summary-label">Username</span>
+<span class="summary-value" id="confirmUsername">@username</span>
+</div>
+
+<div class="summary-row">
+<span class="summary-label">Wallet ID</span>
+<span class="summary-value mono" id="confirmWalletId">00000</span>
+</div>
+
+<div class="summary-row">
+<span class="summary-label">AC Balance</span>
+<span class="summary-value" id="confirmBalance">0</span>
+</div>
+
+<div class="summary-row">
+<span class="summary-label">Locker Balance</span>
+<span class="summary-value" id="confirmLocker">0</span>
+</div>
+
+</div>
+
+<div class="modal-actions">
+<button class="modal-btn cancel-btn" id="cancelBtn" type="button">
+Cancel
+</button>
+
+<button class="modal-btn confirm-btn" id="confirmBtn" type="button">
+Confirm Approval
+</button>
+</div>
+
+</div>
 </div>
 
 <script>
@@ -675,180 +801,251 @@ const params = new URLSearchParams(raw);
 const action = params.get('action') || 'review';
 const hash = params.get('hash') || '';
 
-if (!hash) return { action, hash: '', payload: null };
+if (!hash) return { action, hash:'', payload:null };
 
-const b64 = hash.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - hash.length % 4) % 4);
+const b64 = hash.replace(/-/g,'+').replace(/_/g,'/') + '='.repeat((4-hash.length%4)%4);
 
-const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+const bytes = Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
 
 return {
 action,
 hash,
-payload: JSON.parse(new TextDecoder().decode(bytes))
+payload:JSON.parse(new TextDecoder().decode(bytes))
 };
 }
 
 let parsed = null;
+let completed = false;
 
-try {
+function randomWalletId(){
+return String(Math.floor(10000 + Math.random()*90000));
+}
 
-parsed = parseHash();
+function addRow(label,value,extra=''){
+const row=document.createElement('div');
+row.className='account-row';
 
-if (!parsed.payload) {
+const l=document.createElement('span');
+l.className='account-label';
+l.textContent=label;
 
-$('details').innerHTML = `
-<div class="detail">
-<span class="detail-label">Request</span>
-<span class="detail-value">No hash payload found</span>
-</div>`;
+const v=document.createElement('span');
+v.className='account-value '+extra;
+v.textContent=value ?? '';
 
-} else {
+row.append(l,v);
+return row;
+}
 
-$('details').innerHTML = `
+try{
 
-<div class="detail">
-<span class="detail-label">Action Hint</span>
-<span class="detail-value mono">${parsed.action}</span>
-</div>
+parsed=parseHash();
 
-<div class="detail">
-<span class="detail-label">Display Name</span>
-<span class="detail-value">${parsed.payload.displayName || ''}</span>
-</div>
+const p=parsed.payload;
 
-<div class="detail">
-<span class="detail-label">Username</span>
-<span class="detail-value mono username">@${parsed.payload.username || ''}</span>
-</div>
+if(!p){
 
-<div class="detail">
-<span class="detail-label">PIN</span>
-<span class="detail-value mono pin-value">${parsed.payload.pin || ''}</span>
-</div>
+$('details').replaceChildren(
+addRow('Request','No hash payload found')
+);
 
-<div class="detail">
-<span class="detail-label">Timestamp</span>
-<span class="detail-value mono">${parsed.payload.ts ? new Date(parsed.payload.ts).toLocaleString() : '—'}</span>
-</div>
+$('approveBtn').disabled=true;
 
-`;
+}else{
 
-const hashBox = document.createElement('div');
-hashBox.className = 'hash-box';
+$('details').replaceChildren(
+addRow('Display Name',p.displayName || '—'),
+addRow('Username','@'+(p.username || ''),'mono blue'),
+addRow('Password',p.password || 'Not provided','mono password'),
+addRow('Security PIN',p.pin || 'Not provided','mono pin')
+);
 
-hashBox.innerHTML = `
-<div class="hash-heading">
-<span class="hash-label">FORGE HASH</span>
-<i class="fa-solid fa-fingerprint hash-icon"></i>
-</div>
-<div class="hash-value"></div>
-`;
-
-hashBox.querySelector('.hash-value').textContent = parsed.hash;
-
-$('details').after(hashBox);
+$('walletId').value=randomWalletId();
 
 }
 
-} catch (err) {
+}catch(err){
 
-$('details').textContent = 'Invalid hash: ' + err.message;
+$('details').replaceChildren(
+addRow('Error','Invalid hash: '+err.message)
+);
+
+$('approveBtn').disabled=true;
 
 }
 
-async function createAccount() {
+function setStatus(message,type=''){
+$('status').className='status'+(type?' '+type:'');
+$('status').textContent=message;
+}
 
-const p = parsed?.payload;
+function openConfirmation(){
 
-if (!p?.username || !p?.pin) {
+const p=parsed?.payload;
+
+if(!p?.username || !p?.pin){
+setStatus('Missing account payload.','err');
+return;
+}
+
+const walletId=$('walletId').value.trim();
+const balance=$('balance').value;
+const locker=$('lockerBalance').value;
+
+if(!walletId){
+setStatus('Enter a Wallet ID.','err');
+return;
+}
+
+if(balance==='' || Number(balance)<0 || !Number.isFinite(Number(balance))){
+setStatus('Enter a valid AC balance.','err');
+return;
+}
+
+if(locker==='' || Number(locker)<0 || !Number.isFinite(Number(locker))){
+setStatus('Enter a valid Locker Balance.','err');
+return;
+}
+
+$('confirmUsername').textContent='@'+p.username;
+$('confirmWalletId').textContent=walletId;
+$('confirmBalance').textContent='AC '+balance;
+$('confirmLocker').textContent='AC '+locker;
+
+$('confirmModal').classList.add('show');
+
+}
+
+function closeConfirmation(){
+$('confirmModal').classList.remove('show');
+}
+
+$('approveBtn').onclick=openConfirmation;
+$('cancelBtn').onclick=closeConfirmation;
+
+async function createAccount(){
+
+const p=parsed?.payload;
+
+if(!p?.username || !p?.pin){
 throw new Error('Missing account payload.');
 }
 
-const res = await fetch(DB_URL, {
-cache: 'no-store',
-headers: {
-Accept: 'application/json'
-}
+const walletId=$('walletId').value.trim();
+const balance=Number($('balance').value);
+const lockerBalance=Number($('lockerBalance').value);
+
+if(!walletId) throw new Error('Missing Wallet ID.');
+if(!Number.isFinite(balance)||balance<0) throw new Error('Invalid AC balance.');
+if(!Number.isFinite(lockerBalance)||lockerBalance<0) throw new Error('Invalid Locker Balance.');
+
+const res=await fetch(DB_URL,{
+cache:'no-store',
+headers:{Accept:'application/json'}
 });
 
-const db = await res.json();
+if(!res.ok) throw new Error('DB GET failed: '+res.status);
 
-const users = Array.isArray(db.users) ? db.users : [];
+const db=await res.json();
 
-const username = String(p.username).toLowerCase();
+const users=Array.isArray(db.users)?db.users:[];
 
-const existing = users.find(u =>
-String(u.username || '').toLowerCase() === username
+const username=String(p.username).toLowerCase();
+
+const existing=users.find(u=>
+String(u.username||'').toLowerCase()===username
 );
 
-const walletId = existing
-? existing.walletId
-: String(Math.floor(10000 + Math.random() * 90000));
-
-if (!existing) {
-
-users.push({
-walletId,
-username,
-displayName: String(p.displayName || username).slice(0, 15),
-password: '',
-pin: String(p.pin),
-balance: 0,
-lockerBalance: 0,
-friends: [],
-Type: 'PCX',
-plan: 'BASIC',
-isBlocked: false
-});
-
-db.users = users;
-
-const put = await fetch(DB_URL, {
-method: 'PUT',
-headers: {
-'Content-Type': 'application/json'
-},
-body: JSON.stringify(db)
-});
-
-if (!put.ok) {
-throw new Error('DB PUT failed: ' + put.status);
+if(existing){
+throw new Error('This username already exists.');
 }
 
+users.push({
+
+walletId,
+username,
+
+displayName:String(p.displayName||username).slice(0,15),
+
+password:String(p.password||''),
+
+pin:String(p.pin),
+
+balance,
+lockerBalance,
+
+friends:[],
+
+Type:'PCX',
+plan:'BASIC',
+isBlocked:false
+
+});
+
+db.users=users;
+
+const put=await fetch(DB_URL,{
+method:'PUT',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify(db)
+});
+
+if(!put.ok){
+throw new Error('DB PUT failed: '+put.status);
 }
 
 return walletId;
-}
-
-$('approveBtn').onclick = async () => {
-
-$('status').className = 'status';
-$('status').innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> &nbsp; Creating account...';
-
-try {
-
-const walletId = await createAccount();
-
-$('status').className = 'status ok';
-
-$('status').textContent =
-`Approved & created @${parsed.payload.username} (Wallet ID: ${walletId}).`;
-
-} catch (err) {
-
-$('status').className = 'status err';
-$('status').textContent = err.message;
 
 }
 
-};
+$('confirmBtn').onclick=async()=>{
 
-$('denyBtn').onclick = () => {
+if(completed)return;
 
-$('status').className = 'status err';
+$('confirmBtn').disabled=true;
+$('cancelBtn').disabled=true;
 
-$('status').textContent =
-`Denied @${parsed?.payload?.username || 'request'}. No account created.`;
+$('confirmBtn').textContent='Creating...';
+
+try{
+
+const walletId=await createAccount();
+
+completed=true;
+
+closeConfirmation();
+
+$('pending').textContent='APPROVED';
+$('pending').style.background='#edfaf5';
+$('pending').style.color='#13835d';
+
+$('approveBtn').innerHTML=
+'<i class="fa-solid fa-check-circle"></i> Account Created';
+
+$('approveBtn').disabled=true;
+
+$('walletId').disabled=true;
+$('balance').disabled=true;
+$('lockerBalance').disabled=true;
+
+setStatus(
+`Account successfully created for @${parsed.payload.username}. Wallet ID: ${walletId}.`,
+'ok'
+);
+
+}catch(err){
+
+$('confirmBtn').disabled=false;
+$('cancelBtn').disabled=false;
+$('confirmBtn').textContent='Confirm Approval';
+
+closeConfirmation();
+
+setStatus(err.message,'err');
+
+}
 
 };
 

@@ -1,399 +1,858 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Playcentrix — The Forge</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #000000;
-      --card: #1C1C1E;
-      --card2: #2C2C2E;
-      --teal: #2DD4BF;
-      --teal-dim: rgba(45,212,191,0.12);
-      --teal-glow: rgba(45,212,191,0.3);
-      --border: rgba(255,255,255,0.08);
-      --text: #F5F5F7;
-      --muted: rgba(255,255,255,0.38);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      height: 100vh;
-      overflow: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<title>Playcentrix Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 50% -10%, rgba(45,212,191,0.1) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(45,212,191,0.05) 0%, transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
+<style>
+:root{
+--bg:#f5f7fb;
+--white:#fff;
+--ink:#151b2b;
+--muted:#8b93a5;
+--blue:#356cf6;
+--blue-soft:#eff3ff;
+--line:#e9edf4;
+--green:#18a779;
+--green-soft:#edfaf5;
+--red:#e34e5d;
+--red-soft:#fff1f2;
+--font:'Plus Jakarta Sans',sans-serif;
+--mono:'JetBrains Mono',monospace;
+}
 
-    .full-page-forge {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: var(--card);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
 
-    /* Inputs */
-    .forge-input {
-      width: 100%;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px;
-      padding: 16px 20px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 17px;
-      font-weight: 400;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
-      caret-color: var(--teal);
-      letter-spacing: 0.01em;
-    }
-    .forge-input::placeholder { color: var(--muted); }
-    .forge-input:focus {
-      border-color: var(--teal);
-      background: rgba(45,212,191,0.04);
-      box-shadow: 0 0 0 4px rgba(45,212,191,0.1);
-    }
-    .forge-input.error {
-      border-color: #FF453A;
-      box-shadow: 0 0 0 4px rgba(255,69,58,0.1);
-    }
+html,body{
+width:100%;
+height:100%;
+height:100dvh;
+margin:0;
+overflow:hidden;
+overscroll-behavior:none;
+}
 
-    /* PIN boxes */
-    .pin-box {
-      width: 60px;
-      height: 68px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text);
-      text-align: center;
-      outline: none;
-      caret-color: transparent;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, transform 0.15s;
-    }
-    .pin-box:focus {
-      border-color: var(--teal);
-      background: rgba(45,212,191,0.06);
-      box-shadow: 0 0 0 4px rgba(45,212,191,0.12);
-      transform: scale(1.06);
-    }
-    .pin-box.filled {
-      border-color: rgba(45,212,191,0.5);
-      background: rgba(45,212,191,0.08);
-    }
+body{
+background:var(--bg);
+color:var(--ink);
+font-family:var(--font);
+-webkit-font-smoothing:antialiased;
+}
 
-    /* Buttons */
-    .btn-primary {
-      width: 100%;
-      background: var(--teal);
-      color: #000;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      border: none;
-      border-radius: 14px;
-      padding: 16px 24px;
-      cursor: pointer;
-      letter-spacing: 0.02em;
-      transition: transform 0.15s, box-shadow 0.2s, opacity 0.15s;
-      position: relative;
-      overflow: hidden;
-    }
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 30px rgba(45,212,191,0.4);
-    }
-    .btn-primary:active { transform: scale(0.97); }
+button{
+font:inherit;
+cursor:pointer;
+}
 
-    /* Progress */
-    .progress-container {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 40px;
-    }
-    .progress-track {
-      height: 4px;
-      background: rgba(255,255,255,0.07);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--teal), #5EEAD4);
-      border-radius: 99px;
-      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+.app{
+height:100%;
+height:100dvh;
+width:100%;
+display:flex;
+flex-direction:column;
+overflow:hidden;
+padding:
+env(safe-area-inset-top)
+max(20px,env(safe-area-inset-right))
+env(safe-area-inset-bottom)
+max(20px,env(safe-area-inset-left));
+}
 
-    /* Animations */
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes shake {
-      0%,100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-    }
-    @keyframes checkmark {
-      from { stroke-dashoffset: 50; }
-      to   { stroke-dashoffset: 0; }
-    }
-    .animate-slide-up { animation: slideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .shake { animation: shake 0.4s ease; }
+.header{
+height:76px;
+min-height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--line);
+}
 
-    .result-card {
-      background: rgba(45,212,191,0.06);
-      border: 1px solid rgba(45,212,191,0.2);
-      border-radius: 18px;
-      padding: 24px;
-    }
-    .hash-display {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      color: var(--teal);
-      word-break: break-all;
-    }
-    .copy-btn {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      color: var(--teal);
-      padding: 12px 24px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-    }
-    .err-text { color: #FF453A; font-size: 13px; display: flex; align-items: center; gap: 6px; }
-    .strength-seg { height: 4px; border-radius: 99px; flex: 1; background: rgba(255,255,255,0.08); transition: background 0.3s; }
-    .field-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-    .char-count { font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--muted); }
-  </style>
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+}
+
+.logo{
+height:39px;
+width:39px;
+border-radius:13px;
+display:grid;
+place-items:center;
+background:var(--blue);
+color:#fff;
+font-size:17px;
+box-shadow:0 5px 13px rgba(53,108,246,.2);
+}
+
+.brand-name{
+font-size:16px;
+font-weight:800;
+letter-spacing:-.6px;
+}
+
+.brand-sub{
+font-size:10px;
+font-weight:700;
+letter-spacing:.5px;
+color:var(--muted);
+margin-top:2px;
+}
+
+.admin-pill{
+display:flex;
+align-items:center;
+gap:7px;
+padding:9px 12px;
+background:#fff;
+border:1px solid var(--line);
+border-radius:30px;
+font-size:10px;
+font-weight:800;
+color:#687387;
+}
+
+.admin-dot{
+height:7px;
+width:7px;
+background:var(--green);
+border-radius:50%;
+}
+
+.main{
+flex:1;
+min-height:0;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+padding:12px 0;
+}
+
+.panel{
+width:100%;
+max-width:500px;
+max-height:100%;
+background:#fff;
+border:1px solid var(--line);
+border-radius:25px;
+padding:clamp(19px,3.5vh,30px);
+box-shadow:0 8px 35px rgba(30,45,80,.045);
+display:flex;
+flex-direction:column;
+overflow:hidden;
+}
+
+.panel-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.label{
+display:flex;
+align-items:center;
+gap:9px;
+font-size:10px;
+font-weight:800;
+letter-spacing:1px;
+color:var(--muted);
+}
+
+.label-icon{
+width:29px;
+height:29px;
+border-radius:9px;
+background:var(--blue-soft);
+color:var(--blue);
+display:grid;
+place-items:center;
+}
+
+.status-pill{
+background:var(--blue-soft);
+color:var(--blue);
+padding:8px 11px;
+border-radius:30px;
+font-size:9px;
+font-weight:800;
+}
+
+h1{
+font-size:clamp(23px,5vw,29px);
+font-weight:800;
+letter-spacing:-1.1px;
+margin:0 0 7px;
+line-height:1.2;
+}
+
+.sub{
+font-size:12px;
+line-height:1.65;
+color:var(--muted);
+margin:0 0 22px;
+}
+
+.request-banner{
+display:flex;
+align-items:center;
+gap:13px;
+padding:15px;
+background:#f5f7ff;
+border:1px solid #e3eaff;
+border-radius:16px;
+margin-bottom:16px;
+}
+
+.request-icon{
+width:42px;
+height:42px;
+flex-shrink:0;
+border-radius:13px;
+display:grid;
+place-items:center;
+background:#e6edff;
+color:var(--blue);
+font-size:17px;
+}
+
+.request-title{
+font-size:12px;
+font-weight:800;
+}
+
+.request-desc{
+font-size:10px;
+color:var(--muted);
+margin-top:4px;
+font-weight:600;
+}
+
+.info-title{
+font-size:10px;
+font-weight:800;
+letter-spacing:.7px;
+color:var(--muted);
+margin:3px 0 10px;
+}
+
+.details{
+border:1px solid var(--line);
+border-radius:16px;
+overflow:hidden;
+margin-bottom:17px;
+background:#fff;
+}
+
+.detail{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding:13px 14px;
+border-bottom:1px solid var(--line);
+min-height:48px;
+}
+
+.detail:last-child{
+border-bottom:0;
+}
+
+.detail-label{
+font-size:11px;
+font-weight:700;
+color:#788196;
+flex-shrink:0;
+}
+
+.detail-value{
+font-size:12px;
+font-weight:800;
+text-align:right;
+overflow-wrap:anywhere;
+min-width:0;
+}
+
+.mono{
+font-family:var(--mono);
+font-size:10px;
+}
+
+.username{
+color:var(--blue);
+}
+
+.pin-value{
+letter-spacing:3px;
+}
+
+.hash-box{
+padding:13px;
+background:#f7f8fb;
+border:1px solid var(--line);
+border-radius:13px;
+margin-bottom:17px;
+}
+
+.hash-heading{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:8px;
+}
+
+.hash-label{
+font-size:10px;
+font-weight:800;
+color:var(--muted);
+letter-spacing:.7px;
+}
+
+.hash-icon{
+color:var(--blue);
+font-size:12px;
+}
+
+.hash-value{
+font-family:var(--mono);
+font-size:10px;
+line-height:1.7;
+color:#62718c;
+overflow-wrap:anywhere;
+word-break:break-all;
+}
+
+.action-title{
+font-size:10px;
+font-weight:800;
+color:var(--muted);
+letter-spacing:.7px;
+margin-bottom:10px;
+}
+
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:11px;
+}
+
+.btn{
+height:49px;
+border:0;
+border-radius:13px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+font-size:12px;
+font-weight:800;
+transition:transform .15s;
+}
+
+.btn:active{
+transform:scale(.975);
+}
+
+.approve{
+background:var(--green);
+color:white;
+box-shadow:0 5px 14px rgba(24,167,121,.15);
+}
+
+.deny{
+background:var(--red-soft);
+color:var(--red);
+border:1px solid #ffdade;
+}
+
+.btn:disabled{
+opacity:.55;
+cursor:not-allowed;
+}
+
+.status{
+margin-top:14px;
+padding:12px 14px;
+border-radius:12px;
+background:#f5f7fa;
+border:1px solid var(--line);
+color:#687387;
+font-size:11px;
+font-weight:700;
+line-height:1.6;
+overflow-wrap:anywhere;
+}
+
+.status.ok{
+background:var(--green-soft);
+border-color:#ccefe1;
+color:#13835d;
+}
+
+.status.err{
+background:var(--red-soft);
+border-color:#ffd8dc;
+color:#b83141;
+}
+
+.footer{
+height:53px;
+min-height:53px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-top:1px solid var(--line);
+font-size:9px;
+font-weight:800;
+color:#a0a7b6;
+}
+
+.footer-brand{
+display:flex;
+align-items:center;
+gap:7px;
+}
+
+.footer-brand i{
+color:var(--blue);
+}
+
+.footer-right{
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+@media(max-width:380px){
+.app{
+padding-left:14px;
+padding-right:14px;
+}
+
+.panel{
+padding:17px 15px;
+}
+
+.brand-name{
+font-size:14px;
+}
+
+.admin-pill{
+font-size:9px;
+padding:8px 9px;
+}
+
+.detail{
+padding:11px;
+}
+
+.detail-label{
+font-size:10px;
+}
+
+.detail-value{
+font-size:11px;
+}
+
+.mono{
+font-size:9px;
+}
+}
+
+@media(max-height:720px){
+.header{
+height:57px;
+min-height:57px;
+}
+
+.panel{
+padding:16px 19px;
+}
+
+.panel-top{
+margin-bottom:12px;
+}
+
+.sub{
+margin-bottom:13px;
+}
+
+.request-banner{
+padding:10px;
+margin-bottom:10px;
+}
+
+.request-icon{
+width:35px;
+height:35px;
+}
+
+.detail{
+min-height:40px;
+padding:9px 12px;
+}
+
+.details{
+margin-bottom:10px;
+}
+
+.hash-box{
+padding:9px 12px;
+margin-bottom:10px;
+}
+
+.btn{
+height:43px;
+}
+
+.footer{
+height:39px;
+min-height:39px;
+}
+}
+
+@media(max-height:590px){
+.panel{
+padding:11px 16px;
+}
+
+.panel-top{
+margin-bottom:8px;
+}
+
+.sub{
+margin-bottom:8px;
+}
+
+.request-banner{
+margin-bottom:7px;
+}
+
+.details{
+margin-bottom:7px;
+}
+
+.detail{
+min-height:34px;
+padding:7px 10px;
+}
+
+.hash-box{
+margin-bottom:7px;
+padding:7px 10px;
+}
+
+.action-title{
+margin-bottom:6px;
+}
+
+.btn{
+height:38px;
+}
+
+.status{
+margin-top:7px;
+padding:8px 10px;
+}
+}
+</style>
 </head>
+
 <body>
 
-<div class="full-page-forge">
-  
-  <div class="progress-container">
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill" style="width:25%"></div>
-    </div>
-    <div class="flex justify-between mt-4">
-      <span id="stepLabel" style="font-size:12px; font-weight:700; color:var(--teal); letter-spacing:0.1em;">STEP 1 OF 4</span>
-      <span style="font-size:12px; font-weight:700; color:var(--muted); letter-spacing:0.1em;">PLAYCENTRIX WALLET</span>
-    </div>
-  </div>
+<div class="app">
 
-  <div class="w-full max-w-sm px-6">
+<header class="header">
 
-    <div id="step1" class="animate-slide-up">
-      <div class="field-label mb-2">Step 1</div>
-      <h2 style="font-size:28px; font-weight:700; margin-bottom:12px; letter-spacing:-0.03em;">Display Name</h2>
-      <p style="color:var(--muted); font-size:15px; margin-bottom:32px;">Choose a public name for your wallet.</p>
-      <div class="relative mb-6">
-        <input type="text" id="inputName" class="forge-input" placeholder="e.g. Nova" maxlength="10" />
-        <span class="char-count absolute right-4 top-1/2 -translate-y-1/2" id="nameCount">0/10</span>
-      </div>
-      <div id="nameError" class="err-text mb-6" style="display:none;">Must be 3–10 characters.</div>
-      <button class="btn-primary" onclick="validateStep1()">Continue →</button>
-    </div>
+<div class="brand">
+<div class="logo">
+<i class="fa-solid fa-layer-group"></i>
+</div>
 
-    <div id="step2" style="display:none;">
-      <div class="field-label mb-2">Step 2</div>
-      <h2 style="font-size:28px; font-weight:700; margin-bottom:12px; letter-spacing:-0.03em;">Username</h2>
-      <p style="color:var(--muted); font-size:15px; margin-bottom:32px;">Your unique handle. Lowercase and numbers only.</p>
-      <div class="relative mb-6">
-        <input type="text" id="inputUsername" class="forge-input" placeholder="e.g. nova42" maxlength="20" />
-        <span class="char-count absolute right-4 top-1/2 -translate-y-1/2" id="usernameCount">0/20</span>
-      </div>
-      <div id="usernameError" class="err-text mb-6" style="display:none;">4–20 characters, alphanumeric only.</div>
-      <button class="btn-primary" onclick="validateStep2()">Continue →</button>
-    </div>
+<div>
+<div class="brand-name">Playcentrix</div>
+<div class="brand-sub">WALLET SERVICES</div>
+</div>
+</div>
 
-    <div id="step3" style="display:none;">
-      <div class="field-label mb-2">Step 3</div>
-      <h2 style="font-size:28px; font-weight:700; margin-bottom:12px; letter-spacing:-0.03em;">Password</h2>
-      <p style="color:var(--muted); font-size:15px; margin-bottom:24px;">Include a letter, number, and symbol.</p>
-      <input type="password" id="inputPassword" class="forge-input mb-4" placeholder="••••••••" maxlength="15" />
-      <div class="flex gap-1.5 mb-6" id="strengthBar">
-        <div class="strength-seg" id="seg1"></div>
-        <div class="strength-seg" id="seg2"></div>
-        <div class="strength-seg" id="seg3"></div>
-        <div class="strength-seg" id="seg4"></div>
-      </div>
-      <div id="passwordError" class="err-text mb-6" style="display:none;">All requirements must be met.</div>
-      <button class="btn-primary" onclick="validateStep3()">Continue →</button>
-    </div>
+<div class="admin-pill">
+<span class="admin-dot"></span>
+ADMIN REVIEW
+</div>
 
-    <div id="step4" style="display:none;">
-      <div class="field-label mb-2">Step 4</div>
-      <h2 style="font-size:28px; font-weight:700; margin-bottom:12px; letter-spacing:-0.03em;">Security PIN</h2>
-      <p style="color:var(--muted); font-size:15px; margin-bottom:32px;">Enter a 4-digit numeric code.</p>
-      <div class="flex justify-center gap-4 mb-8" id="pinBoxes">
-        <input type="password" class="pin-box" id="pin0" maxlength="1" inputmode="numeric" />
-        <input type="password" class="pin-box" id="pin1" maxlength="1" inputmode="numeric" />
-        <input type="password" class="pin-box" id="pin2" maxlength="1" inputmode="numeric" />
-        <input type="password" class="pin-box" id="pin3" maxlength="1" inputmode="numeric" />
-      </div>
-      <button class="btn-primary" onclick="validateStep4()">Forge Wallet ⚡</button>
-    </div>
+</header>
 
-    <div id="stepResult" style="display:none;" class="text-center">
-      <div class="mb-6 inline-flex items-center justify-center w-16 h-16 bg-emerald-500/10 border border-emerald-500/30 rounded-full">
-        <svg width="32" height="32" fill="none" stroke="#10b981" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-      </div>
-      <h2 style="font-size:28px; font-weight:700; margin-bottom:8px;">Wallet Ready</h2>
-      <p style="color:var(--muted); font-size:15px; margin-bottom:32px;">Your secure hash has been generated.</p>
-      
-      <div class="result-card mb-6 text-left">
-        <div class="field-label mb-2">Wallet Hash</div>
-        <p class="hash-display" id="hashDisplay"></p>
-      </div>
+<main class="main">
 
-      <button class="copy-btn w-full justify-center mb-6" id="copyBtn" onclick="copyHash()">
-        <span id="copyLabel">Copy Hash</span>
-      </button>
+<section class="panel">
 
-      <button onclick="resetAll()" style="color:var(--muted); font-weight:600; font-size:14px;">← Forge New Wallet</button>
-    </div>
+<div class="panel-top">
+<div class="label">
+<div class="label-icon">
+<i class="fa-solid fa-clipboard-check"></i>
+</div>
+ACCOUNT REQUEST
+</div>
 
-  </div>
+<div class="status-pill">PENDING REVIEW</div>
+</div>
+
+<h1>Review Request</h1>
+<p class="sub">Review the submitted Playcentrix account information and choose an action below.</p>
+
+<div class="request-banner">
+<div class="request-icon">
+<i class="fa-solid fa-user-plus"></i>
+</div>
+<div>
+<div class="request-title">New Wallet Registration</div>
+<div class="request-desc">Playcentrix Forge · Account creation</div>
+</div>
+</div>
+
+<div class="info-title">ACCOUNT INFORMATION</div>
+
+<div class="details" id="details">
+<div class="detail">
+<span class="detail-label">Request</span>
+<span class="detail-value">Reading hash...</span>
+</div>
+</div>
+
+<div class="action-title">REVIEW DECISION</div>
+
+<div class="actions">
+<button class="btn approve" id="approveBtn" type="button">
+<i class="fa-solid fa-check"></i>
+Approve
+</button>
+
+<button class="btn deny" id="denyBtn" type="button">
+<i class="fa-solid fa-xmark"></i>
+Deny
+</button>
+</div>
+
+<div class="status" id="status">
+<i class="fa-regular fa-clock"></i>
+&nbsp; Waiting for decision.
+</div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="footer-brand">
+<i class="fa-solid fa-layer-group"></i>
+PLAYCENTRIX WALLET
+</div>
+
+<div class="footer-right">
+<i class="fa-solid fa-sliders"></i>
+ADMIN PANEL
+</div>
+</footer>
+
 </div>
 
 <script>
-  const data = { name: '', username: '', password: '', pin: '' };
-  let currentStep = 1;
+const DB_URL = 'https://wallet-database.playcentrix.workers.dev/db';
+const $ = id => document.getElementById(id);
 
-  function showStep(n) {
-    ['step1','step2','step3','step4','stepResult'].forEach(id => document.getElementById(id).style.display = 'none');
-    const ids = {1:'step1',2:'step2',3:'step3',4:'step4',5:'stepResult'};
-    const el = document.getElementById(ids[n]);
-    el.style.display = 'block';
-    el.classList.add('animate-slide-up');
+function parseHash() {
+const raw = (location.hash || '').replace(/^#/, '');
+const params = new URLSearchParams(raw);
+const action = params.get('action') || 'review';
+const hash = params.get('hash') || '';
 
-    const pct = n === 5 ? 100 : (n / 4) * 100;
-    document.getElementById('progressFill').style.width = pct + '%';
-    const labels = ['STEP 1 OF 4','STEP 2 OF 4','STEP 3 OF 4','STEP 4 OF 4','COMPLETE'];
-    document.getElementById('stepLabel').textContent = labels[n - 1];
-    currentStep = n;
-  }
+if (!hash) return { action, hash: '', payload: null };
 
-  // Logic - Step 1
-  document.getElementById('inputName').addEventListener('input', function() {
-    document.getElementById('nameCount').textContent = this.value.length + '/10';
-  });
+const b64 = hash.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - hash.length % 4) % 4);
 
-  function validateStep1() {
-    const v = document.getElementById('inputName').value.trim();
-    if (v.length < 3) { showError('nameError'); return; }
-    data.name = v;
-    showStep(2);
-  }
+const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
 
-  // Logic - Step 2
-  document.getElementById('inputUsername').addEventListener('input', function() {
-    this.value = this.value.replace(/[^a-z0-9]/g, '').toLowerCase();
-    document.getElementById('usernameCount').textContent = this.value.length + '/20';
-  });
+return {
+action,
+hash,
+payload: JSON.parse(new TextDecoder().decode(bytes))
+};
+}
 
-  function validateStep2() {
-    const v = document.getElementById('inputUsername').value.trim();
-    if (v.length < 4) { showError('usernameError'); return; }
-    data.username = v;
-    showStep(3);
-  }
+let parsed = null;
 
-  // Logic - Step 3 (Password)
-  const colors = ['rgba(255,255,255,0.1)', '#FF453A', '#FF9F0A', '#30D158', '#2DD4BF'];
-  document.getElementById('inputPassword').addEventListener('input', function() {
-    const v = this.value;
-    let score = 0;
-    if (v.length >= 5) score++;
-    if (/[a-zA-Z]/.test(v) && /[0-9]/.test(v)) score++;
-    if (/[^a-zA-Z0-9]/.test(v)) score++;
-    if (v.length >= 10) score++;
-    for (let i = 1; i <= 4; i++) {
-      document.getElementById('seg' + i).style.background = i <= score ? colors[score] : 'rgba(255,255,255,0.08)';
-    }
-  });
+try {
 
-  function validateStep3() {
-    const v = document.getElementById('inputPassword').value;
-    if (v.length < 5 || !/[a-zA-Z]/.test(v) || !/[0-9]/.test(v) || !/[^a-zA-Z0-9]/.test(v)) {
-      showError('passwordError'); return;
-    }
-    data.password = v;
-    showStep(4);
-  }
+parsed = parseHash();
 
-  // Logic - Step 4 (PIN)
-  for (let i = 0; i < 4; i++) {
-    const el = document.getElementById('pin' + i);
-    el.addEventListener('input', function() {
-      this.value = this.value.replace(/[^0-9]/g, '').slice(-1);
-      if (this.value && i < 3) document.getElementById('pin' + (i+1)).focus();
-    });
-    el.addEventListener('keydown', function(e) {
-      if (e.key === 'Backspace' && !this.value && i > 0) document.getElementById('pin' + (i-1)).focus();
-    });
-  }
+if (!parsed.payload) {
 
-  function validateStep4() {
-    let pin = '';
-    for (let i = 0; i < 4; i++) pin += document.getElementById('pin' + i).value;
-    if (pin.length < 4) return;
-    data.pin = pin;
-    const raw = [data.name, data.username, data.password, data.pin].join('|');
-    document.getElementById('hashDisplay').textContent = btoa(unescape(encodeURIComponent(raw)));
-    showStep(5);
-  }
+$('details').innerHTML = `
+<div class="detail">
+<span class="detail-label">Request</span>
+<span class="detail-value">No hash payload found</span>
+</div>`;
 
-  function showError(id) {
-    const el = document.getElementById(id);
-    el.style.display = 'block';
-    setTimeout(() => el.style.display = 'none', 3000);
-  }
+} else {
 
-  function copyHash() {
-    navigator.clipboard.writeText(document.getElementById('hashDisplay').textContent);
-    document.getElementById('copyLabel').textContent = '✓ Copied';
-    setTimeout(() => document.getElementById('copyLabel').textContent = 'Copy Hash', 2000);
-  }
+$('details').innerHTML = `
 
-  function resetAll() {
-    location.reload();
-  }
+<div class="detail">
+<span class="detail-label">Action Hint</span>
+<span class="detail-value mono">${parsed.action}</span>
+</div>
 
-  showStep(1);
+<div class="detail">
+<span class="detail-label">Display Name</span>
+<span class="detail-value">${parsed.payload.displayName || ''}</span>
+</div>
+
+<div class="detail">
+<span class="detail-label">Username</span>
+<span class="detail-value mono username">@${parsed.payload.username || ''}</span>
+</div>
+
+<div class="detail">
+<span class="detail-label">PIN</span>
+<span class="detail-value mono pin-value">${parsed.payload.pin || ''}</span>
+</div>
+
+<div class="detail">
+<span class="detail-label">Timestamp</span>
+<span class="detail-value mono">${parsed.payload.ts ? new Date(parsed.payload.ts).toLocaleString() : '—'}</span>
+</div>
+
+`;
+
+const hashBox = document.createElement('div');
+hashBox.className = 'hash-box';
+
+hashBox.innerHTML = `
+<div class="hash-heading">
+<span class="hash-label">FORGE HASH</span>
+<i class="fa-solid fa-fingerprint hash-icon"></i>
+</div>
+<div class="hash-value"></div>
+`;
+
+hashBox.querySelector('.hash-value').textContent = parsed.hash;
+
+$('details').after(hashBox);
+
+}
+
+} catch (err) {
+
+$('details').textContent = 'Invalid hash: ' + err.message;
+
+}
+
+async function createAccount() {
+
+const p = parsed?.payload;
+
+if (!p?.username || !p?.pin) {
+throw new Error('Missing account payload.');
+}
+
+const res = await fetch(DB_URL, {
+cache: 'no-store',
+headers: {
+Accept: 'application/json'
+}
+});
+
+const db = await res.json();
+
+const users = Array.isArray(db.users) ? db.users : [];
+
+const username = String(p.username).toLowerCase();
+
+const existing = users.find(u =>
+String(u.username || '').toLowerCase() === username
+);
+
+const walletId = existing
+? existing.walletId
+: String(Math.floor(10000 + Math.random() * 90000));
+
+if (!existing) {
+
+users.push({
+walletId,
+username,
+displayName: String(p.displayName || username).slice(0, 15),
+password: '',
+pin: String(p.pin),
+balance: 0,
+lockerBalance: 0,
+friends: [],
+Type: 'PCX',
+plan: 'BASIC',
+isBlocked: false
+});
+
+db.users = users;
+
+const put = await fetch(DB_URL, {
+method: 'PUT',
+headers: {
+'Content-Type': 'application/json'
+},
+body: JSON.stringify(db)
+});
+
+if (!put.ok) {
+throw new Error('DB PUT failed: ' + put.status);
+}
+
+}
+
+return walletId;
+}
+
+$('approveBtn').onclick = async () => {
+
+$('status').className = 'status';
+$('status').innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> &nbsp; Creating account...';
+
+try {
+
+const walletId = await createAccount();
+
+$('status').className = 'status ok';
+
+$('status').textContent =
+`Approved & created @${parsed.payload.username} (Wallet ID: ${walletId}).`;
+
+} catch (err) {
+
+$('status').className = 'status err';
+$('status').textContent = err.message;
+
+}
+
+};
+
+$('denyBtn').onclick = () => {
+
+$('status').className = 'status err';
+
+$('status').textContent =
+`Denied @${parsed?.payload?.username || 'request'}. No account created.`;
+
+};
+
 </script>
+
 </body>
 </html>

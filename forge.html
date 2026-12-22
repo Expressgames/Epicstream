@@ -3,202 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#f4f6fb">
-<title>Playcentrix Forge</title>
+<meta name="theme-color" content="#070910">
+<title>Playcentrix — Club Forge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{
-  --bg:#f4f6fb;--surface:#fff;--ink:#141827;--muted:#6f7688;--line:#e8ebf3;
-  --blue:#356cf6;--blue-dark:#2453d6;--mint:#1eaa83;--red:#dc4655;
-  --radius:26px;--shadow:0 20px 55px rgba(34,48,85,.09);
-  --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --bg:#070910;--glass:rgba(16,20,34,.72);--glass-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.12);--ink:#f6f8ff;--muted:#9aa4be;
+  --accent:#4f7cff;--accent-2:#2dd4bf;--mint:#10b981;--red:#fb7185;
+  --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{
-  margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;
-  background:radial-gradient(ellipse at 12% 0%,rgba(53,108,246,.12),transparent 38%),var(--bg);
-  color:var(--ink);font-family:var(--font);
+  min-height:100dvh;display:grid;place-items:center;padding:20px;
+  background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;
 }
-.card{
-  width:min(100%,460px);background:rgba(255,255,255,.95);border:1px solid var(--line);
-  border-radius:var(--radius);padding:28px 26px;box-shadow:var(--shadow);
+.orb{
+  position:fixed;border-radius:999px;filter:blur(90px);pointer-events:none;z-index:0;
+  animation:drift 11s ease-in-out infinite alternate;
 }
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:15px}
-.brandmark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#4c83ff,#5b55dc)}
-.pill{font-size:11px;font-weight:800;color:var(--blue);background:#edf2ff;padding:6px 10px;border-radius:999px}
-.progress{height:6px;border-radius:999px;background:#edf0f6;overflow:hidden;margin-bottom:22px}
-.fill{height:100%;width:25%;background:linear-gradient(90deg,#356cf6,#6b8cff);transition:width .3s}
-h1{margin:0 0 6px;font-size:25px;font-weight:800;letter-spacing:-1px}
-.sub{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.55}
-.field{margin-bottom:15px}
-.row{display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px;font-weight:800}
-.mono{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:11px}
+.orb.a{width:420px;height:420px;top:-120px;left:-100px;background:rgba(79,124,255,.34)}
+.orb.b{width:380px;height:380px;bottom:-120px;right:-90px;background:rgba(45,212,191,.24);animation-delay:-4s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(32px,26px) scale(1.12)}}
+
+.shell{
+  position:relative;z-index:1;width:min(100%,460px);
+  background:var(--glass);border:1px solid var(--line);border-radius:28px;
+  padding:28px 24px;backdrop-filter:blur(26px) saturate(160%);
+  box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.mark{
+  width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#05070e;
+  background:linear-gradient(135deg,var(--accent-2),var(--accent));box-shadow:0 0 24px rgba(45,212,191,.35);
+}
+.badge{
+  font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+  padding:6px 10px;border-radius:999px;background:rgba(79,124,255,.18);color:#9cb8ff;border:1px solid rgba(79,124,255,.32);
+}
+.track{height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:24px}
+.fill{height:100%;width:25%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .42s cubic-bezier(.22,1,.36,1)}
+.step{animation:enter .36s cubic-bezier(.22,1,.36,1)}
+@keyframes enter{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin-bottom:20px}
+.field{margin-bottom:16px}
+.row{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent-2)}
 .wrap{position:relative}
 .prefix{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
-.input{width:100%;height:48px;border-radius:14px;border:1px solid #e3e7f0;background:#f8f9fc;padding:0 15px;font-size:15px;outline:none}
-.input.has-prefix{padding-left:33px}
-.input:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 4px rgba(53,108,246,.12)}
-.pin-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-.pin{height:58px;border-radius:14px;border:1px solid #e3e7f0;background:#f8f9fc;text-align:center;font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700}
-.btn{width:100%;height:48px;border:0;border-radius:15px;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn-blue{background:var(--blue);color:#fff}
-.btn-mint{background:var(--mint);color:#fff}
-.btn-ghost{background:#f3f5fa;color:#2b3244;margin-top:9px}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.err{color:var(--red);font-size:12px;font-weight:700;min-height:18px;margin-bottom:8px}
-.box{background:#f4f7ff;border:1px solid #dbe4ff;border-radius:18px;padding:16px;margin-bottom:14px}
-.code{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--blue-dark);word-break:break-all;margin-top:6px}
-.status{margin-top:12px;padding:12px 14px;border-radius:14px;background:#f7f8fc;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
-.status.ok{background:#ecf9f4;border-color:#c6eee0;color:#137a5b}
-.status.err{background:#fff1f2;border-color:#ffd6da;color:#b83141}
+.input{
+  width:100%;height:52px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(0,0,0,.32);color:var(--ink);padding:0 16px;font-size:15.5px;outline:none;transition:.2s;
+}
+.input.has-prefix{padding-left:34px}
+.input:focus{border-color:var(--accent-2);box-shadow:0 0 0 4px rgba(45,212,191,.14)}
+.pins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.pin{
+  height:62px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.32);
+  color:var(--ink);text-align:center;font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;outline:none;
+}
+.pin:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(79,124,255,.18);transform:translateY(-2px)}
+.btn{
+  width:100%;height:52px;border:0;border-radius:16px;font-weight:800;font-size:14.5px;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.18s;
+}
+.btn:active{transform:scale(.97)}
+.btn-club{background:linear-gradient(135deg,var(--accent),#6c5ce7);color:#fff;box-shadow:0 14px 34px rgba(79,124,255,.35)}
+.btn-mint{background:linear-gradient(135deg,var(--accent-2),var(--mint));color:#04130e;box-shadow:0 14px 34px rgba(45,212,191,.28)}
+.btn-ghost{background:var(--glass-2);color:var(--ink);border:1px solid var(--line);margin-top:10px}
+.err{color:var(--red);font-size:12.5px;font-weight:700;min-height:18px;margin-bottom:10px}
+.hash-box{
+  background:rgba(0,0,0,.38);border:1px solid rgba(45,212,191,.26);border-radius:18px;
+  padding:16px;margin-bottom:16px;
+}
+.hash-val{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent-2);word-break:break-all;margin-top:6px}
+.pending-note{
+  margin-top:12px;padding:12px 14px;border-radius:14px;font-size:12px;line-height:1.5;
+  background:rgba(79,124,255,.12);border:1px solid rgba(79,124,255,.28);color:#c7d6ff;
+}
 .hidden{display:none!important}
+
+/* Popup modal */
+.backdrop{
+  position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;
+  background:rgba(3,5,10,.72);backdrop-filter:blur(14px);
+}
+.backdrop.open{display:grid;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{
+  width:min(100%,390px);background:#0f1322;border:1px solid var(--line);border-radius:26px;
+  padding:28px 24px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.65);
+  animation:pop .28s cubic-bezier(.22,1,.36,1);
+}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(12px)}to{opacity:1;transform:none}}
+.ring{
+  width:64px;height:64px;margin:0 auto 16px;border-radius:999px;
+  border:3px solid rgba(255,255,255,.12);border-top-color:var(--accent-2);
+  animation:spin .85s linear infinite;
+}
+.ring.done{animation:none;border-color:var(--mint);background:rgba(16,185,129,.16);display:grid;place-items:center;color:var(--mint);font-size:26px}
+.ring.fail{animation:none;border-color:var(--red);background:rgba(251,113,133,.16);display:grid;place-items:center;color:var(--red);font-size:26px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal h2{font-size:21px;font-weight:800;margin-bottom:8px}
+.modal p{color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:18px}
 </style>
 </head>
 <body>
-<main class="card">
-  <div class="top">
-    <div class="brand"><div class="brandmark"><i class="fa-solid fa-layer-group"></i></div><span>Playcentrix Forge</span></div>
-    <span class="pill" id="pill">Step 1 of 4</span>
-  </div>
-  <div class="progress"><div class="fill" id="fill"></div></div>
+<div class="orb a"></div><div class="orb b"></div>
 
-  <section id="s1">
-    <h1>Display name</h1>
-    <p class="sub">Choose the public name for your wallet.</p>
+<main class="shell">
+  <div class="top">
+    <div class="brand"><div class="mark"><i class="fa-solid fa-bolt"></i></div><span>Playcentrix Forge</span></div>
+    <span class="badge" id="badge">Step 1 / 4</span>
+  </div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+
+  <section class="step" id="s1">
+    <h1>Display Name</h1>
+    <p class="sub">Pick the handle label that shows on your wallet.</p>
     <div class="field"><div class="row"><label for="name">Display Name</label><span class="mono" id="nameCnt">0/15</span></div><input id="name" class="input" maxlength="15" placeholder="Nova"></div>
     <div id="e1" class="err"></div>
-    <button class="btn btn-blue" type="button" id="b1">Continue <i class="fa-solid fa-arrow-right"></i></button>
+    <button class="btn btn-club" type="button" id="b1">Continue <i class="fa-solid fa-arrow-right"></i></button>
   </section>
 
-  <section id="s2" class="hidden">
+  <section class="step hidden" id="s2">
     <h1>Username</h1>
-    <p class="sub">Uppercase letters auto-convert to lowercase.</p>
+    <p class="sub">Auto-lowercased as you type — zero friction.</p>
     <div class="field"><div class="row"><label for="user">Username</label><span class="mono" id="userCnt">0/20</span></div><div class="wrap"><span class="prefix">@</span><input id="user" class="input has-prefix" maxlength="20" autocapitalize="none" spellcheck="false" placeholder="nova42"></div></div>
     <div id="e2" class="err"></div>
-    <button class="btn btn-blue" type="button" id="b2">Continue <i class="fa-solid fa-arrow-right"></i></button>
+    <button class="btn btn-club" type="button" id="b2">Continue <i class="fa-solid fa-arrow-right"></i></button>
     <button class="btn btn-ghost" type="button" onclick="step(1)">Back</button>
   </section>
 
-  <section id="s3" class="hidden">
+  <section class="step hidden" id="s3">
     <h1>Password</h1>
-    <p class="sub">At least 8 chars with a letter, number, and symbol.</p>
+    <p class="sub">8+ characters with a letter, number, and symbol.</p>
     <div class="field"><div class="row"><label for="pass">Password</label><span class="mono">8–24</span></div><input id="pass" class="input" type="password" maxlength="24" placeholder="••••••••"></div>
     <div id="e3" class="err"></div>
-    <button class="btn btn-blue" type="button" id="b3">Continue <i class="fa-solid fa-arrow-right"></i></button>
+    <button class="btn btn-club" type="button" id="b3">Continue <i class="fa-solid fa-arrow-right"></i></button>
     <button class="btn btn-ghost" type="button" onclick="step(2)">Back</button>
   </section>
 
-  <section id="s4" class="hidden">
+  <section class="step hidden" id="s4">
     <h1>Security PIN</h1>
-    <p class="sub">Enter a 4-digit PIN.</p>
-    <div class="pin-row">
+    <p class="sub">Set your 4-digit wallet PIN.</p>
+    <div class="pins">
       <input class="pin" id="p0" type="password" inputmode="numeric" maxlength="1">
       <input class="pin" id="p1" type="password" inputmode="numeric" maxlength="1">
       <input class="pin" id="p2" type="password" inputmode="numeric" maxlength="1">
       <input class="pin" id="p3" type="password" inputmode="numeric" maxlength="1">
     </div>
     <div id="e4" class="err"></div>
-    <button class="btn btn-blue" type="button" id="b4">Generate Code <i class="fa-solid fa-bolt"></i></button>
+    <button class="btn btn-club" type="button" id="b4">Forge Code <i class="fa-solid fa-wand-magic-sparkles"></i></button>
     <button class="btn btn-ghost" type="button" onclick="step(3)">Back</button>
   </section>
 
-  <section id="s5" class="hidden">
-    <h1>Forge Code Ready</h1>
-    <p class="sub">Tap <strong>Send Request</strong> to send Telegram URL buttons to <strong>@Bouyuuuuu_bot</strong>.</p>
-    <div class="box"><div class="row"><span>Forge Hash</span><span class="mono" id="meta">@user</span></div><div class="code" id="hashOut"></div></div>
+  <section class="step hidden" id="s5">
+    <h1>Code Forged</h1>
+    <p class="sub">Send the request to Telegram. No live polling — review can take a few days.</p>
+    <div class="hash-box"><div class="row"><span>Forge Hash</span><span class="mono" id="meta">@user</span></div><div class="hash-val" id="hashOut"></div></div>
     <button class="btn btn-mint" type="button" id="sendBtn"><i class="fa-solid fa-paper-plane"></i> Send Request</button>
-    <div id="status" class="status hidden"></div>
+    <button class="btn btn-ghost" type="button" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy Hash</button>
+    <div class="pending-note hidden" id="pendingBox"></div>
   </section>
 </main>
 
+<div class="backdrop" id="popup">
+  <div class="modal">
+    <div class="ring" id="ring"></div>
+    <h2 id="popTitle">Sending Request</h2>
+    <p id="popText">Dispatching your forge request to Telegram...</p>
+    <button class="btn btn-ghost hidden" type="button" id="popClose">Done</button>
+  </div>
+</div>
+
 <script>
+// Replace with a valid, non-revoked token from @BotFather (401 Unauthorized = bad/revoked token)
 const BOT_TOKEN = '7953958473:AAGI55Mwvq8U3Z1kH5Wh-PulEFU3C6LdhWE';
 const ADMIN_ID = '1561851616';
-// Must be HTTPS for Telegram URL buttons (e.g. https://your-site.github.io/approve.html)
-const APPROVE_PAGE_URL = new URL('./approve.html', window.location.href).href;
+const APPROVE_URL = new URL('./approve.html', location.href).href;
 
-const state = { displayName:'', username:'', password:'', pin:'', hash:'', approveUrl:'', denyUrl:'' };
+const state = { displayName:'', username:'', password:'', pin:'', hash:'' };
 const $ = id => document.getElementById(id);
 
-function toBase64Url(obj) {
+function b64url(obj){
   const bytes = new TextEncoder().encode(JSON.stringify(obj));
-  let bin = '';
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  let s = '';
+  for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 
 function step(n){
   ['s1','s2','s3','s4','s5'].forEach((id,i)=>$(id).classList.toggle('hidden',i+1!==n));
   $('fill').style.width = [25,50,75,100,100][n-1]+'%';
-  $('pill').textContent = n===5 ? 'Ready' : `Step ${n} of 4`;
-}
-function setStatus(msg, mode=''){
-  const el=$('status'); el.className='status'+(mode?' '+mode:''); el.textContent=msg;
+  $('badge').textContent = n===5 ? 'Forge Ready' : `Step ${n} / 4`;
 }
 
-$('name').addEventListener('input',()=>{$('nameCnt').textContent=$('name').value.length+'/15';});
+$('name').addEventListener('input',()=>{$('nameCnt').textContent=$('name').value.length+'/15'});
 $('user').addEventListener('input',()=>{
-  const el=$('user'), start=el.selectionStart, raw=el.value;
+  const el=$('user'), pos=el.selectionStart, raw=el.value;
   const clean=raw.toLowerCase().replace(/[^a-z0-9._]/g,'');
-  if(raw!==clean){const diff=raw.length-clean.length;el.value=clean;el.setSelectionRange(Math.max(0,start-diff),Math.max(0,start-diff));}
+  if(raw!==clean){
+    const diff=raw.length-clean.length;
+    el.value=clean;
+    el.setSelectionRange(Math.max(0,pos-diff),Math.max(0,pos-diff));
+  }
   $('userCnt').textContent=el.value.length+'/20';
 });
 
 for(let i=0;i<4;i++){
   const el=$('p'+i);
-  el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(-1);if(el.value&&i<3)$('p'+(i+1)).focus();});
-  el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&i>0)$('p'+(i-1)).focus();});
+  el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(-1);if(el.value&&i<3)$('p'+(i+1)).focus()});
+  el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&i>0)$('p'+(i-1)).focus()});
 }
 
-$('b1').onclick=()=>{const v=$('name').value.trim();if(v.length<2){$('e1').textContent='Enter at least 2 characters.';return}$('e1').textContent='';state.displayName=v;step(2)};
-$('b2').onclick=()=>{const v=$('user').value.trim().toLowerCase();if(v.length<3){$('e2').textContent='Enter at least 3 characters.';return}$('e2').textContent='';state.username=v;step(3)};
-$('b3').onclick=()=>{const v=$('pass').value;if(v.length<8||!/[a-zA-Z]/.test(v)||!/\d/.test(v)||!/[^a-zA-Z0-9]/.test(v)){$('e3').textContent='Use 8+ chars with a letter, number, and symbol.';return}$('e3').textContent='';state.password=v;step(4)};
+$('b1').onclick=()=>{const v=$('name').value.trim();if(v.length<2){$('e1').textContent='At least 2 characters.';return}$('e1').textContent='';state.displayName=v;step(2)};
+$('b2').onclick=()=>{const v=$('user').value.trim().toLowerCase();if(v.length<3){$('e2').textContent='At least 3 characters.';return}$('e2').textContent='';state.username=v;step(3)};
+$('b3').onclick=()=>{const v=$('pass').value;if(v.length<8||!/[a-zA-Z]/.test(v)||!/\d/.test(v)||!/[^a-zA-Z0-9]/.test(v)){$('e3').textContent='8+ chars with letter, number & symbol.';return}$('e3').textContent='';state.password=v;step(4)};
 $('b4').onclick=()=>{
   const pin=[0,1,2,3].map(i=>$('p'+i).value).join('');
   if(pin.length<4){$('e4').textContent='Enter all 4 PIN digits.';return}
-  $('e4').textContent=''; state.pin=pin;
-
-  const payload = {
-    displayName: state.displayName,
-    username: state.username,
-    pin: state.pin,
-    ts: Date.now()
-  };
-  state.hash = toBase64Url(payload);
-  state.approveUrl = `${APPROVE_PAGE_URL}#action=approve&hash=${state.hash}`;
-  state.denyUrl = `${APPROVE_PAGE_URL}#action=deny&hash=${state.hash}`;
-
+  $('e4').textContent='';state.pin=pin;
+  state.hash=b64url({displayName:state.displayName,username:state.username,pin:state.pin,ts:Date.now()});
   $('meta').textContent='@'+state.username;
   $('hashOut').textContent=state.hash;
   step(5);
 };
 
-$('sendBtn').onclick = async ()=>{
-  $('sendBtn').disabled = true;
-  setStatus('Sending URL buttons to @Bouyuuuuu_bot...');
+$('copyBtn').onclick=async()=>{
+  await navigator.clipboard.writeText(state.hash);
+  $('copyBtn').innerHTML='<i class="fa-solid fa-check"></i> Copied';
+};
+
+function openPopup(mode, title, text){
+  $('popup').classList.add('open');
+  const ring=$('ring');
+  ring.className='ring'+(mode==='done'?' done':mode==='fail'?' fail':'');
+  ring.innerHTML = mode==='done' ? '<i class="fa-solid fa-check"></i>' : mode==='fail' ? '<i class="fa-solid fa-xmark"></i>' : '';
+  $('popTitle').textContent=title;
+  $('popText').textContent=text;
+  $('popClose').classList.toggle('hidden', mode==='loading');
+}
+$('popClose').onclick=()=>$('popup').classList.remove('open');
+
+$('sendBtn').onclick=async()=>{
+  openPopup('loading','Sending Request','Sending your forge request with Approve & Deny URL buttons...');
+  const approveUrl=`${APPROVE_URL}#action=approve&hash=${state.hash}`;
+  const denyUrl=`${APPROVE_URL}#action=deny&hash=${state.hash}`;
   try{
-    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{
+    const res=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
         chat_id:ADMIN_ID,
         parse_mode:'HTML',
-        text:`<b>Playcentrix Account Request</b>\nName: <b>${state.displayName}</b>\nUsername: <code>@${state.username}</code>\nHash: <code>${state.hash.slice(0,32)}…</code>`,
+        text:`<b>Playcentrix Forge Request</b>\nName: <b>${state.displayName}</b>\nUsername: <code>@${state.username}</code>\nHash: <code>${state.hash.slice(0,32)}…</code>`,
         reply_markup:{inline_keyboard:[[
-          {text:'Approve',url:state.approveUrl},
-          {text:'Deny',url:state.denyUrl}
+          {text:'Approve',url:approveUrl},
+          {text:'Deny',url:denyUrl}
         ]]}
       })
     });
-    const data = await res.json();
-    if(!data.ok) throw new Error(data.description || 'Telegram rejected URL button');
-    setStatus('Sent! Open the Approve or Deny button in Telegram.','ok');
+    const data=await res.json();
+    if(!data.ok) throw new Error(data.description||'Telegram rejected request');
+
+    const pending=JSON.parse(localStorage.getItem('pcx_pending_forge')||'[]');
+    pending.unshift({username:state.username,displayName:state.displayName,hash:state.hash,sentAt:Date.now(),status:'pending'});
+    localStorage.setItem('pcx_pending_forge',JSON.stringify(pending.slice(0,25)));
+
+    $('pendingBox').classList.remove('hidden');
+    $('pendingBox').textContent=`Pending review for @${state.username}. No live response is waited on — can be accepted or denied within a few days.`;
+    openPopup('done','Request Sent','Queued for review. No live polling — it can be accepted or denied within a few days.');
   }catch(err){
-    $('sendBtn').disabled = false;
-    setStatus(err.message || 'Failed to send Telegram message.','err');
+    openPopup('fail','Request Failed',err.message||'Unauthorized or invalid request.');
   }
 };
 </script>

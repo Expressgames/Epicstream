@@ -3,285 +3,957 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#070910">
-<title>Playcentrix — Club Forge</title>
+<meta name="theme-color" content="#f5f7fb">
+<title>Playcentrix Forge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 <style>
 :root{
-  --bg:#070910;--glass:rgba(16,20,34,.72);--glass-2:rgba(255,255,255,.06);
-  --line:rgba(255,255,255,.12);--ink:#f6f8ff;--muted:#9aa4be;
-  --accent:#4f7cff;--accent-2:#2dd4bf;--mint:#10b981;--red:#fb7185;
-  --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+--bg:#f5f7fb;
+--white:#fff;
+--ink:#151b2b;
+--muted:#8b93a5;
+--blue:#356cf6;
+--blue2:#2455df;
+--line:#e9edf4;
+--soft:#f5f7fc;
+--green:#18a779;
+--red:#e24d5c;
+--font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+width:100%;
+height:100%;
+height:100dvh;
+margin:0;
+overflow:hidden;
+overscroll-behavior:none;
+touch-action:pan-x pan-y;
+}
+
 body{
-  min-height:100dvh;display:grid;place-items:center;padding:20px;
-  background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;
+background:var(--bg);
+color:var(--ink);
+font-family:var(--font);
+display:flex;
+flex-direction:column;
+-webkit-font-smoothing:antialiased;
 }
-.orb{
-  position:fixed;border-radius:999px;filter:blur(90px);pointer-events:none;z-index:0;
-  animation:drift 11s ease-in-out infinite alternate;
-}
-.orb.a{width:420px;height:420px;top:-120px;left:-100px;background:rgba(79,124,255,.34)}
-.orb.b{width:380px;height:380px;bottom:-120px;right:-90px;background:rgba(45,212,191,.24);animation-delay:-4s}
-@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(32px,26px) scale(1.12)}}
 
-.shell{
-  position:relative;z-index:1;width:min(100%,460px);
-  background:var(--glass);border:1px solid var(--line);border-radius:28px;
-  padding:28px 24px;backdrop-filter:blur(26px) saturate(160%);
-  box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
+button,input{
+font:inherit;
 }
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
-.mark{
-  width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#05070e;
-  background:linear-gradient(135deg,var(--accent-2),var(--accent));box-shadow:0 0 24px rgba(45,212,191,.35);
+
+button{
+cursor:pointer;
 }
-.badge{
-  font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
-  padding:6px 10px;border-radius:999px;background:rgba(79,124,255,.18);color:#9cb8ff;border:1px solid rgba(79,124,255,.32);
+
+.app{
+width:100%;
+height:100%;
+height:100dvh;
+display:flex;
+flex-direction:column;
+overflow:hidden;
+padding:
+env(safe-area-inset-top)
+max(20px,env(safe-area-inset-right))
+env(safe-area-inset-bottom)
+max(20px,env(safe-area-inset-left));
 }
-.track{height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:24px}
-.fill{height:100%;width:25%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .42s cubic-bezier(.22,1,.36,1)}
-.step{animation:enter .36s cubic-bezier(.22,1,.36,1)}
-@keyframes enter{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
-h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
-.sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin-bottom:20px}
-.field{margin-bottom:16px}
-.row{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px}
-.mono{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent-2)}
-.wrap{position:relative}
-.prefix{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
+
+.header{
+height:76px;
+min-height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--line);
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+}
+
+.logo{
+width:39px;
+height:39px;
+border-radius:13px;
+background:var(--blue);
+color:#fff;
+display:grid;
+place-items:center;
+font-size:17px;
+box-shadow:0 5px 13px rgba(53,108,246,.20);
+}
+
+.brand-name{
+font-size:16px;
+font-weight:800;
+letter-spacing:-.6px;
+}
+
+.brand-sub{
+font-size:10px;
+font-weight:700;
+color:var(--muted);
+margin-top:2px;
+letter-spacing:.5px;
+}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.header-status{
+display:flex;
+align-items:center;
+gap:7px;
+padding:8px 12px;
+border:1px solid var(--line);
+border-radius:30px;
+background:#fff;
+font-size:10px;
+font-weight:800;
+color:#677185;
+}
+
+.online-dot{
+width:7px;
+height:7px;
+background:#20b887;
+border-radius:50%;
+}
+
+.main{
+flex:1;
+min-height:0;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:12px 0;
+overflow:hidden;
+}
+
+.panel{
+width:100%;
+max-width:490px;
+max-height:100%;
+background:var(--white);
+border:1px solid var(--line);
+border-radius:25px;
+padding:clamp(20px,4vh,34px);
+box-shadow:0 8px 35px rgba(30,45,80,.045);
+display:flex;
+flex-direction:column;
+overflow:hidden;
+}
+
+.panel-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+.section-label{
+display:flex;
+align-items:center;
+gap:8px;
+font-size:10px;
+font-weight:800;
+letter-spacing:1px;
+color:var(--muted);
+text-transform:uppercase;
+}
+
+.section-icon{
+width:28px;
+height:28px;
+display:grid;
+place-items:center;
+border-radius:9px;
+background:#eff3ff;
+color:var(--blue);
+font-size:12px;
+}
+
+.step-pill{
+background:#eff3ff;
+color:var(--blue);
+font-size:10px;
+font-weight:800;
+padding:8px 12px;
+border-radius:30px;
+}
+
+.progress{
+height:4px;
+width:100%;
+background:#edf0f6;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:27px;
+}
+
+.fill{
+height:100%;
+width:25%;
+border-radius:20px;
+background:var(--blue);
+transition:width .35s ease;
+}
+
+h1{
+font-size:clamp(23px,5vw,29px);
+letter-spacing:-1.2px;
+line-height:1.2;
+font-weight:800;
+margin:0 0 8px;
+}
+
+.sub{
+font-size:12px;
+line-height:1.7;
+color:var(--muted);
+margin:0 0 25px;
+font-weight:500;
+}
+
+.field{
+margin-bottom:18px;
+}
+
+.row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:9px;
+}
+
+.row label{
+font-size:11px;
+font-weight:800;
+color:#343d51;
+}
+
+.mono{
+font-family:monospace;
+font-size:10px;
+color:var(--muted);
+font-weight:700;
+}
+
+.wrap{
+position:relative;
+}
+
+.prefix{
+position:absolute;
+left:16px;
+top:50%;
+transform:translateY(-50%);
+color:var(--blue);
+font-size:15px;
+font-weight:800;
+}
+
 .input{
-  width:100%;height:52px;border-radius:16px;border:1px solid var(--line);
-  background:rgba(0,0,0,.32);color:var(--ink);padding:0 16px;font-size:15.5px;outline:none;transition:.2s;
+width:100%;
+height:53px;
+border:1px solid #e6eaf2;
+border-radius:13px;
+background:#f8f9fc;
+padding:0 16px;
+color:var(--ink);
+font-size:14px;
+font-weight:600;
+outline:none;
+transition:.2s;
+appearance:none;
+-webkit-appearance:none;
 }
-.input.has-prefix{padding-left:34px}
-.input:focus{border-color:var(--accent-2);box-shadow:0 0 0 4px rgba(45,212,191,.14)}
-.pins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
-.pin{
-  height:62px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.32);
-  color:var(--ink);text-align:center;font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;outline:none;
-}
-.pin:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(79,124,255,.18);transform:translateY(-2px)}
-.btn{
-  width:100%;height:52px;border:0;border-radius:16px;font-weight:800;font-size:14.5px;
-  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.18s;
-}
-.btn:active{transform:scale(.97)}
-.btn-club{background:linear-gradient(135deg,var(--accent),#6c5ce7);color:#fff;box-shadow:0 14px 34px rgba(79,124,255,.35)}
-.btn-mint{background:linear-gradient(135deg,var(--accent-2),var(--mint));color:#04130e;box-shadow:0 14px 34px rgba(45,212,191,.28)}
-.btn-ghost{background:var(--glass-2);color:var(--ink);border:1px solid var(--line);margin-top:10px}
-.err{color:var(--red);font-size:12.5px;font-weight:700;min-height:18px;margin-bottom:10px}
-.hash-box{
-  background:rgba(0,0,0,.38);border:1px solid rgba(45,212,191,.26);border-radius:18px;
-  padding:16px;margin-bottom:16px;
-}
-.hash-val{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent-2);word-break:break-all;margin-top:6px}
-.pending-note{
-  margin-top:12px;padding:12px 14px;border-radius:14px;font-size:12px;line-height:1.5;
-  background:rgba(79,124,255,.12);border:1px solid rgba(79,124,255,.28);color:#c7d6ff;
-}
-.hidden{display:none!important}
 
-/* Popup modal */
-.backdrop{
-  position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;
-  background:rgba(3,5,10,.72);backdrop-filter:blur(14px);
+.input.has-prefix{
+padding-left:39px;
 }
-.backdrop.open{display:grid;animation:fade .2s ease}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.modal{
-  width:min(100%,390px);background:#0f1322;border:1px solid var(--line);border-radius:26px;
-  padding:28px 24px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.65);
-  animation:pop .28s cubic-bezier(.22,1,.36,1);
+
+.input::placeholder{
+color:#b0b7c5;
+font-weight:500;
 }
-@keyframes pop{from{opacity:0;transform:scale(.92) translateY(12px)}to{opacity:1;transform:none}}
-.ring{
-  width:64px;height:64px;margin:0 auto 16px;border-radius:999px;
-  border:3px solid rgba(255,255,255,.12);border-top-color:var(--accent-2);
-  animation:spin .85s linear infinite;
+
+.input:focus{
+border-color:var(--blue);
+background:#fff;
+box-shadow:0 0 0 3px rgba(53,108,246,.09);
 }
-.ring.done{animation:none;border-color:var(--mint);background:rgba(16,185,129,.16);display:grid;place-items:center;color:var(--mint);font-size:26px}
-.ring.fail{animation:none;border-color:var(--red);background:rgba(251,113,133,.16);display:grid;place-items:center;color:var(--red);font-size:26px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.modal h2{font-size:21px;font-weight:800;margin-bottom:8px}
-.modal p{color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:18px}
+
+.pin-row{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-bottom:19px;
+}
+
+.pin{
+width:100%;
+height:62px;
+border:1px solid #e6eaf2;
+border-radius:14px;
+background:#f8f9fc;
+text-align:center;
+font-size:24px;
+font-weight:800;
+color:var(--blue);
+outline:none;
+appearance:none;
+-webkit-appearance:none;
+}
+
+.pin:focus{
+background:#fff;
+border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(53,108,246,.09);
+}
+
+.btn{
+width:100%;
+height:51px;
+border:0;
+border-radius:13px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+font-size:12px;
+font-weight:800;
+transition:transform .15s,background .2s;
+}
+
+.btn:active{
+transform:scale(.985);
+}
+
+.btn-blue{
+background:var(--blue);
+color:white;
+box-shadow:0 5px 14px rgba(53,108,246,.17);
+}
+
+.btn-blue:active{
+background:var(--blue2);
+}
+
+.btn-mint{
+background:var(--green);
+color:white;
+box-shadow:0 5px 14px rgba(24,167,121,.15);
+}
+
+.btn-ghost{
+margin-top:10px;
+background:#f3f5f9;
+color:#566075;
+}
+
+.btn:disabled{
+opacity:.55;
+cursor:not-allowed;
+}
+
+.err{
+min-height:17px;
+font-size:10px;
+font-weight:700;
+color:var(--red);
+margin-bottom:8px;
+}
+
+.box{
+background:#f5f7ff;
+border:1px solid #e0e8ff;
+border-radius:15px;
+padding:16px;
+margin-bottom:17px;
+}
+
+.box .row{
+margin-bottom:8px;
+}
+
+.code{
+font-family:monospace;
+font-size:11px;
+font-weight:700;
+line-height:1.8;
+color:#315bd0;
+overflow-wrap:anywhere;
+word-break:break-all;
+}
+
+.status{
+margin-top:13px;
+padding:13px;
+border-radius:12px;
+background:#f5f7fa;
+border:1px solid var(--line);
+font-size:11px;
+font-weight:700;
+line-height:1.6;
+color:#687387;
+}
+
+.status.ok{
+background:#edfaf5;
+border-color:#ccefe1;
+color:#13835d;
+}
+
+.status.err{
+background:#fff1f2;
+border-color:#ffd8dc;
+color:#b83141;
+}
+
+.hidden{
+display:none!important;
+}
+
+.footer{
+height:53px;
+min-height:53px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-top:1px solid var(--line);
+color:#a0a7b6;
+font-size:9px;
+font-weight:700;
+}
+
+.footer-brand{
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.footer-brand i{
+color:var(--blue);
+}
+
+.footer-right{
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+@media(min-width:700px){
+.app{
+padding-left:35px;
+padding-right:35px;
+}
+.panel{
+padding:34px;
+}
+}
+
+@media(max-height:700px){
+.header{
+height:58px;
+min-height:58px;
+}
+.panel{
+padding:18px 22px;
+border-radius:20px;
+}
+.panel-top{
+margin-bottom:12px;
+}
+.progress{
+margin-bottom:16px;
+}
+.sub{
+margin-bottom:16px;
+}
+.field{
+margin-bottom:12px;
+}
+.input{
+height:46px;
+}
+.pin{
+height:50px;
+}
+.btn{
+height:45px;
+}
+.pin-row{
+margin-bottom:12px;
+}
+.footer{
+height:40px;
+min-height:40px;
+}
+}
+
+@media(max-width:360px){
+.app{
+padding-left:14px;
+padding-right:14px;
+}
+.panel{
+padding:19px 17px;
+}
+.brand-name{
+font-size:14px;
+}
+.header-status{
+padding:7px 9px;
+font-size:9px;
+}
+.pin-row{
+gap:8px;
+}
+}
+
+@media(max-height:570px){
+.panel{
+padding:12px 18px;
+}
+.panel-top{
+margin-bottom:9px;
+}
+.progress{
+margin-bottom:11px;
+}
+.sub{
+margin-bottom:11px;
+}
+.field{
+margin-bottom:8px;
+}
+.input{
+height:40px;
+}
+.pin{
+height:42px;
+}
+.btn{
+height:40px;
+}
+.pin-row{
+margin-bottom:8px;
+}
+}
 </style>
 </head>
+
 <body>
-<div class="orb a"></div><div class="orb b"></div>
 
-<main class="shell">
-  <div class="top">
-    <div class="brand"><div class="mark"><i class="fa-solid fa-bolt"></i></div><span>Playcentrix Forge</span></div>
-    <span class="badge" id="badge">Step 1 / 4</span>
-  </div>
-  <div class="track"><div class="fill" id="fill"></div></div>
+<div class="app">
 
-  <section class="step" id="s1">
-    <h1>Display Name</h1>
-    <p class="sub">Pick the handle label that shows on your wallet.</p>
-    <div class="field"><div class="row"><label for="name">Display Name</label><span class="mono" id="nameCnt">0/15</span></div><input id="name" class="input" maxlength="15" placeholder="Nova"></div>
-    <div id="e1" class="err"></div>
-    <button class="btn btn-club" type="button" id="b1">Continue <i class="fa-solid fa-arrow-right"></i></button>
-  </section>
+<header class="header">
+<div class="brand">
+<div class="logo">
+<i class="fa-solid fa-layer-group"></i>
+</div>
+<div>
+<div class="brand-name">Playcentrix</div>
+<div class="brand-sub">WALLET SERVICES</div>
+</div>
+</div>
 
-  <section class="step hidden" id="s2">
-    <h1>Username</h1>
-    <p class="sub">Auto-lowercased as you type — zero friction.</p>
-    <div class="field"><div class="row"><label for="user">Username</label><span class="mono" id="userCnt">0/20</span></div><div class="wrap"><span class="prefix">@</span><input id="user" class="input has-prefix" maxlength="20" autocapitalize="none" spellcheck="false" placeholder="nova42"></div></div>
-    <div id="e2" class="err"></div>
-    <button class="btn btn-club" type="button" id="b2">Continue <i class="fa-solid fa-arrow-right"></i></button>
-    <button class="btn btn-ghost" type="button" onclick="step(1)">Back</button>
-  </section>
+<div class="header-right">
+<div class="header-status">
+<span class="online-dot"></span>
+FORGE
+</div>
+</div>
+</header>
 
-  <section class="step hidden" id="s3">
-    <h1>Password</h1>
-    <p class="sub">8+ characters with a letter, number, and symbol.</p>
-    <div class="field"><div class="row"><label for="pass">Password</label><span class="mono">8–24</span></div><input id="pass" class="input" type="password" maxlength="24" placeholder="••••••••"></div>
-    <div id="e3" class="err"></div>
-    <button class="btn btn-club" type="button" id="b3">Continue <i class="fa-solid fa-arrow-right"></i></button>
-    <button class="btn btn-ghost" type="button" onclick="step(2)">Back</button>
-  </section>
+<main class="main">
 
-  <section class="step hidden" id="s4">
-    <h1>Security PIN</h1>
-    <p class="sub">Set your 4-digit wallet PIN.</p>
-    <div class="pins">
-      <input class="pin" id="p0" type="password" inputmode="numeric" maxlength="1">
-      <input class="pin" id="p1" type="password" inputmode="numeric" maxlength="1">
-      <input class="pin" id="p2" type="password" inputmode="numeric" maxlength="1">
-      <input class="pin" id="p3" type="password" inputmode="numeric" maxlength="1">
-    </div>
-    <div id="e4" class="err"></div>
-    <button class="btn btn-club" type="button" id="b4">Forge Code <i class="fa-solid fa-wand-magic-sparkles"></i></button>
-    <button class="btn btn-ghost" type="button" onclick="step(3)">Back</button>
-  </section>
+<div class="panel">
 
-  <section class="step hidden" id="s5">
-    <h1>Code Forged</h1>
-    <p class="sub">Send the request to Telegram. No live polling — review can take a few days.</p>
-    <div class="hash-box"><div class="row"><span>Forge Hash</span><span class="mono" id="meta">@user</span></div><div class="hash-val" id="hashOut"></div></div>
-    <button class="btn btn-mint" type="button" id="sendBtn"><i class="fa-solid fa-paper-plane"></i> Send Request</button>
-    <button class="btn btn-ghost" type="button" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy Hash</button>
-    <div class="pending-note hidden" id="pendingBox"></div>
-  </section>
+<div class="panel-top">
+<div class="section-label">
+<div class="section-icon">
+<i class="fa-solid fa-fingerprint"></i>
+</div>
+ACCOUNT CREATION
+</div>
+<div class="step-pill" id="pill">Step 1 of 4</div>
+</div>
+
+<div class="progress">
+<div class="fill" id="fill"></div>
+</div>
+
+<section id="s1">
+
+<h1>Display name</h1>
+<p class="sub">Choose the public name that will represent you across Playcentrix Wallet.</p>
+
+<div class="field">
+<div class="row">
+<label for="name">Display Name</label>
+<span class="mono" id="nameCnt">0/15</span>
+</div>
+<input id="name" class="input" maxlength="15" placeholder="Nova">
+</div>
+
+<div id="e1" class="err"></div>
+
+<button class="btn btn-blue" type="button" id="b1">
+Continue <i class="fa-solid fa-arrow-right"></i>
+</button>
+
+</section>
+
+<section id="s2" class="hidden">
+
+<h1>Username</h1>
+<p class="sub">Create your unique Playcentrix username. Uppercase letters automatically convert to lowercase.</p>
+
+<div class="field">
+<div class="row">
+<label for="user">Username</label>
+<span class="mono" id="userCnt">0/20</span>
+</div>
+
+<div class="wrap">
+<span class="prefix">@</span>
+<input id="user" class="input has-prefix" maxlength="20" autocapitalize="none" spellcheck="false" placeholder="nova42">
+</div>
+</div>
+
+<div id="e2" class="err"></div>
+
+<button class="btn btn-blue" type="button" id="b2">
+Continue <i class="fa-solid fa-arrow-right"></i>
+</button>
+
+<button class="btn btn-ghost" type="button" onclick="step(1)">
+<i class="fa-solid fa-arrow-left"></i> Back
+</button>
+
+</section>
+
+<section id="s3" class="hidden">
+
+<h1>Password</h1>
+<p class="sub">Create your account password to continue with your wallet registration.</p>
+
+<div class="field">
+<div class="row">
+<label for="pass">Password</label>
+<span class="mono">8–24 CHARACTERS</span>
+</div>
+<input id="pass" class="input" type="password" maxlength="24" placeholder="Enter password">
+</div>
+
+<div id="e3" class="err"></div>
+
+<button class="btn btn-blue" type="button" id="b3">
+Continue <i class="fa-solid fa-arrow-right"></i>
+</button>
+
+<button class="btn btn-ghost" type="button" onclick="step(2)">
+<i class="fa-solid fa-arrow-left"></i> Back
+</button>
+
+</section>
+
+<section id="s4" class="hidden">
+
+<h1>Security PIN</h1>
+<p class="sub">Set your four-digit wallet PIN to complete the account creation process.</p>
+
+<div class="row">
+<label>4-Digit PIN</label>
+<span class="mono">4 DIGITS</span>
+</div>
+
+<div class="pin-row">
+<input class="pin" id="p0" type="password" inputmode="numeric" maxlength="1">
+<input class="pin" id="p1" type="password" inputmode="numeric" maxlength="1">
+<input class="pin" id="p2" type="password" inputmode="numeric" maxlength="1">
+<input class="pin" id="p3" type="password" inputmode="numeric" maxlength="1">
+</div>
+
+<div id="e4" class="err"></div>
+
+<button class="btn btn-blue" type="button" id="b4">
+Generate Code <i class="fa-solid fa-bolt"></i>
+</button>
+
+<button class="btn btn-ghost" type="button" onclick="step(3)">
+<i class="fa-solid fa-arrow-left"></i> Back
+</button>
+
+</section>
+
+<section id="s5" class="hidden">
+
+<h1>Forge Code Ready</h1>
+<p class="sub">Your Playcentrix account request is ready. Send the request to complete the registration process.</p>
+
+<div class="box">
+<div class="row">
+<label>FORGE HASH</label>
+<span class="mono" id="meta">@user</span>
+</div>
+<div class="code" id="hashOut"></div>
+</div>
+
+<button class="btn btn-mint" type="button" id="sendBtn">
+<i class="fa-solid fa-paper-plane"></i>
+Send Request
+</button>
+
+<div id="status" class="status hidden"></div>
+
+</section>
+
+</div>
 </main>
 
-<div class="backdrop" id="popup">
-  <div class="modal">
-    <div class="ring" id="ring"></div>
-    <h2 id="popTitle">Sending Request</h2>
-    <p id="popText">Dispatching your forge request to Telegram...</p>
-    <button class="btn btn-ghost hidden" type="button" id="popClose">Done</button>
-  </div>
+<footer class="footer">
+<div class="footer-brand">
+<i class="fa-solid fa-layer-group"></i>
+PLAYCENTRIX WALLET
+</div>
+<div class="footer-right">
+<i class="fa-regular fa-circle-check"></i>
+FORGE REGISTRATION
+</div>
+</footer>
+
 </div>
 
 <script>
-// Replace with a valid, non-revoked token from @BotFather (401 Unauthorized = bad/revoked token)
 const BOT_TOKEN = '8256952869:AAEdIpQH3AiWCx3R53xOK3KdIFk5upfvT8w';
 const ADMIN_ID = '1561851616';
-const APPROVE_URL = new URL('./approve.html', location.href).href;
 
-const state = { displayName:'', username:'', password:'', pin:'', hash:'' };
+const APPROVE_PAGE_URL = new URL('./approve.html', window.location.href).href;
+
+const state = {
+displayName:'',
+username:'',
+password:'',
+pin:'',
+hash:'',
+approveUrl:'',
+denyUrl:''
+};
+
 const $ = id => document.getElementById(id);
 
-function b64url(obj){
-  const bytes = new TextEncoder().encode(JSON.stringify(obj));
-  let s = '';
-  for (const b of bytes) s += String.fromCharCode(b);
-  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function toBase64Url(obj) {
+const bytes = new TextEncoder().encode(JSON.stringify(obj));
+let bin = '';
+for (const b of bytes) bin += String.fromCharCode(b);
+return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
 function step(n){
-  ['s1','s2','s3','s4','s5'].forEach((id,i)=>$(id).classList.toggle('hidden',i+1!==n));
-  $('fill').style.width = [25,50,75,100,100][n-1]+'%';
-  $('badge').textContent = n===5 ? 'Forge Ready' : `Step ${n} / 4`;
+['s1','s2','s3','s4','s5'].forEach((id,i)=>{
+$(id).classList.toggle('hidden',i+1!==n);
+});
+
+$('fill').style.width = [25,50,75,100,100][n-1]+'%';
+$('pill').textContent = n===5 ? 'Ready' : `Step ${n} of 4`;
 }
 
-$('name').addEventListener('input',()=>{$('nameCnt').textContent=$('name').value.length+'/15'});
+function setStatus(msg, mode=''){
+const el=$('status');
+el.className='status'+(mode?' '+mode:'');
+el.textContent=msg;
+}
+
+$('name').addEventListener('input',()=>{
+$('nameCnt').textContent=$('name').value.length+'/15';
+});
+
 $('user').addEventListener('input',()=>{
-  const el=$('user'), pos=el.selectionStart, raw=el.value;
-  const clean=raw.toLowerCase().replace(/[^a-z0-9._]/g,'');
-  if(raw!==clean){
-    const diff=raw.length-clean.length;
-    el.value=clean;
-    el.setSelectionRange(Math.max(0,pos-diff),Math.max(0,pos-diff));
-  }
-  $('userCnt').textContent=el.value.length+'/20';
+const el=$('user');
+const start=el.selectionStart;
+const raw=el.value;
+const clean=raw.toLowerCase().replace(/[^a-z0-9._]/g,'');
+
+if(raw!==clean){
+const diff=raw.length-clean.length;
+el.value=clean;
+el.setSelectionRange(
+Math.max(0,start-diff),
+Math.max(0,start-diff)
+);
+}
+
+$('userCnt').textContent=el.value.length+'/20';
 });
 
 for(let i=0;i<4;i++){
-  const el=$('p'+i);
-  el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(-1);if(el.value&&i<3)$('p'+(i+1)).focus()});
-  el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&i>0)$('p'+(i-1)).focus()});
+const el=$('p'+i);
+
+el.addEventListener('input',()=>{
+el.value=el.value.replace(/\D/g,'').slice(-1);
+
+if(el.value&&i<3){
+$('p'+(i+1)).focus();
+}
+});
+
+el.addEventListener('keydown',e=>{
+if(e.key==='Backspace'&&!el.value&&i>0){
+$('p'+(i-1)).focus();
+}
+});
 }
 
-$('b1').onclick=()=>{const v=$('name').value.trim();if(v.length<2){$('e1').textContent='At least 2 characters.';return}$('e1').textContent='';state.displayName=v;step(2)};
-$('b2').onclick=()=>{const v=$('user').value.trim().toLowerCase();if(v.length<3){$('e2').textContent='At least 3 characters.';return}$('e2').textContent='';state.username=v;step(3)};
-$('b3').onclick=()=>{const v=$('pass').value;if(v.length<8||!/[a-zA-Z]/.test(v)||!/\d/.test(v)||!/[^a-zA-Z0-9]/.test(v)){$('e3').textContent='8+ chars with letter, number & symbol.';return}$('e3').textContent='';state.password=v;step(4)};
+$('b1').onclick=()=>{
+const v=$('name').value.trim();
+
+if(v.length<2){
+$('e1').textContent='Enter at least 2 characters.';
+return;
+}
+
+$('e1').textContent='';
+state.displayName=v;
+step(2);
+};
+
+$('b2').onclick=()=>{
+const v=$('user').value.trim().toLowerCase();
+
+if(v.length<3){
+$('e2').textContent='Enter at least 3 characters.';
+return;
+}
+
+$('e2').textContent='';
+state.username=v;
+step(3);
+};
+
+$('b3').onclick=()=>{
+const v=$('pass').value;
+
+if(
+v.length<8||
+!/[a-zA-Z]/.test(v)||
+!/\d/.test(v)||
+!/[^a-zA-Z0-9]/.test(v)
+){
+$('e3').textContent='Use 8+ chars with a letter, number, and symbol.';
+return;
+}
+
+$('e3').textContent='';
+state.password=v;
+step(4);
+};
+
 $('b4').onclick=()=>{
-  const pin=[0,1,2,3].map(i=>$('p'+i).value).join('');
-  if(pin.length<4){$('e4').textContent='Enter all 4 PIN digits.';return}
-  $('e4').textContent='';state.pin=pin;
-  state.hash=b64url({displayName:state.displayName,username:state.username,pin:state.pin,ts:Date.now()});
-  $('meta').textContent='@'+state.username;
-  $('hashOut').textContent=state.hash;
-  step(5);
-};
+const pin=[0,1,2,3].map(i=>$('p'+i).value).join('');
 
-$('copyBtn').onclick=async()=>{
-  await navigator.clipboard.writeText(state.hash);
-  $('copyBtn').innerHTML='<i class="fa-solid fa-check"></i> Copied';
-};
-
-function openPopup(mode, title, text){
-  $('popup').classList.add('open');
-  const ring=$('ring');
-  ring.className='ring'+(mode==='done'?' done':mode==='fail'?' fail':'');
-  ring.innerHTML = mode==='done' ? '<i class="fa-solid fa-check"></i>' : mode==='fail' ? '<i class="fa-solid fa-xmark"></i>' : '';
-  $('popTitle').textContent=title;
-  $('popText').textContent=text;
-  $('popClose').classList.toggle('hidden', mode==='loading');
+if(pin.length<4){
+$('e4').textContent='Enter all 4 PIN digits.';
+return;
 }
-$('popClose').onclick=()=>$('popup').classList.remove('open');
 
-$('sendBtn').onclick=async()=>{
-  openPopup('loading','Sending Request','Sending your forge request with Approve & Deny URL buttons...');
-  const approveUrl=`${APPROVE_URL}#action=approve&hash=${state.hash}`;
-  const denyUrl=`${APPROVE_URL}#action=deny&hash=${state.hash}`;
-  try{
-    const res=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        chat_id:ADMIN_ID,
-        parse_mode:'HTML',
-        text:`<b>Playcentrix Forge Request</b>\nName: <b>${state.displayName}</b>\nUsername: <code>@${state.username}</code>\nHash: <code>${state.hash.slice(0,32)}…</code>`,
-        reply_markup:{inline_keyboard:[[
-          {text:'Approve',url:approveUrl},
-          {text:'Deny',url:denyUrl}
-        ]]}
-      })
-    });
-    const data=await res.json();
-    if(!data.ok) throw new Error(data.description||'Telegram rejected request');
+$('e4').textContent='';
+state.pin=pin;
 
-    const pending=JSON.parse(localStorage.getItem('pcx_pending_forge')||'[]');
-    pending.unshift({username:state.username,displayName:state.displayName,hash:state.hash,sentAt:Date.now(),status:'pending'});
-    localStorage.setItem('pcx_pending_forge',JSON.stringify(pending.slice(0,25)));
+const payload = {
+displayName:state.displayName,
+username:state.username,
+pin:state.pin,
+ts:Date.now()
+};
 
-    $('pendingBox').classList.remove('hidden');
-    $('pendingBox').textContent=`Pending review for @${state.username}. No live response is waited on — can be accepted or denied within a few days.`;
-    openPopup('done','Request Sent','Queued for review. No live polling — it can be accepted or denied within a few days.');
-  }catch(err){
-    openPopup('fail','Request Failed',err.message||'Unauthorized or invalid request.');
-  }
+state.hash=toBase64Url(payload);
+
+state.approveUrl =
+`${APPROVE_PAGE_URL}#action=approve&hash=${state.hash}`;
+
+state.denyUrl =
+`${APPROVE_PAGE_URL}#action=deny&hash=${state.hash}`;
+
+$('meta').textContent='@'+state.username;
+$('hashOut').textContent=state.hash;
+
+step(5);
+};
+
+$('sendBtn').onclick = async ()=>{
+$('sendBtn').disabled=true;
+
+setStatus('Sending Your Request to Admin');
+
+try{
+
+const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify({
+chat_id:ADMIN_ID,
+parse_mode:'HTML',
+text:`<b>Playcentrix Account Request</b>\nName: <b>${state.displayName}</b>\nUsername: <code>@${state.username}</code>\nHash: <code>${state.hash.slice(0,32)}…</code>`,
+reply_markup:{
+inline_keyboard:[[
+{
+text:'Approve',
+url:state.approveUrl
+},
+{
+text:'Deny',
+url:state.denyUrl
+}
+]]
+}
+})
+});
+
+const data=await res.json();
+
+if(!data.ok){
+throw new Error(data.description || 'Telegram rejected URL button');
+}
+
+setStatus(
+'Sent! Open the Approve or Deny button in Telegram.',
+'ok'
+);
+
+}catch(err){
+
+$('sendBtn').disabled=false;
+
+setStatus(
+err.message || 'Failed to send Telegram message.',
+'err'
+);
+
+}
 };
 </script>
+
 </body>
 </html>

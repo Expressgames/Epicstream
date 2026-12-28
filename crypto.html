@@ -29,6 +29,8 @@
 .saved-add-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
 .saved-add-row .field{margin-bottom:0}
 .saved-search{margin-top:3px}
+.saved-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px;align-items:end}
+.saved-toolbar .field{margin-bottom:0}
 .saved-accounts-list{display:flex;flex-direction:column;gap:10px}
 .saved-account-row{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid #edf0f6;border-radius:17px;background:#fff;min-width:0;position:relative}
 .saved-avatar{width:43px;height:43px;flex:0 0 43px;border-radius:15px;display:grid;place-items:center;background:#eaf0ff;color:#315fdb;font-size:15px;font-weight:850}
@@ -48,7 +50,7 @@
 .saved-menu button:hover{background:#f2f5fc}
 .saved-menu button.remove{color:#c73647}
 .saved-add-row .primary-btn{min-height:48px;white-space:nowrap}
-@media(max-width:520px){.saved-add-row{grid-template-columns:1fr}.saved-add-row .primary-btn{width:100%}.saved-account-row{padding:11px;gap:9px}.saved-avatar{width:38px;height:38px;flex-basis:38px;border-radius:13px}.saved-account-actions{gap:4px}.saved-pay-btn{min-height:36px;padding:0 9px}.saved-more-btn{height:36px;width:31px}.saved-account-badges{margin-top:5px}}
+@media(max-width:520px){.saved-add-row{grid-template-columns:1fr}.saved-toolbar{grid-template-columns:1fr}.saved-add-row .primary-btn{width:100%}.saved-account-row{padding:11px;gap:9px}.saved-avatar{width:38px;height:38px;flex-basis:38px;border-radius:13px}.saved-account-actions{gap:4px}.saved-pay-btn{min-height:36px;padding:0 9px}.saved-more-btn{height:36px;width:31px}.saved-account-badges{margin-top:5px}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
@@ -60,7 +62,7 @@ img,canvas,video,svg{max-width:100%}
 @media(max-width:780px){
   .topbar{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));}
   .layout{padding-left:clamp(12px,4vw,18px);padding-right:clamp(12px,4vw,18px);padding-bottom:calc(88px + var(--safe-bottom));}
-  .mobile-nav{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:calc(8px + var(--safe-bottom));min-height:64px;height:64px;gap:3px;padding:6px;border-radius:20px;}
+  .mobile-nav{position:fixed;left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:0;transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform;min-height:64px;height:64px;gap:3px;padding:6px 6px calc(6px + var(--safe-bottom));border-radius:20px 20px 0 0;}
   .mobile-nav .nav-btn{flex:1 1 0;min-width:0;width:0;max-width:none;min-height:50px;height:50px;padding:5px 1px;gap:4px;border-radius:14px;font-size:clamp(8px,2.65vw,10px);line-height:1.05;letter-spacing:-.12px;white-space:nowrap;}
   .mobile-nav .nav-btn i{width:auto;min-width:0;font-size:16px;line-height:1;}
   .mobile-nav .nav-btn span{display:block;max-width:100%;overflow:hidden;text-overflow:clip;}
@@ -75,7 +77,7 @@ img,canvas,video,svg{max-width:100%}
   .primary-btn,.secondary-btn,.danger-btn{min-height:46px;}
 }
 @media(max-width:360px){
-  .mobile-nav{left:6px;right:6px;padding:5px;gap:2px;}
+  .mobile-nav{left:6px;right:6px;padding:5px 5px calc(5px + var(--safe-bottom));gap:2px;}
   .mobile-nav .nav-btn{font-size:8px;gap:4px;border-radius:12px;}
   .mobile-nav .nav-btn i{font-size:15px;}
   .layout{padding-left:10px;padding-right:10px;}
@@ -85,7 +87,7 @@ img,canvas,video,svg{max-width:100%}
 @media(max-height:520px) and (orientation:landscape) and (max-width:900px){
   .topbar{position:relative;height:54px;}
   .layout{padding-top:12px;padding-bottom:calc(80px + var(--safe-bottom));}
-  .mobile-nav{height:58px;min-height:58px;bottom:calc(5px + var(--safe-bottom));}
+  .mobile-nav{height:58px;min-height:58px;bottom:0;}
   .mobile-nav .nav-btn{height:46px;min-height:46px;}
   .auth-wrap{margin-top:10px;margin-bottom:16px;}
   .pin-wrap{margin-top:8px;margin-bottom:14px;}
@@ -112,10 +114,6 @@ img,canvas,video,svg{max-width:100%}
 .saved-page-actions{display:flex;gap:8px;flex:0 0 auto}
 @media(max-width:780px){.quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.saved-access-card{padding:15px 13px;gap:9px}.saved-access-icon{width:38px;height:38px;flex-basis:38px;border-radius:12px}.saved-access-copy strong{font-size:12px}.saved-access-copy small{font-size:9px}}
 @media(max-width:380px){.saved-access-card{gap:7px;padding:13px 10px}.saved-access-icon{width:34px;height:34px;flex-basis:34px}.saved-access-copy small{font-size:8.5px}}
-
-
-
-
 </style>
 </head>
 <body>
@@ -161,9 +159,9 @@ img,canvas,video,svg{max-width:100%}
     <div class="layout">
       <aside class="sidebar" aria-label="Primary navigation">
         <div class="side-label">Workspace</div>
-        <button class="nav-btn active" data-pane="home" onclick="navigateTo('home')"><i class="fa-solid fa-house"></i> Overview</button>
         <button class="nav-btn" data-pane="send" onclick="navigateTo('send')"><i class="fa-solid fa-paper-plane"></i> Send PCX</button>
         <button class="nav-btn" data-pane="locker" onclick="navigateTo('locker')"><i class="fa-solid fa-vault"></i> PCX Locker</button>
+        <button class="nav-btn active" data-pane="home" onclick="navigateTo('home')"><i class="fa-solid fa-house"></i> Overview</button>
         <button class="nav-btn" data-pane="activity" onclick="navigateTo('activity')"><i class="fa-solid fa-clock-rotate-left"></i> Recent activity</button>
         <div class="side-label" style="margin-top:15px">Account</div>
         <button class="nav-btn" data-pane="profile" onclick="navigateTo('profile')"><i class="fa-regular fa-user"></i> Profile & plan</button>
@@ -211,9 +209,9 @@ img,canvas,video,svg{max-width:100%}
         </section>
 
         <section class="pane" id="pane-saved">
-          <div class="page-head"><div><h1>Saved accounts</h1><p>Save up to 20 wallets for quick payments.</p></div><div class="saved-page-actions"><button class="icon-btn" aria-label="Back to overview" onclick="navigateTo('home')"><i class="fa-solid fa-arrow-left"></i></button><button class="icon-btn" aria-label="Refresh saved accounts" onclick="refreshNow()"><i class="fa-solid fa-arrows-rotate"></i></button></div></div>
+          <div class="page-head"><div><h1>Saved accounts</h1><p>Save up to 50 wallets for quick payments.</p></div><div class="saved-page-actions"><button class="icon-btn" aria-label="Back to overview" onclick="navigateTo('home')"><i class="fa-solid fa-arrow-left"></i></button><button class="icon-btn" aria-label="Refresh saved accounts" onclick="refreshNow()"><i class="fa-solid fa-arrows-rotate"></i></button></div></div>
           <section class="content-card">
-            <div class="card-heading"><div><h2>Add a wallet</h2><p>Enter the five-digit wallet ID. Payment still requires your PIN.</p></div><span class="tag" id="savedCountTag">0 / 20</span></div>
+            <div class="card-heading"><div><h2>Add a wallet</h2><p>Enter the five-digit wallet ID. Payment still requires your PIN.</p></div><span class="tag" id="savedCountTag">0 / 50</span></div>
             <form id="addSavedForm" class="saved-add-row">
               <div class="field"><label for="savedWalletIdInput">Wallet ID</label><div class="input-wrap"><i class="fa-solid fa-wallet"></i><input class="input has-icon" id="savedWalletIdInput" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" placeholder="5-digit ID" required></div></div>
               <button type="submit" class="primary-btn" id="addSavedButton"><i class="fa-solid fa-plus"></i> Save account</button>
@@ -221,8 +219,11 @@ img,canvas,video,svg{max-width:100%}
             <div id="savedAddError" class="error-text" role="alert"></div>
           </section>
           <section class="content-card">
-            <div class="card-heading"><div><h2>Your saved wallets</h2><p>Pinned accounts first, followed by recent payees from the last 15 days.</p></div></div>
-            <div class="field saved-search"><label for="savedSearchInput">Search accounts</label><div class="input-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="input has-icon" id="savedSearchInput" type="search" placeholder="Name or wallet ID"></div></div>
+            <div class="card-heading"><div><h2>Your saved wallets</h2><p>Pinned accounts first, sorted by Recents or Alphabetical.</p></div></div>
+            <div class="saved-toolbar">
+              <div class="field saved-search"><label for="savedSearchInput">Search accounts</label><div class="input-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="input has-icon" id="savedSearchInput" type="search" placeholder="Name or wallet ID"></div></div>
+              <div class="field"><label for="savedSortSelect">Sort</label><select class="select" id="savedSortSelect"><option value="recents" selected>Recents</option><option value="alpha">Alphabetical (A–Z)</option></select></div>
+            </div>
             <div id="savedAccountsList" class="saved-accounts-list"></div>
           </section>
         </section>
@@ -252,7 +253,7 @@ img,canvas,video,svg{max-width:100%}
         </section>
       </main>
     </div>
-    <nav class="mobile-nav" aria-label="Mobile navigation"><button class="nav-btn active" data-pane="home" onclick="navigateTo('home')"><i class="fa-solid fa-house"></i><span>Home</span></button><button class="nav-btn" data-pane="send" onclick="navigateTo('send')"><i class="fa-solid fa-paper-plane"></i><span>Send</span></button><button class="nav-btn" data-pane="locker" onclick="navigateTo('locker')"><i class="fa-solid fa-vault"></i><span>Locker</span></button><button class="nav-btn" data-pane="activity" onclick="navigateTo('activity')"><i class="fa-solid fa-clock-rotate-left"></i><span>Activity</span></button><button class="nav-btn" data-pane="profile" onclick="navigateTo('profile')"><i class="fa-regular fa-user"></i><span>Profile</span></button></nav>
+    <nav class="mobile-nav" aria-label="Mobile navigation"><button class="nav-btn" data-pane="send" onclick="navigateTo('send')"><i class="fa-solid fa-paper-plane"></i><span>Send</span></button><button class="nav-btn" data-pane="locker" onclick="navigateTo('locker')"><i class="fa-solid fa-vault"></i><span>Locker</span></button><button class="nav-btn active" data-pane="home" onclick="navigateTo('home')"><i class="fa-solid fa-house"></i><span>Home</span></button><button class="nav-btn" data-pane="activity" onclick="navigateTo('activity')"><i class="fa-solid fa-clock-rotate-left"></i><span>Activity</span></button><button class="nav-btn" data-pane="profile" onclick="navigateTo('profile')"><i class="fa-regular fa-user"></i><span>Profile</span></button></nav>
   </div>
 </div>
 
@@ -289,6 +290,7 @@ img,canvas,video,svg{max-width:100%}
 const API_URL = 'https://wallet-database.playcentrix.workers.dev/db';
 const WALLET_LIMIT = 25000;
 const LOCKER_LIMIT = 100000;
+const SAVED_ACCOUNTS_LIMIT = 50;
 const PLAN_NAMES = {BASIC:'Basic',PREMIUM:'Premium',ELITE:'Elite',ADMIN:'Admin'};
 let db = {};
 let users = [];
@@ -322,7 +324,7 @@ function normalizeUser(user){
   if(!Number.isFinite(Number(user.balance))) user.balance = 0;
   if(!Number.isFinite(Number(user.lockerBalance))) user.lockerBalance = 0;
   if(!Array.isArray(user.friends)) user.friends = [];
-  user.friends = [...new Set(user.friends.map(f=>String(typeof f==='object'?(f?.walletId??f?.id??''):f).trim()).filter(id=>/^\d{5}$/.test(id)))].slice(0,20);
+  user.friends = [...new Set(user.friends.map(f=>String(typeof f==='object'?(f?.walletId??f?.id??''):f).trim()).filter(id=>/^\d{5}$/.test(id)))].slice(0,SAVED_ACCOUNTS_LIMIT);
   if(!user.Type) user.Type = 'PCX';
   if(!user.plan) user.plan = 'BASIC';
   return user;
@@ -343,6 +345,7 @@ function toast(message, type='success'){
 const DEFAULT_BIOMETRIC_MAX_AMOUNT = 1000;
 const biometricLimitStorageKey = username => 'pcx_wallet_local_biometric_limit_v1_' + location.hostname + '_' + String(username || '').toLowerCase();
 let pendingBiometricLimit = null;
+let pendingBiometricEnable = false;
 function getBiometricLimit(){if(!currentUser)return DEFAULT_BIOMETRIC_MAX_AMOUNT;const raw=Number(localStorage.getItem(biometricLimitStorageKey(currentUser.username)));return Number.isInteger(raw)&&raw>=1&&raw<=10000?raw:DEFAULT_BIOMETRIC_MAX_AMOUNT}
 function renderBiometricLimit(){if($('biometricLimitInput'))$('biometricLimitInput').value=String(getBiometricLimit())}
 function beginBiometricLimitChange(){if(!currentUser)return;const value=Number($('biometricLimitInput').value);if(!Number.isInteger(value)||value<1||value>10000){toast('Enter a whole-number limit between 1 and 10,000 PCX.','error');renderBiometricLimit();return}if(value===getBiometricLimit()){toast('Your biometric limit is already set to this amount.');return}pendingBiometricLimit=value;setPinMode('changeBiometricLimit');buildKeypad();openView('pinView')}
@@ -359,6 +362,15 @@ async function enableBiometricPayments(){
   try{
     const platformAvailable=await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
     if(!platformAvailable){toast('This browser or device does not offer a supported built-in authenticator.','error');return}
+  }catch{}
+  pendingBiometricEnable=true;
+  setPinMode('enableBiometric');
+  buildKeypad();
+  openView('pinView');
+}
+async function completeEnableBiometricPayments(){
+  if(!currentUser)return;
+  try{
     const userId=randomBytes(16);const challenge=randomBytes(32);
     const credential=await navigator.credentials.create({publicKey:{challenge,rp:{name:'Playcentrix Wallet',id:location.hostname},user:{id:userId,name:String(currentUser.username),displayName:String(currentUser.displayName||currentUser.username)},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},timeout:60000,attestation:'none'}});
     if(!credential)throw new Error('The device did not create a passkey.');
@@ -411,13 +423,10 @@ function navigateTo(pane){
 }
 function currentPlan(){return normalizePlan(currentUser?.plan)}
 function planCopy(plan=currentPlan()){
-  if(plan==='ADMIN') return {delay:0};
-  if(plan==='ELITE') return {delay:250};
-  if(plan==='PREMIUM') return {delay:1000+Math.floor(Math.random()*500)};
-  return {delay:3000+Math.floor(Math.random()*1000)};
+  return {delay:2500};
 }
 function setUserFromDB(username){currentUser=users.find(u=>String(u.username||'').toLowerCase()===String(username||'').toLowerCase())||null;return currentUser}
-function publicCachedUser(user){return {walletId:String(user.walletId??''),plan:normalizePlan(user.plan),displayName:String(user.displayName??''),username:String(user.username??''),balance:num(user.balance),lockerBalance:num(user.lockerBalance),friends:Array.isArray(user.friends)?user.friends.slice(0,20):[],Type:String(user.Type||'PCX'),isBlocked:!!user.isBlocked}}
+function publicCachedUser(user){return {walletId:String(user.walletId??''),plan:normalizePlan(user.plan),displayName:String(user.displayName??''),username:String(user.username??''),balance:num(user.balance),lockerBalance:num(user.lockerBalance),friends:Array.isArray(user.friends)?user.friends.slice(0,SAVED_ACCOUNTS_LIMIT):[],Type:String(user.Type||'PCX'),isBlocked:!!user.isBlocked}}
 function bytesToHex(bytes){return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')}
 async function digestPin(pin,salt){if(!window.crypto?.subtle||!window.TextEncoder)return null;const buf=new TextEncoder().encode(String(salt)+'|'+String(pin));return bytesToHex(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)))}
 async function storeOfflinePinVerifier(username,pin){try{if(!window.crypto?.subtle||!window.crypto?.getRandomValues)return;const key=localPinVerifierKey(username);let saved=JSON.parse(localStorage.getItem(key)||'null');if(!saved?.salt){const bytes=crypto.getRandomValues(new Uint8Array(16));saved={salt:bytesToHex(bytes),hash:''}}const hash=await digestPin(pin,saved.salt);if(hash&&saved.hash!==hash){saved.hash=hash;localStorage.setItem(key,JSON.stringify(saved))}}catch(err){console.debug('Offline PIN verifier unavailable',err)}}
@@ -474,7 +483,7 @@ $('loginForm').addEventListener('submit', async event=>{
 });
 
 function setPinMode(mode){pinMode=mode;enteredPin='';isVerifying=false;$('pinError').textContent='';$('pinDots').querySelectorAll('.pin-dot').forEach(d=>d.classList.remove('filled'));
-  const cfg={login:['One last check','Enter your 4-digit wallet PIN to unlock your account.'],transfer:['Confirm transfer','Enter your wallet PIN to authorise this PCX transfer.'],deposit:['Confirm locker deposit','Enter your wallet PIN to move PCX into your locker.'],withdraw:['Confirm locker withdrawal','Enter your wallet PIN to move PCX back to your wallet.'],changeName:['Confirm profile update','Enter your wallet PIN to save your new display name.'],changePassword:['Change password','Enter your wallet PIN to continue.'],deleteAccount:['Verify account deletion','Enter your wallet PIN to continue with permanent deletion.'],changeBiometricLimit:['Change biometric limit','Enter your wallet PIN to save the new biometric transaction limit.']};
+  const cfg={login:['One last check','Enter your 4-digit wallet PIN to unlock your account.'],transfer:['Confirm transfer','Enter your wallet PIN to authorise this PCX transfer.'],deposit:['Confirm locker deposit','Enter your wallet PIN to move PCX into your locker.'],withdraw:['Confirm locker withdrawal','Enter your wallet PIN to move PCX back to your wallet.'],changeName:['Confirm profile update','Enter your wallet PIN to save your new display name.'],changePassword:['Change password','Enter your wallet PIN to continue.'],deleteAccount:['Verify account deletion','Enter your wallet PIN to continue with permanent deletion.'],changeBiometricLimit:['Change biometric limit','Enter your wallet PIN to save the new biometric transaction limit.'],enableBiometric:['Verify PIN for biometrics','Enter your 4-digit wallet PIN before enrolling device biometrics.']};
   $('pinTitle').textContent=(cfg[mode]||cfg.login)[0];$('pinSubtitle').textContent=(cfg[mode]||cfg.login)[1];$('pinCancel').textContent=mode==='login'?'Sign out instead':'Cancel and go back';
   if(currentUser && (mode==='transfer' || mode==='deposit' || mode==='withdraw')){$('pinSubtitle').textContent=`${mode==='transfer'?`Send ${money(pendingAction?.amount)} PCX to ${pendingAction?.receiverName||'the selected wallet'}`:mode==='deposit'?`Add ${money(pendingAction?.amount)} PCX to your locker instantly.`:`Withdraw ${money(pendingAction?.amount)} PCX instantly.`} Enter your wallet PIN to confirm.`}
 }
@@ -499,6 +508,7 @@ async function verifyPin(){
   if(checkBlocked(actual)){isVerifying=false;return}
   const mode=pinMode;isVerifying=false;enteredPin='';updatePinDots();
   if(mode==='login'){renderWallet();openView('walletView');navigateTo('home');if(offlineMode)toast('No Internet · wallet is read-only until reconnected','error');return}
+  if(mode==='enableBiometric'){pendingBiometricEnable=false;renderWallet();openView('walletView');navigateTo('profile');await completeEnableBiometricPayments();return}
   if(mode==='transfer'){await startTransferProcessing();return}
   if(mode==='deposit'||mode==='withdraw'){await executeLockerMove(mode);return}
   if(mode==='changeName'){await executeNameChange();return}
@@ -506,11 +516,11 @@ async function verifyPin(){
   if(mode==='changePassword'){openPasswordChangeModal();return}
   if(mode==='deleteAccount'){openConfirm('Delete this account permanently?','Your wallet profile will be removed from the connected database. This action cannot be undone.',()=>deleteAccountNow(),'Delete forever','danger');return}
 }
-function cancelPinFlow(){enteredPin='';pendingAction=null;isVerifying=false;if(pinMode==='login'){logout(true);return}renderWallet();openView('walletView');navigateTo(pinMode==='deposit'||pinMode==='withdraw'?'locker':pinMode==='transfer'?'send':'profile');pendingBiometricLimit=null}
+function cancelPinFlow(){enteredPin='';pendingAction=null;pendingBiometricEnable=false;isVerifying=false;if(pinMode==='login'){logout(true);return}renderWallet();openView('walletView');navigateTo(pinMode==='deposit'||pinMode==='withdraw'?'locker':pinMode==='transfer'?'send':'profile');pendingBiometricLimit=null}
 function checkBlocked(user){if(user?.isBlocked){$('blockedScreen').classList.add('visible');return true}$('blockedScreen').classList.remove('visible');return false}
 function renderWallet(){if(!currentUser)return;currentUser=normalizeUser(currentUser);const name=canonicalName(currentUser.displayName)||currentUser.username||'there';
   $('helloName').textContent=name;$('topAvatar').textContent=(name.charAt(0)||'P').toUpperCase();$('homePlan').textContent=(PLAN_NAMES[currentPlan()]||'Basic').toUpperCase()+' PLAN';$('homePlanStat').textContent=PLAN_NAMES[currentPlan()]||'Basic';$('homeBalance').textContent=money(currentUser.balance);$('homeWalletId').textContent=currentUser.walletId||'-----';$('sendAvailable').textContent=money(currentUser.balance)+' PCX';$('sendPlanTag').textContent=PLAN_NAMES[currentPlan()]||'Basic';$('transferLimitText').textContent=`Maximum wallet balance: ${WALLET_LIMIT.toLocaleString()} PCX.`;
-  $('homePlanHint').textContent='';$('savedCountTag').textContent=`${(currentUser.friends||[]).length} / 20`;$('profileAvatar').textContent=(name.charAt(0)||'P').toUpperCase();$('profileName').textContent=name;$('profileUsername').textContent='@'+(currentUser.username||'')+' · Wallet '+(currentUser.walletId||'-----');$('profilePlanBadge').textContent=PLAN_NAMES[currentPlan()]||'Basic';$('profileWalletId').textContent=currentUser.walletId||'-----';$('profileUserValue').textContent='@'+(currentUser.username||'');$('profileAccountStatus').textContent=currentUser.isBlocked?'Blocked':'Active';$('profileAccountStatus').style.color=currentUser.isBlocked?'var(--red)':'var(--mint)';$('lockerBalance').textContent=money(currentUser.lockerBalance)+' PCX';$('depositHint').textContent='Available wallet: '+money(currentUser.balance)+' PCX';$('withdrawHint').textContent='Locker available: '+money(currentUser.lockerBalance)+' PCX';
+  $('homePlanHint').textContent='';$('savedCountTag').textContent=`${(currentUser.friends||[]).length} / ${SAVED_ACCOUNTS_LIMIT}`;$('profileAvatar').textContent=(name.charAt(0)||'P').toUpperCase();$('profileName').textContent=name;$('profileUsername').textContent='@'+(currentUser.username||'')+' · Wallet '+(currentUser.walletId||'-----');$('profilePlanBadge').textContent=PLAN_NAMES[currentPlan()]||'Basic';$('profileWalletId').textContent=currentUser.walletId||'-----';$('profileUserValue').textContent='@'+(currentUser.username||'');$('profileAccountStatus').textContent=currentUser.isBlocked?'Blocked':'Active';$('profileAccountStatus').style.color=currentUser.isBlocked?'var(--red)':'var(--mint)';$('lockerBalance').textContent=money(currentUser.lockerBalance)+' PCX';$('depositHint').textContent='Available wallet: '+money(currentUser.balance)+' PCX';$('withdrawHint').textContent='Locker available: '+money(currentUser.lockerBalance)+' PCX';
   const lock=num(currentUser.lockerBalance),pct=Math.max(0,Math.min(100,lock/LOCKER_LIMIT*100));$('lockerTrack').style.width=pct+'%';$('lockerUsed').textContent=money(lock)+' PCX used';$('lockerLeft').textContent=money(Math.max(0,LOCKER_LIMIT-lock))+' PCX left';renderHomeActivity();renderFullActivity();renderSavedAccounts();renderBiometricSettings();
 }
 function goHomeAndToast(message){renderWallet();openView('walletView');navigateTo('home');if(message)toast(message)}
@@ -522,15 +532,16 @@ function renderActivity(targetId,limit){const holder=$(targetId);if(!holder)retu
 function renderHomeActivity(){renderActivity('homeActivity',4)}function renderFullActivity(){renderActivity('fullActivity',100)}
 function pinnedAccounts(){try{const v=JSON.parse(localStorage.getItem(pinnedAccountsKey())||'[]');return Array.isArray(v)?v.map(String):[]}catch{return []}}
 function pinnedAccountsKey(){return 'pcx_wallet_pinned_accounts_v1_'+String(currentUser?.username||'').toLowerCase()}
-function writePinnedAccounts(ids){localStorage.setItem(pinnedAccountsKey(),JSON.stringify([...new Set(ids.map(String))].slice(0,20)))}
+function writePinnedAccounts(ids){localStorage.setItem(pinnedAccountsKey(),JSON.stringify([...new Set(ids.map(String))].slice(0,SAVED_ACCOUNTS_LIMIT)))}
 function activityRecipientId(item){if(item?.receiverId&&/^\d{5}$/.test(String(item.receiverId)))return String(item.receiverId);const match=String(item?.detail||'').match(/\b(\d{5})\b/);return match?match[1]:''}
-function recentPayeeStats(){const cutoff=Date.now()-15*24*60*60*1000;const stats={};for(const item of activityItems()){const when=Date.parse(item.at||'');if(!Number.isFinite(when)||when<cutoff||when>Date.now()+60000)continue;const id=activityRecipientId(item);if(!id)continue;if(!stats[id])stats[id]={count:0,last:0};stats[id].count++;stats[id].last=Math.max(stats[id].last,when)}return stats}
+function recentPayeeLastPaid(){const stats={};for(const item of activityItems()){if(item?.direction!=='out'&&!/sent/i.test(String(item?.type||'')))continue;const when=Date.parse(item.at||'');if(!Number.isFinite(when)||when>Date.now()+60000)continue;const id=activityRecipientId(item);if(!id)continue;if(!stats[id]||when>stats[id])stats[id]=when}return stats}
 function toggleSavedMenu(id){const menu=$('saved-menu-'+id);if(!menu)return;document.querySelectorAll('.saved-menu').forEach(m=>{if(m!==menu)m.classList.add('hidden')});menu.classList.toggle('hidden')}
-function renderSavedAccounts(){const holder=$('savedAccountsList');if(!holder||!currentUser)return;const ids=(Array.isArray(currentUser.friends)?currentUser.friends:[]).slice(0,20);const query=String($('savedSearchInput')?.value||'').trim().toLowerCase();const pinned=new Set(pinnedAccounts());const recent=recentPayeeStats();const saved=ids.map(id=>({id:String(id),user:users.find(u=>String(u.walletId)===String(id))||null})).sort((a,b)=>{const ap=pinned.has(a.id)?1:0,bp=pinned.has(b.id)?1:0;if(ap!==bp)return bp-ap;const ar=recent[a.id]?.last||0,br=recent[b.id]?.last||0;if(ar!==br)return br-ar;return String(a.user?.displayName||a.user?.username||a.id).localeCompare(String(b.user?.displayName||b.user?.username||b.id))});const list=saved.filter(({id,user})=>[id,user?.displayName,user?.username].some(x=>String(x||'').toLowerCase().includes(query)));holder.innerHTML='';$('savedCountTag').textContent=`${ids.length} / 20`;if(!list.length){holder.innerHTML=`<div class="empty-state"><i class="fa-solid fa-address-book"></i><strong>${ids.length?'No matches':'No saved accounts yet'}</strong><span>${ids.length?'Try a different name or wallet ID.':'Add a wallet ID above to make future payments easier.'}</span></div>`;return}for(const {id,user} of list){const name=String(user?.displayName||user?.username||'Wallet '+id);const isPinned=pinned.has(id);const recentInfo=recent[id];const row=document.createElement('div');row.className='saved-account-row';const safeName=escapeHTML(name);row.innerHTML=`<div class="saved-avatar">${escapeHTML(name.charAt(0).toUpperCase()||'P')}</div><div class="saved-account-copy"><strong>${safeName}</strong><small>Wallet ID · ${escapeHTML(id)}${user?.username?' · @'+escapeHTML(user.username):''}</small><div class="saved-account-badges">${isPinned?'<span class="saved-mini-badge pinned"><i class="fa-solid fa-thumbtack"></i> Pinned</span>':''}${recentInfo?`<span class="saved-mini-badge recent">Paid ${recentInfo.count}× in 15 days</span>`:''}${!user?'<span class="saved-mini-badge">Not found</span>':''}</div></div><div class="saved-account-actions"><button class="primary-btn saved-pay-btn" ${!user?'disabled':''} onclick="paySavedAccount('${id}')"><i class="fa-solid fa-paper-plane"></i> Pay</button><div class="saved-more-wrap"><button class="saved-more-btn" aria-label="More options for saved account ${id}" aria-expanded="false" onclick="toggleSavedMenu('${id}')">⋯</button><div class="saved-menu hidden" id="saved-menu-${id}"><button onclick="toggleSavedPin('${id}')"><i class="fa-solid fa-thumbtack"></i> ${isPinned?'Unpin account':'Pin account'}</button><button class="remove" onclick="removeSavedAccount('${id}')"><i class="fa-solid fa-trash"></i> Remove account</button></div></div></div>`;holder.appendChild(row)}}
+function renderSavedAccounts(){const holder=$('savedAccountsList');if(!holder||!currentUser)return;const ids=(Array.isArray(currentUser.friends)?currentUser.friends:[]).slice(0,SAVED_ACCOUNTS_LIMIT);const query=String($('savedSearchInput')?.value||'').trim().toLowerCase();const sortMode=$('savedSortSelect')?.value==='alpha'?'alpha':'recents';const pinned=new Set(pinnedAccounts());const lastPaid=recentPayeeLastPaid();const saved=ids.map(id=>({id:String(id),user:users.find(u=>String(u.walletId)===String(id))||null})).sort((a,b)=>{const ap=pinned.has(a.id)?1:0,bp=pinned.has(b.id)?1:0;if(ap!==bp)return bp-ap;if(sortMode==='alpha')return String(a.user?.displayName||a.user?.username||a.id).localeCompare(String(b.user?.displayName||b.user?.username||b.id));const ar=lastPaid[a.id]||0,br=lastPaid[b.id]||0;if(ar!==br)return br-ar;return String(a.user?.displayName||a.user?.username||a.id).localeCompare(String(b.user?.displayName||b.user?.username||b.id))});const list=saved.filter(({id,user})=>[id,user?.displayName,user?.username].some(x=>String(x||'').toLowerCase().includes(query)));holder.innerHTML='';$('savedCountTag').textContent=`${ids.length} / ${SAVED_ACCOUNTS_LIMIT}`;if(!list.length){holder.innerHTML=`<div class="empty-state"><i class="fa-solid fa-address-book"></i><strong>${ids.length?'No matches':'No saved accounts yet'}</strong><span>${ids.length?'Try a different name or wallet ID.':'Add a wallet ID above to make future payments easier.'}</span></div>`;return}for(const {id,user} of list){const name=String(user?.displayName||user?.username||'Wallet '+id);const isPinned=pinned.has(id);const isRecent=!!lastPaid[id];const row=document.createElement('div');row.className='saved-account-row';const safeName=escapeHTML(name);row.innerHTML=`<div class="saved-avatar">${escapeHTML(name.charAt(0).toUpperCase()||'P')}</div><div class="saved-account-copy"><strong>${safeName}</strong><small>Wallet ID · ${escapeHTML(id)}${user?.username?' · @'+escapeHTML(user.username):''}</small><div class="saved-account-badges">${isPinned?'<span class="saved-mini-badge pinned"><i class="fa-solid fa-thumbtack"></i> Pinned</span>':''}${isRecent?'<span class="saved-mini-badge recent">Recent</span>':''}${!user?'<span class="saved-mini-badge">Not found</span>':''}</div></div><div class="saved-account-actions"><button class="primary-btn saved-pay-btn" ${!user?'disabled':''} onclick="paySavedAccount('${id}')"><i class="fa-solid fa-paper-plane"></i> Pay</button><div class="saved-more-wrap"><button class="saved-more-btn" aria-label="More options for saved account ${id}" aria-expanded="false" onclick="toggleSavedMenu('${id}')">⋯</button><div class="saved-menu hidden" id="saved-menu-${id}"><button onclick="toggleSavedPin('${id}')"><i class="fa-solid fa-thumbtack"></i> ${isPinned?'Unpin account':'Pin account'}</button><button class="remove" onclick="removeSavedAccount('${id}')"><i class="fa-solid fa-trash"></i> Remove account</button></div></div></div>`;holder.appendChild(row)}}
 $('savedSearchInput').addEventListener('input',renderSavedAccounts);
+$('savedSortSelect').addEventListener('change',renderSavedAccounts);
 $('savedWalletIdInput').addEventListener('input',()=>{$('savedWalletIdInput').value=$('savedWalletIdInput').value.replace(/\D/g,'').slice(0,5);$('savedAddError').textContent=''});
 $('addSavedForm').addEventListener('submit',event=>{event.preventDefault();addSavedAccount()});
-async function addSavedAccount(){if(isBusy)return;const id=$('savedWalletIdInput').value.trim(),err=$('savedAddError');err.textContent='';if(!requireInternet()){err.textContent='No Internet connection. Saved accounts were not changed.';return}if(!/^\d{5}$/.test(id)){err.textContent='Enter a valid five-digit wallet ID.';return}if(String(id)===String(currentUser?.walletId)){err.textContent='You cannot save your own wallet.';return}if((currentUser?.friends||[]).length>=20){err.textContent='You can save up to 20 accounts.';return}if((currentUser?.friends||[]).map(String).includes(id)){err.textContent='This wallet is already saved.';return}isBusy=true;showLoader(true,'Saving account…');try{await fetchDatabase();const me=users.find(u=>String(u.username).toLowerCase()===String(currentUser.username).toLowerCase());const target=users.find(u=>String(u.walletId)===id);if(!me)throw new Error('Your account could not be found.');if(!target)throw new Error('No account was found with that wallet ID.');if((me.friends||[]).length>=20)throw new Error('You can save up to 20 accounts.');if((me.friends||[]).map(String).includes(id))throw new Error('This wallet is already saved.');me.friends=[...(me.friends||[]),id].slice(0,20);db.users=users;await saveDatabase();await fetchDatabase();const persistedMe=users.find(u=>String(u.username).toLowerCase()===String(currentUser.username).toLowerCase());if(!persistedMe||(persistedMe.friends||[]).map(String).includes(id)===false)throw new Error('The database did not confirm the saved account.');currentUser=persistedMe;$('savedWalletIdInput').value='';showLoader(false);renderWallet();navigateTo('saved');toast('Account saved')}catch(e){showLoader(false);err.textContent=e.message||'Could not save account.';if(!navigator.onLine||/internet|network|fetch|failed to fetch|load failed|abort/i.test(String(e.message))) {offlineMode=true;setConnection(false,'No Internet');err.textContent='No Internet connection. Saved accounts were not changed.';if(restoreCachedSnapshot())renderWallet()}else{setUserFromDB(localStorage.getItem(localSessionKey));if(currentUser)renderWallet()}}finally{isBusy=false}}
+async function addSavedAccount(){if(isBusy)return;const id=$('savedWalletIdInput').value.trim(),err=$('savedAddError');err.textContent='';if(!requireInternet()){err.textContent='No Internet connection. Saved accounts were not changed.';return}if(!/^\d{5}$/.test(id)){err.textContent='Enter a valid five-digit wallet ID.';return}if(String(id)===String(currentUser?.walletId)){err.textContent='You cannot save your own wallet.';return}if((currentUser?.friends||[]).length>=SAVED_ACCOUNTS_LIMIT){err.textContent=`You can save up to ${SAVED_ACCOUNTS_LIMIT} accounts.`;return}if((currentUser?.friends||[]).map(String).includes(id)){err.textContent='This wallet is already saved.';return}isBusy=true;showLoader(true,'Saving account…');try{await fetchDatabase();const me=users.find(u=>String(u.username).toLowerCase()===String(currentUser.username).toLowerCase());const target=users.find(u=>String(u.walletId)===id);if(!me)throw new Error('Your account could not be found.');if(!target)throw new Error('No account was found with that wallet ID.');if((me.friends||[]).length>=SAVED_ACCOUNTS_LIMIT)throw new Error(`You can save up to ${SAVED_ACCOUNTS_LIMIT} accounts.`);if((me.friends||[]).map(String).includes(id))throw new Error('This wallet is already saved.');me.friends=[...(me.friends||[]),id].slice(0,SAVED_ACCOUNTS_LIMIT);db.users=users;await saveDatabase();await fetchDatabase();const persistedMe=users.find(u=>String(u.username).toLowerCase()===String(currentUser.username).toLowerCase());if(!persistedMe||(persistedMe.friends||[]).map(String).includes(id)===false)throw new Error('The database did not confirm the saved account.');currentUser=persistedMe;$('savedWalletIdInput').value='';showLoader(false);renderWallet();navigateTo('saved');toast('Account saved')}catch(e){showLoader(false);err.textContent=e.message||'Could not save account.';if(!navigator.onLine||/internet|network|fetch|failed to fetch|load failed|abort/i.test(String(e.message))) {offlineMode=true;setConnection(false,'No Internet');err.textContent='No Internet connection. Saved accounts were not changed.';if(restoreCachedSnapshot())renderWallet()}else{setUserFromDB(localStorage.getItem(localSessionKey));if(currentUser)renderWallet()}}finally{isBusy=false}}
 function toggleSavedPin(id){const pinned=pinnedAccounts();writePinnedAccounts(pinned.includes(String(id))?pinned.filter(x=>x!==String(id)):[...pinned,String(id)]);document.querySelectorAll('.saved-menu').forEach(m=>m.classList.add('hidden'));renderSavedAccounts();toast(pinned.includes(String(id))?'Account unpinned':'Account pinned')}
 function paySavedAccount(id){if(!requireInternet())return;const user=users.find(u=>String(u.walletId)===String(id));if(!user){toast('This saved wallet could not be found. Refresh and try again.','error');return}if(user.isBlocked||num(user.balance)>=WALLET_LIMIT){toast('This user cannot accept transactions right now.','error');return}$('transferReceiverId').value=String(id);$('transferAmount').value='';$('transferError').textContent='';updateRecipientPreview();document.querySelectorAll('.saved-menu').forEach(m=>m.classList.add('hidden'));navigateTo('send');setTimeout(()=>$('transferAmount').focus(),80)}
 function removeSavedAccount(id){document.querySelectorAll('.saved-menu').forEach(m=>m.classList.add('hidden'));if(!requireInternet())return;openConfirm('Remove saved account?','This removes the wallet from your saved list. It does not change either wallet balance.',()=>removeSavedAccountNow(String(id)),'Remove','danger')}

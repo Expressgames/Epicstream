@@ -117,17 +117,31 @@ img,canvas,video,svg{max-width:100%}
 .speed-btn:hover{background:#d2e3fc;transform:translateY(-1px)}
 .speed-btn:active{transform:scale(.95)}
 
-/* Story Studio */
-.story-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
-.story-preview-wrap{background:#fff;border:1px solid var(--rule);border-radius:24px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 6px 20px rgba(15,23,42,.04)}
-#storyCanvas{width:100%;max-width:316px;aspect-ratio:9/16;border-radius:24px;box-shadow:0 18px 40px rgba(15,23,42,.18);background:#1a73e8;transition:transform .24s cubic-bezier(.18,1.2,.35,1)}
+/* Pass Wallet */
+.pass-wallet-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.pass-card{border:0;text-align:left;width:100%;border-radius:24px;padding:20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 26px rgba(15,23,42,.15);display:flex;flex-direction:column;gap:14px;min-height:186px;transition:transform .2s cubic-bezier(.18,1.25,.35,1),box-shadow .2s}
+.pass-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(15,23,42,.22)}
+.pass-card:active{transform:scale(.98)}
+.pass-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.pass-card-title{font-size:18px;font-weight:800;line-height:1.2;word-break:break-word}
+.pass-card-date{font-size:11.5px;font-weight:700;opacity:.88;margin-top:4px;min-height:14px}
+.pass-card-code{background:rgba(255,255,255,.97);color:#0f172a;border-radius:16px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:86px;margin-top:auto}
+.pass-info-text{font-size:19px;font-weight:800;letter-spacing:.03em;text-align:center;word-break:break-word;color:#0f172a}
+.pass-preview-card{border-radius:24px;padding:22px;color:#fff;box-shadow:0 16px 34px rgba(15,23,42,.16);display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
+.pass-code-box{background:#fff;color:#0f172a;border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:112px}
+.pass-max-modal{width:min(100%,480px)}
+.pass-action-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.pass-action-btn{border:0;min-height:48px;border-radius:16px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .14s,box-shadow .16s,background .16s}
+.pass-action-btn:active{transform:scale(.96)}
+.pass-action-btn.share{background:var(--blue);color:#fff;box-shadow:0 8px 18px rgba(26,115,232,.24)}
+.pass-action-btn.pin{background:var(--amber-tint);color:var(--amber);border:1px solid rgba(176,96,0,.2)}
+.pass-action-btn.pin.active{background:var(--green-tint);color:var(--green);border-color:rgba(15,157,88,.25)}
+.pass-action-btn.del{background:var(--red-tint);color:var(--red);border:1px solid rgba(217,48,37,.2)}
+.pass-action-btn.del.armed{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 8px 18px rgba(217,48,37,.28)}
 .theme-swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .swatch{border:2px solid var(--rule);border-radius:14px;padding:9px 10px;cursor:pointer;display:flex;align-items:center;gap:8px;background:#f8fafc;color:var(--ink);font-size:11.5px;font-weight:800;text-align:left;transition:transform .16s,border-color .16s,box-shadow .16s}
 .swatch span.dot{width:16px;height:16px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(15,23,42,.12)}
 .swatch.active{border-color:var(--ink);box-shadow:0 6px 14px rgba(15,23,42,.1);transform:translateY(-1px)}
-.toggle-stack{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.toggle-row{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;cursor:pointer;padding:7px 10px;border-radius:12px;background:#f8fafc;border:1px solid var(--rule)}
-@media(max-width:780px){.story-grid{grid-template-columns:1fr}}
 
 .section-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}
 .section-hd h2{margin:0;font-size:14.5px;font-weight:800;color:var(--ink)}
@@ -160,9 +174,10 @@ img,canvas,video,svg{max-width:100%}
 .page-title h1{margin:0;font-size:25px;font-weight:800;letter-spacing:-.025em}
 .surface-elevated{background:#fff;border:1px solid var(--rule);border-radius:24px;padding:22px;margin-bottom:16px;box-shadow:0 6px 20px rgba(15,23,42,.035);transition:box-shadow .2s ease,border-color .2s ease}
 .surface-elevated:hover{box-shadow:0 12px 28px rgba(15,23,42,.065);border-color:#c9d3e0}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;min-width:0;max-width:100%}
 .field label{font-size:12px;font-weight:700;color:var(--ink)}
-.input,.select{height:48px;border:1px solid var(--rule);border-radius:15px;background:#f8fafc;padding:0 14px;color:var(--ink);font-size:14px;width:100%;transition:border-color .16s,background .16s,box-shadow .16s}
+.input,.select{height:48px;border:1px solid var(--rule);border-radius:15px;background:#f8fafc;padding:0 14px;color:var(--ink);font-size:14px;width:100%;max-width:100%;display:block;transition:border-color .16s,background .16s,box-shadow .16s}
+input[type="date"].input{-webkit-appearance:none;appearance:none;min-height:48px;line-height:46px}
 .input:focus,.select:focus{border-color:var(--blue);background:#fff;outline:none;box-shadow:0 0 0 4px var(--blue-tint)}
 .amt-input{font-size:24px;font-weight:800}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -235,7 +250,7 @@ img,canvas,video,svg{max-width:100%}
 
 .modal-backdrop{position:fixed;inset:0;z-index:140;background:rgba(15,23,42,.46);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
 .modal-backdrop.open{display:flex}
-.modal{width:min(100%,436px);max-height:calc(100dvh - 28px);overflow:auto;background:#fff;border-radius:26px;padding:22px;box-shadow:0 20px 48px rgba(15,23,42,.22);animation:popIn .22s cubic-bezier(.18,1.2,.35,1)}
+.modal{width:min(100%,436px);max-height:calc(100dvh - 28px);overflow-x:clip;overflow-y:auto;background:#fff;border-radius:26px;padding:22px;box-shadow:0 20px 48px rgba(15,23,42,.22);animation:popIn .22s cubic-bezier(.18,1.2,.35,1)}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .modal-head h2{margin:0;font-size:20px;font-weight:800}
 .modal-actions{display:flex;gap:10px;margin-top:16px}
@@ -374,7 +389,7 @@ img,canvas,video,svg{max-width:100%}
 
         <div class="circle-actions">
           <button type="button" class="circle-action" onclick="navigateTo('send')"><span class="circle-btn"><i class="fa-solid fa-paper-plane"></i></span><span>Send</span></button>
-          <button type="button" class="circle-action" onclick="navigateTo('story')"><span class="circle-btn"><i class="fa-solid fa-clapperboard"></i></span><span>Story</span></button>
+          <button type="button" class="circle-action" onclick="navigateTo('pass')"><span class="circle-btn"><i class="fa-solid fa-id-card"></i></span><span>Pass</span></button>
           <button type="button" class="circle-action" onclick="navigateTo('reserve')"><span class="circle-btn"><i class="fa-solid fa-vault"></i></span><span>Reserve</span></button>
           <button type="button" class="circle-action" onclick="openQRModal('send')"><span class="circle-btn"><i class="fa-solid fa-qrcode"></i></span><span>Scan</span></button>
         </div>
@@ -490,64 +505,16 @@ img,canvas,video,svg{max-width:100%}
         </div>
       </section>
 
-      <!-- 5. SHARE CODE / STORY -->
-      <section class="pane" id="pane-story">
+      <!-- 5. PASS WALLET -->
+      <section class="pane" id="pane-pass">
         <div class="page-title">
-          <h1>Add to Story</h1>
-          <button type="button" class="btn btn-soft btn-sm" onclick="openQRModal('receive')"><i class="fa-solid fa-qrcode"></i>QR Code</button>
-        </div>
-        <div class="story-grid">
-          <div class="story-preview-wrap">
-            <canvas id="storyCanvas" width="540" height="960"></canvas>
-            <div style="display:flex;gap:8px;width:100%">
-              <button type="button" class="btn btn-primary btn-wide" onclick="downloadStoryPNG()"><i class="fa-solid fa-download"></i>Download IMG</button>
-              <button type="button" class="btn btn-soft btn-wide" onclick="shareStoryCard()"><i class="fa-solid fa-share-nodes"></i>Share</button>
-            </div>
-          </div>
-          <div class="surface-elevated" style="margin-bottom:0">
-            <div class="field">
-              <label>Designs</label>
-              <div class="theme-swatches" id="storySwatches">
-                <button type="button" class="swatch active" data-theme="cobalt" aria-label="Cobalt Daylight"><span class="dot" style="background:linear-gradient(135deg,#1a73e8,#0b3c91)"></span>Cobalt Daylight</button>
-                <button type="button" class="swatch" data-theme="emerald" aria-label="Emerald Pass"><span class="dot" style="background:linear-gradient(135deg,#0f9d58,#065f46)"></span>Emerald Pass</button>
-                <button type="button" class="swatch" data-theme="obsidian" aria-label="Obsidian Studio"><span class="dot" style="background:linear-gradient(135deg,#0f172a,#334155)"></span>Obsidian Studio</button>
-                <button type="button" class="swatch" data-theme="sunset" aria-label="Sunset Coral"><span class="dot" style="background:linear-gradient(135deg,#e11d48,#f97316)"></span>Sunset Coral</button>
-                <button type="button" class="swatch" data-theme="aurora" aria-label="Aurora Mint"><span class="dot" style="background:linear-gradient(135deg,#059669,#65a30d)"></span>Aurora Mint</button>
-                <button type="button" class="swatch" data-theme="royal" aria-label="Royal Indigo"><span class="dot" style="background:linear-gradient(135deg,#4f46e5,#1e1b4b)"></span>Royal Indigo</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="storyCenterMode">Centerpiece</label>
-              <select class="select" id="storyCenterMode">
-                <option value="qr" selected>QR Code</option>
-                <option value="crest">Monogram Crest</option>
-                <option value="tag">Account Tag</option>
-                <option value="split">Dual Split</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="storyFrameStyle">Frame style</label>
-              <select class="select" id="storyFrameStyle">
-                <option value="card" selected>Rounded Card</option>
-                <option value="stub">Ticket Stub</option>
-                <option value="pill">Minimal Pill</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="storyAccentText">Accent badge text</label>
-              <input class="input" id="storyAccentText" maxlength="22" value="CREDITS PASS">
-            </div>
-            <div class="field">
-              <label for="storyCaption">Story caption</label>
-              <input class="input" id="storyCaption" maxlength="46" value="Send PCX to my Credits Pass">
-            </div>
-            <div class="toggle-stack">
-              <label class="toggle-row"><input type="checkbox" id="storyShowId" checked> Show Account ID</label>
-              <label class="toggle-row"><input type="checkbox" id="storyShowBalance"> Show available PCX balance</label>
-            </div>
-            <button type="button" class="btn btn-soft btn-wide btn-sm" style="margin-top:12px" onclick="copyStoryCode()"><i class="fa-regular fa-copy"></i>Copy share code</button>
+          <h1>Pass</h1>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="pill-tag ok tabular" id="passCountTag">0 / 15</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openCreatePassModal()"><i class="fa-solid fa-plus"></i>Create new pass</button>
           </div>
         </div>
+        <div class="pass-wallet-list" id="passWalletList"></div>
       </section>
 
       <!-- 6. ACCOUNT -->
@@ -612,10 +579,126 @@ img,canvas,video,svg{max-width:100%}
 <div class="loader-overlay" id="loaderOverlay" aria-live="polite"><div class="loader-pill"><div class="spinner"></div><span id="loaderText">Syncing…</span></div></div>
 <div class="toast-area" id="toastArea" aria-live="polite" aria-atomic="true"></div>
 
+<div class="modal-backdrop" id="createPassModal" role="dialog" aria-modal="true" aria-labelledby="createPassTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="createPassTitle">Create new pass</h2><button type="button" class="btn btn-soft btn-sm" onclick="closeCreatePassModal()">Close</button></div>
+    <form id="createPassForm">
+      <div class="pass-preview-card" id="passPreviewCard" style="background:linear-gradient(135deg,#1a73e8,#0b3c91)">
+        <div class="pass-card-top">
+          <div>
+            <div class="pass-card-title" id="passPreviewTitle">VIP Access Pass</div>
+            <div class="pass-card-date" id="passPreviewDate"></div>
+          </div>
+          <span class="pill-tag" id="passPreviewCodeType">QR</span>
+        </div>
+        <div class="pass-code-box" id="passPreviewCodeBox"></div>
+      </div>
+      <div class="field">
+        <label for="passTitle">Title</label>
+        <input class="input" id="passTitle" maxlength="40" placeholder="e.g. Studio Access" required>
+      </div>
+      <div class="field">
+        <label for="passCodeType">Display mode</label>
+        <select class="select" id="passCodeType">
+          <option value="qr" selected>QR Code</option>
+          <option value="title">Title</option>
+          <option value="info">INFO</option>
+          <option value="custom">Custom Info</option>
+        </select>
+      </div>
+      <div class="field" id="passLinkField">
+        <label for="passLink">QR link or code</label>
+        <input class="input" id="passLink" maxlength="160" placeholder="https://... or member code">
+      </div>
+      <div class="field hidden" id="passCustomInfoField">
+        <label for="passCustomInfo">Custom Info</label>
+        <input class="input" id="passCustomInfo" maxlength="120" placeholder="Enter code, seat, note, or details">
+      </div>
+      <div class="field">
+        <label for="passDate">Event date (optional)</label>
+        <input class="input" id="passDate" type="date">
+      </div>
+      <div class="field">
+        <label for="passCategory">Fallback label (when no date)</label>
+        <select class="select" id="passCategory">
+          <option value="none">None</option>
+          <option value="Membership" selected>Membership</option>
+          <option value="Event">Event</option>
+          <option value="Access Card">Access Card</option>
+          <option value="VIP Pass">VIP Pass</option>
+          <option value="Club Pass">Club Pass</option>
+          <option value="Ticket">Ticket</option>
+          <option value="Badge">Badge</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Customize</label>
+        <div class="theme-swatches" id="passSwatches">
+          <button type="button" class="swatch active" data-theme="cobalt"><span class="dot" style="background:linear-gradient(135deg,#1a73e8,#0b3c91)"></span>Cobalt</button>
+          <button type="button" class="swatch" data-theme="emerald"><span class="dot" style="background:linear-gradient(135deg,#0f9d58,#065f46)"></span>Emerald</button>
+          <button type="button" class="swatch" data-theme="obsidian"><span class="dot" style="background:linear-gradient(135deg,#0f172a,#334155)"></span>Obsidian</button>
+          <button type="button" class="swatch" data-theme="sunset"><span class="dot" style="background:linear-gradient(135deg,#e11d48,#f97316)"></span>Sunset</button>
+          <button type="button" class="swatch" data-theme="aurora"><span class="dot" style="background:linear-gradient(135deg,#059669,#65a30d)"></span>Aurora</button>
+          <button type="button" class="swatch" data-theme="royal"><span class="dot" style="background:linear-gradient(135deg,#4f46e5,#1e1b4b)"></span>Royal</button>
+        </div>
+      </div>
+      <div class="muted" style="margin-bottom:8px">Pass fee: <strong>10 PCX</strong> (uses passkey if enabled, else PIN).</div>
+      <div id="passError" class="error-text" role="alert"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" onclick="closeCreatePassModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create · 10 PCX</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="passDetailModal" role="dialog" aria-modal="true" aria-labelledby="passDetailTitle">
+  <div class="modal pass-max-modal">
+    <div class="modal-head"><h2 id="passDetailTitle">Pass</h2><button type="button" class="btn btn-soft btn-sm" onclick="closePassDetailModal()">Close</button></div>
+    <div class="pass-preview-card" id="passDetailCard" style="background:linear-gradient(135deg,#1a73e8,#0b3c91)">
+      <div class="pass-card-top">
+        <div>
+          <div class="pass-card-title" id="passDetailName">Pass</div>
+          <div class="pass-card-date" id="passDetailDate"></div>
+        </div>
+        <span class="pill-tag" id="passDetailBadge">QR</span>
+      </div>
+      <div class="pass-code-box" id="passDetailCode"></div>
+    </div>
+    <p class="muted" id="passDetailMeta" style="margin:0;word-break:break-all"></p>
+    <div class="pass-action-bar">
+      <button type="button" class="pass-action-btn share" id="passDetailShareBtn"><i class="fa-solid fa-share-nodes"></i>Share</button>
+      <button type="button" class="pass-action-btn pin" id="passDetailPinBtn"><i class="fa-solid fa-thumbtack"></i>Pin</button>
+      <button type="button" class="pass-action-btn del" id="passDetailDeleteBtn"><i class="fa-solid fa-trash"></i>Delete</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="alertsModal" role="dialog" aria-modal="true" aria-labelledby="alertsTitle">
   <div class="modal">
     <div class="modal-head"><h2 id="alertsTitle">Recent alerts</h2><button type="button" class="btn btn-soft btn-sm" onclick="closeAlertsModal()">Close</button></div>
     <div id="alertsList" class="feed-list"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="sharedPassModal" role="dialog" aria-modal="true" aria-labelledby="sharedPassTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="sharedPassTitle">Shared Pass</h2><button type="button" class="btn btn-soft btn-sm" onclick="closeSharedPassModal()">Close</button></div>
+    <div class="pass-preview-card" id="sharedPassCard" style="background:linear-gradient(135deg,#1a73e8,#0b3c91)">
+      <div class="pass-card-top">
+        <div>
+          <div class="pass-card-title" id="sharedPassName">Pass</div>
+          <div class="pass-card-date" id="sharedPassDate"></div>
+        </div>
+        <span class="pill-tag" id="sharedPassType">QR</span>
+      </div>
+      <div class="pass-code-box" id="sharedPassCode"></div>
+    </div>
+    <p class="muted" id="sharedPassMeta" style="margin:0;word-break:break-all"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-soft" onclick="closeSharedPassModal()">Cancel</button>
+      <button type="button" class="btn btn-primary" id="addSharedPassBtn" onclick="acceptSharedPass()">Add Pass</button>
+    </div>
   </div>
 </div>
 
@@ -693,10 +776,21 @@ const API_URL = 'https://wallet-database.playcentrix.workers.dev/db';
 const CREDITS_CAP = 25000;
 const RESERVE_CAP = 100000;
 const CONTACTS_CAP = 50;
+const PASS_CAP = 15;
+const PASS_COST_PCX = 10;
 const TAX_RECIPIENT_ID = '00000';
 const PLAN_NAMES = {BASIC:'Basic',PREMIUM:'Premium',ELITE:'Elite',ADMIN:'Admin'};
 const DEFAULT_BIO_LIMIT = 1000;
 const MAX_VISIBLE_TOASTS = 3;
+
+const PASS_THEMES = {
+  cobalt:'linear-gradient(135deg,#1a73e8,#0b3c91)',
+  emerald:'linear-gradient(135deg,#0f9d58,#065f46)',
+  obsidian:'linear-gradient(135deg,#0f172a,#334155)',
+  sunset:'linear-gradient(135deg,#e11d48,#f97316)',
+  aurora:'linear-gradient(135deg,#059669,#65a30d)',
+  royal:'linear-gradient(135deg,#4f46e5,#1e1b4b)'
+};
 
 let db = {};
 let users = [];
@@ -714,10 +808,11 @@ let offlineMode = false;
 let localFallbackActive = false;
 let activeFilter = 'all';
 let lastReceipt = null;
-let storyTheme = 'cobalt';
-let storyFrame = 'card';
-let storyCenterMode = 'qr';
-let storyRaf = 0;
+let passTheme = 'cobalt';
+let activePassId = null;
+let passDeleteArmedId = null;
+let passDeleteTimer = null;
+let pendingSharedPass = null;
 let lookupSeq = 0;
 const alertHistory = [];
 
@@ -728,6 +823,7 @@ const esc = v => String(v??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','
 const normPlan = v => { const p=String(v||'BASIC').trim().toUpperCase(); return PLAN_NAMES[p]?p:'BASIC'; };
 const cleanName = v => String(v||'').trim().slice(0,15);
 const logKey = u => 'pcx_gpay_activity_v1_'+String(u||'').toLowerCase();
+const passKey = u => 'pcx_passes_v1_'+String(u||'').toLowerCase();
 const sessionKey = 'activeUser';
 const cacheKey = 'pcx_gpay_cache_v1';
 const localUsersKey = 'pcx_gpay_local_users_v1';
@@ -839,7 +935,7 @@ function navigateTo(pane){
   $('pane-'+pane).classList.add('active');
   document.querySelectorAll('[data-pane]').forEach(b=>b.classList.toggle('active',b.dataset.pane===pane));
   syncTax();
-  if(pane==='story') scheduleStoryDraw();
+  if(pane==='pass') renderPassWallet();
   window.scrollTo({top:0,behavior:'auto'});
 }
 function checkBlocked(u){ const b=!!u?.isBlocked; $('blockedScreen').classList.toggle('visible',b); return b; }
@@ -976,7 +1072,6 @@ $('loginForm').addEventListener('submit', async e => {
   $('loginError').textContent='';
   if(!u){ $('loginError').textContent='Enter a username.'; return; }
 
-  // Clear any stale locks and overlays before signing in
   isBusy=false;
   isVerifying=false;
   $('blockedScreen').classList.remove('visible');
@@ -1045,6 +1140,7 @@ function setPinMode(mode){
     transfer:['Confirm transfer','Includes a 1% transfer tax.'],
     deposit:['Move to Reserve','Confirm your 4-digit PIN.'],
     withdraw:['Withdraw to Credits','Confirm your 4-digit PIN.'],
+    createPass:['Create pass · 10 PCX','Verify your 4-digit PIN.'],
     changeName:['Update name','Verify with your PIN.'],
     changePassword:['Change password','Verify with your PIN.'],
     deleteAccount:['Delete account','Permanent removal check.'],
@@ -1060,6 +1156,7 @@ function instantDemoUnlock(){
   if(!currentUser) return;
   enteredPin=''; isVerifying=false;
   renderWallet(); openView('mainView'); navigateTo('home');
+  consumeSharedPassHash();
   toast('Unlocked local Credits Pass');
 }
 function buildKeypad(){
@@ -1085,10 +1182,11 @@ async function verifyPin(){
   currentUser=actual;
   if(checkBlocked(actual)){ isVerifying=false; return; }
   const mode=pinMode; isVerifying=false; enteredPin=''; updateDots();
-  if(mode==='login'){ renderWallet(); openView('mainView'); navigateTo('home'); return; }
+  if(mode==='login'){ renderWallet(); openView('mainView'); navigateTo('home'); consumeSharedPassHash(); return; }
   if(mode==='enableBio'){ renderWallet(); openView('mainView'); navigateTo('account'); await completeBioEnroll(); return; }
   if(mode==='transfer'){ await startTransferProcessing(); return; }
   if(mode==='deposit'||mode==='withdraw'){ await executeReserveMove(mode); return; }
+  if(mode==='createPass'){ await finalizePassCreation(); return; }
   if(mode==='changeName'){ await executeNameChange(); return; }
   if(mode==='changeBioLimit'){ saveBioLimit(); return; }
   if(mode==='changePassword'){ openPasswordChangeModal(); return; }
@@ -1098,7 +1196,7 @@ function cancelPinFlow(){
   enteredPin=''; pendingAction=null; pendingBioLimit=null; isVerifying=false;
   if(pinMode==='login'){ logout(true); return; }
   renderWallet(); openView('mainView');
-  navigateTo(pinMode==='transfer'?'send':(pinMode==='deposit'||pinMode==='withdraw')?'reserve':'account');
+  navigateTo(pinMode==='transfer'?'send':(pinMode==='deposit'||pinMode==='withdraw')?'reserve':pinMode==='createPass'?'pass':'account');
 }
 
 function bioRecord(){ try{ return currentUser?JSON.parse(localStorage.getItem(bioKey(currentUser.username))||'null'):null; }catch{ return null; } }
@@ -1161,7 +1259,7 @@ function renderWallet(){
   $('savedPageCount').textContent=`${contacts} / ${CONTACTS_CAP}`;
   $('accName').textContent=name;
   $('accMeta').textContent=`@${currentUser.username||''} · Account ID ${currentUser.walletId||'-----'}`;
-  renderQuickPay(); renderFeed(); renderContacts(); renderBio(); syncTax(); scheduleStoryDraw();
+  renderQuickPay(); renderFeed(); renderContacts(); renderBio(); syncTax(); renderPassWallet();
 }
 
 async function resolveAccountLookup(rawId, cardId){
@@ -1502,163 +1600,416 @@ function buildQRSourceCanvas(payload, size=250, dark='#0f172a', light='#ffffff')
   return out;
 }
 
-function scheduleStoryDraw(){
-  if (storyRaf) cancelAnimationFrame(storyRaf);
-  storyRaf = requestAnimationFrame(() => { storyRaf = 0; drawStoryCanvas(); });
+/* Pass Wallet (max 15 passes, QR / Title / INFO / Custom Info, 10 PCX cost, frontend-only compact hashed share link) */
+function normCodeType(v){
+  if (v === 'title' || v === 'info' || v === 'custom') return v;
+  return 'qr';
 }
-
-function drawStoryCanvas(){
-  const canvas=$('storyCanvas'); if(!canvas||!currentUser) return;
-  const ctx=canvas.getContext('2d'); if(!ctx) return;
-  const designs={
-    cobalt:{ bg1:'#1a73e8', bg2:'#0b3c91', pill:'#e8f0fe', pillInk:'#0b3c91', fg:'#ffffff', sub:'rgba(255,255,255,.86)', frame:'#ffffff', qrDark:'#0f172a', accent:'#93c5fd' },
-    emerald:{ bg1:'#0f9d58', bg2:'#065f46', pill:'#e6f4ea', pillInk:'#065f46', fg:'#ffffff', sub:'rgba(255,255,255,.86)', frame:'#f0fdf4', qrDark:'#064e3b', accent:'#6ee7b7' },
-    obsidian:{ bg1:'#0f172a', bg2:'#1e293b', pill:'#e2e8f0', pillInk:'#0f172a', fg:'#f8fafc', sub:'rgba(248,250,252,.78)', frame:'#1e293b', qrDark:'#f8fafc', accent:'#38bdf8' },
-    sunset:{ bg1:'#e11d48', bg2:'#f97316', pill:'#fff1f2', pillInk:'#9f1239', fg:'#ffffff', sub:'rgba(255,255,255,.88)', frame:'#fff7ed', qrDark:'#7c2d12', accent:'#fde68a' },
-    aurora:{ bg1:'#059669', bg2:'#65a30d', pill:'#ecfccb', pillInk:'#365314', fg:'#ffffff', sub:'rgba(255,255,255,.88)', frame:'#f7fee7', qrDark:'#1a2e05', accent:'#bef264' },
-    royal:{ bg1:'#4f46e5', bg2:'#1e1b4b', pill:'#eef2ff', pillInk:'#3730a3', fg:'#ffffff', sub:'rgba(255,255,255,.86)', frame:'#eef2ff', qrDark:'#1e1b4b', accent:'#a5b4fc' }
-  };
-  const d = designs[storyTheme] || designs.cobalt;
-  const w = canvas.width, h = canvas.height;
-
-  const grad = ctx.createLinearGradient(0, 0, w, h);
-  grad.addColorStop(0, d.bg1);
-  grad.addColorStop(1, d.bg2);
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
-
-  ctx.fillStyle = d.accent;
-  ctx.globalAlpha = 0.16;
-  ctx.beginPath(); ctx.arc(w - 60, 140, 190, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(70, h - 110, 150, 0, Math.PI * 2); ctx.fill();
-  ctx.globalAlpha = 1;
-
-  const badgeText = ($('storyAccentText')?.value || 'CREDITS PASS').trim().toUpperCase() || 'CREDITS PASS';
-  ctx.fillStyle = d.pill;
-  ctx.beginPath(); ctx.roundRect(42, 50, 310, 48, 24); ctx.fill();
-  ctx.fillStyle = d.pillInk;
-  ctx.font = '800 18px "Plus Jakarta Sans",sans-serif';
-  ctx.fillText(badgeText, 64, 81);
-
-  const name = cleanName(currentUser.displayName) || currentUser.username || 'Member';
-  ctx.fillStyle = d.fg;
-  ctx.font = '800 52px "Plus Jakarta Sans",sans-serif';
-  ctx.fillText(name, 42, 184);
-
-  const metaParts = ['@' + (currentUser.username || 'member')];
-  if ($('storyShowId')?.checked) metaParts.push('ID ' + (currentUser.walletId || '-----'));
-  ctx.fillStyle = d.sub;
-  ctx.font = '700 22px "Plus Jakarta Sans",sans-serif';
-  ctx.fillText(metaParts.join(' · '), 42, 228);
-
-  if ($('storyShowBalance')?.checked){
-    ctx.fillStyle = d.fg;
-    ctx.font = '800 38px "Plus Jakarta Sans",sans-serif';
-    ctx.fillText(fmt(currentUser.balance) + ' PCX', 42, 294);
-  }
-
-  const fx = 42, fy = 336, fw = w - 84, fh = 432;
-  const frameRadius = storyFrame === 'pill' ? 88 : (storyFrame === 'stub' ? 24 : 34);
-  ctx.fillStyle = d.frame;
-  ctx.beginPath(); ctx.roundRect(fx, fy, fw, fh, frameRadius); ctx.fill();
-  if (storyFrame === 'stub'){
-    ctx.fillStyle = d.bg2;
-    ctx.beginPath(); ctx.arc(fx, fy + fh * 0.78, 22, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(fx + fw, fy + fh * 0.78, 22, 0, Math.PI * 2); ctx.fill();
-  }
-
-  const mode = storyCenterMode;
-  const inkOnFrame = storyTheme === 'obsidian' ? '#f8fafc' : '#0f172a';
-  ctx.textAlign = 'center';
-  if (mode === 'qr'){
-    const qrCanvas = buildQRSourceCanvas('Pcx_WalletID:' + (currentUser.walletId || '00000'), 250, d.qrDark, d.frame);
-    ctx.drawImage(qrCanvas, (w - 250) / 2, fy + 38, 250, 250);
-    ctx.fillStyle = inkOnFrame;
-    ctx.font = '800 22px "Plus Jakarta Sans",sans-serif';
-    ctx.fillText('Scan to send PCX', w / 2, fy + 344);
-  }else if (mode === 'crest'){
-    ctx.fillStyle = d.bg1;
-    ctx.beginPath(); ctx.arc(w / 2, fy + 166, 98, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '800 84px "Plus Jakarta Sans",sans-serif';
-    ctx.fillText((name.charAt(0) || 'P').toUpperCase(), w / 2, fy + 196);
-    ctx.fillStyle = inkOnFrame;
-    ctx.font = '800 24px "Plus Jakarta Sans",sans-serif';
-    ctx.fillText('Credits Pass · ' + (currentUser.walletId || '-----'), w / 2, fy + 336);
-  }else if (mode === 'tag'){
-    ctx.fillStyle = d.bg2;
-    ctx.beginPath(); ctx.roundRect(fx + 36, fy + 68, fw - 72, 210, 26); ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '800 22px "Plus Jakarta Sans",sans-serif';
-    ctx.fillText(PLAN_NAMES[normPlan(currentUser.plan)] + ' Pass', w / 2, fy + 126);
-    ctx.font = '800 54px "Plus Jakarta Sans",sans-serif';
-    ctx.fillText(currentUser.walletId || '-----', w / 2, fy + 206);
-    ctx.fillStyle = inkOnFrame;
-    ctx.font = '700 20px "Plus Jakarta Sans",sans-serif';
-    ctx.fillText('Instant 1% taxed transfers', w / 2, fy + 340);
-  }else{
-    const qrCanvas = buildQRSourceCanvas('Pcx_WalletID:' + (currentUser.walletId || '00000'), 186, d.qrDark, d.frame);
-    ctx.drawImage(qrCanvas, (w - 186) / 2, fy + 34, 186, 186);
-    ctx.fillStyle = d.bg1;
-    ctx.beginPath(); ctx.roundRect(fx + 42, fy + 246, fw - 84, 118, 22); ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '800 38px "Plus Jakarta Sans",sans-serif';
-    ctx.fillText(currentUser.walletId || '-----', w / 2, fy + 302);
-    ctx.font = '700 18px "Plus Jakarta Sans",sans-serif';
-    ctx.fillText(badgeText, w / 2, fy + 340);
-  }
-
-  ctx.fillStyle = d.fg;
-  ctx.font = '700 25px "Plus Jakarta Sans",sans-serif';
-  ctx.fillText(($('storyCaption')?.value || 'Send PCX to my Credits Pass').trim(), w / 2, h - 98);
-  ctx.textAlign = 'start';
+function codeBadgeLabel(codeType){
+  const t = normCodeType(codeType);
+  if (t === 'title') return 'TITLE';
+  if (t === 'info') return 'INFO';
+  if (t === 'custom') return 'CUSTOM INFO';
+  return 'QR';
 }
-document.querySelectorAll('#storySwatches .swatch').forEach(btn=>btn.addEventListener('click',()=>{
-  storyTheme=btn.dataset.theme;
-  document.querySelectorAll('#storySwatches .swatch').forEach(b=>b.classList.toggle('active',b===btn));
-  scheduleStoryDraw();
-}));
-$('storyCenterMode')?.addEventListener('change',e=>{ storyCenterMode=e.target.value; scheduleStoryDraw(); });
-$('storyFrameStyle')?.addEventListener('change',e=>{ storyFrame=e.target.value; scheduleStoryDraw(); });
-$('storyAccentText')?.addEventListener('input',scheduleStoryDraw);
-$('storyCaption')?.addEventListener('input',scheduleStoryDraw);
-$('storyShowId')?.addEventListener('change',scheduleStoryDraw);
-$('storyShowBalance')?.addEventListener('change',scheduleStoryDraw);
-
-function downloadStoryPNG(){
-  drawStoryCanvas();
-  const a=document.createElement('a');
-  a.href=$('storyCanvas').toDataURL('image/png');
-  a.download=`playcentrix-story-${currentUser?.walletId||'pass'}.png`;
-  a.click();
-  toast('Story image downloaded');
-}
-async function shareStoryCard(){
-  drawStoryCanvas();
-  const canvas=$('storyCanvas');
-  const shareText=`Send PCX to my Playcentrix Credits Pass · ID ${currentUser?.walletId||''}`;
+function loadPasses(){
+  if (!currentUser) return [];
   try{
-    if (navigator.share && canvas.toBlob){
-      const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
-      const file = blob ? new File([blob], `playcentrix-story-${currentUser?.walletId||'pass'}.png`, { type:'image/png' }) : null;
-      if (file && (!navigator.canShare || navigator.canShare({ files:[file] }))){
-        await navigator.share({ title:'Playcentrix Credits Story', text:shareText, files:[file] });
-        toast('Shared story card');
-        return;
-      }
-    }
-  }catch(err){
-    if (err?.name === 'AbortError') return;
+    const raw = JSON.parse(localStorage.getItem(passKey(currentUser.username)) || '[]');
+    return Array.isArray(raw) ? raw.slice(0, PASS_CAP) : [];
+  }catch{ return []; }
+}
+function savePasses(list){
+  if (!currentUser) return;
+  localStorage.setItem(passKey(currentUser.username), JSON.stringify(list.slice(0, PASS_CAP)));
+}
+function passSubtitleText(pass){
+  if (pass.date) return `Event: ${pass.date}`;
+  const cat = String(pass.category || 'none');
+  return cat === 'none' ? '' : cat;
+}
+function fnv1aHash(str){
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36);
+}
+function encodePassShareLink(pass){
+  const t = normCodeType(pass.codeType);
+  const typeChar = t === 'title' ? 't' : t === 'info' ? 'i' : t === 'custom' ? 'c' : 'q';
+  const compact = [
+    String(pass.title || '').slice(0, 40),
+    typeChar,
+    String(pass.link || '').slice(0, 160),
+    String(pass.date || '').slice(0, 12),
+    String(pass.theme || 'cobalt').slice(0, 12),
+    String(pass.category || 'none').slice(0, 16),
+    String(pass.customInfo || '').slice(0, 120)
+  ];
+  const json = JSON.stringify(compact);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const sig = fnv1aHash(b64);
+  const base = location.href.split('#')[0];
+  return `${base}#pass=${b64}.${sig}`;
+}
+function decodePassShareHash(hashStr){
+  const m = String(hashStr || '').match(/#pass=([A-Za-z0-9_-]+)\.([A-Za-z0-9]+)/);
+  if (!m) return null;
+  const [, b64, sig] = m;
+  if (fnv1aHash(b64) !== sig) return null;
+  const pad = b64.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64.length + 3) % 4);
+  const bin = atob(pad);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const arr = JSON.parse(new TextDecoder().decode(bytes));
+  if (!Array.isArray(arr) || !arr[0]) return null;
+  const ch = arr[1];
+  const codeType = ch === 't' ? 'title' : ch === 'i' ? 'info' : ch === 'c' ? 'custom' : 'qr';
+  const link = String(arr[2] || '').slice(0, 160);
+  const customInfo = String(arr[6] || '').slice(0, 120);
+  if (codeType === 'qr' && !link) return null;
+  return {
+    id: 'P-' + Date.now().toString(36),
+    title: String(arr[0]).slice(0, 40),
+    codeType,
+    link,
+    date: String(arr[3] || '').slice(0, 12),
+    theme: PASS_THEMES[arr[4]] ? arr[4] : 'cobalt',
+    category: String(arr[5] || 'none').slice(0, 16),
+    customInfo,
+    pinned: false
+  };
+}
+function renderPassCodeInto(container, pass, size=112){
+  container.innerHTML = '';
+  const t = normCodeType(pass.codeType);
+  if (t === 'title'){
+    const lbl = document.createElement('div');
+    lbl.className = 'pass-info-text';
+    lbl.style.fontSize = size >= 150 ? '28px' : '19px';
+    lbl.textContent = pass.title || 'PASS';
+    container.appendChild(lbl);
+  }else if (t === 'info'){
+    const lbl = document.createElement('div');
+    lbl.className = 'pass-info-text';
+    lbl.style.fontSize = size >= 150 ? '20px' : '14px';
+    const parts = [pass.title, pass.date ? `Event: ${pass.date}` : (pass.category && pass.category !== 'none' ? pass.category : ''), pass.link].filter(Boolean);
+    lbl.textContent = parts.join(' · ') || 'INFO';
+    container.appendChild(lbl);
+  }else if (t === 'custom'){
+    const lbl = document.createElement('div');
+    lbl.className = 'pass-info-text';
+    lbl.style.fontSize = size >= 150 ? '22px' : '15px';
+    lbl.textContent = pass.customInfo || pass.title || 'INFO';
+    container.appendChild(lbl);
+  }else{
+    const c = buildQRSourceCanvas(pass.link || pass.title, size, '#0f172a', '#ffffff');
+    c.style.width = size + 'px';
+    c.style.height = size + 'px';
+    c.style.borderRadius = '8px';
+    container.appendChild(c);
   }
-  copyStoryCode();
-  downloadStoryPNG();
-  toast('Code copied & IMG downloaded for sharing');
 }
-function copyStoryCode(){
-  const txt=`Pcx_WalletID:${currentUser?.walletId||''}`;
-  const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); toast('Share code copied'); }catch{} ta.remove();
+function openCreatePassModal(){
+  if (!currentUser) return;
+  if (loadPasses().length >= PASS_CAP){
+    toast('Wallet full (max 15 passes)','error');
+    return;
+  }
+  $('createPassForm').reset();
+  $('passError').textContent = '';
+  passTheme = 'cobalt';
+  document.querySelectorAll('#passSwatches .swatch').forEach((b, i) => b.classList.toggle('active', i === 0));
+  syncPassModeField();
+  updatePassPreview();
+  $('createPassModal').classList.add('open');
 }
+function closeCreatePassModal(){ $('createPassModal')?.classList.remove('open'); }
+function syncPassModeField(){
+  const t = normCodeType($('passCodeType')?.value);
+  $('passLinkField')?.classList.toggle('hidden', t !== 'qr');
+  $('passCustomInfoField')?.classList.toggle('hidden', t !== 'custom');
+  $('passPreviewCodeType').textContent = codeBadgeLabel(t);
+}
+function updatePassPreview(){
+  const card = $('passPreviewCard');
+  if (!card) return;
+  const title = ($('passTitle')?.value || '').trim() || 'VIP Access Pass';
+  const codeType = normCodeType($('passCodeType')?.value);
+  const link = ($('passLink')?.value || '').trim() || 'https://playcentrix.app/pass';
+  const customInfo = ($('passCustomInfo')?.value || '').trim();
+  const date = ($('passDate')?.value || '').trim();
+  const category = $('passCategory')?.value || 'none';
+  card.style.background = PASS_THEMES[passTheme] || PASS_THEMES.cobalt;
+  $('passPreviewTitle').textContent = title;
+  $('passPreviewDate').textContent = passSubtitleText({ date, category });
+  $('passPreviewCodeType').textContent = codeBadgeLabel(codeType);
+  renderPassCodeInto($('passPreviewCodeBox'), { title, codeType, link, customInfo, date, category, theme: passTheme }, 104);
+}
+function renderPassWallet(){
+  if (!currentUser) return;
+  const passes = loadPasses().slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+  $('passCountTag').textContent = `${passes.length} / ${PASS_CAP}`;
+  const list = $('passWalletList');
+  if (!list) return;
+  if (!passes.length){
+    list.innerHTML = '<p class="muted" style="grid-column:1/-1;margin:0">No passes yet. Tap Create new pass (10 PCX) to add one.</p>';
+    return;
+  }
+  list.innerHTML = '';
+  passes.forEach((p, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pass-card';
+    btn.style.background = PASS_THEMES[p.theme] || PASS_THEMES.cobalt;
+    const sub = passSubtitleText(p);
+    btn.innerHTML = `
+      <div class="pass-card-top">
+        <div>
+          <div class="pass-card-title">${esc(p.title)}</div>
+          <div class="pass-card-date">${esc(sub)}</div>
+        </div>
+        <span class="pill-tag">${p.pinned ? '<i class="fa-solid fa-thumbtack"></i> ' : ''}${esc(codeBadgeLabel(p.codeType))}</span>
+      </div>
+      <div class="pass-card-code" id="pcode-${idx}"></div>
+    `;
+    btn.onclick = () => openPassDetailModal(p.id);
+    list.appendChild(btn);
+    const holder = btn.querySelector('#pcode-' + idx);
+    if (holder) renderPassCodeInto(holder, p, 72);
+  });
+}
+function resetPassDeleteButton(){
+  passDeleteArmedId = null;
+  if (passDeleteTimer){
+    clearTimeout(passDeleteTimer);
+    passDeleteTimer = null;
+  }
+  const delBtn = $('passDetailDeleteBtn');
+  if (delBtn){
+    delBtn.classList.remove('armed');
+    delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>Delete';
+  }
+}
+function openPassDetailModal(passId){
+  const passes = loadPasses();
+  const p = passes.find(x => x.id === passId);
+  if (!p) return;
+  resetPassDeleteButton();
+  activePassId = p.id;
+  $('passDetailTitle').textContent = p.title;
+  $('passDetailCard').style.background = PASS_THEMES[p.theme] || PASS_THEMES.cobalt;
+  $('passDetailName').textContent = p.title;
+  $('passDetailDate').textContent = passSubtitleText(p);
+  $('passDetailBadge').textContent = codeBadgeLabel(p.codeType);
+  renderPassCodeInto($('passDetailCode'), p, 184);
+  const t = normCodeType(p.codeType);
+  $('passDetailMeta').textContent = t === 'qr' ? (p.link || '') : t === 'custom' ? (p.customInfo || '') : '';
+
+  const pinBtn = $('passDetailPinBtn');
+  pinBtn.classList.toggle('active', !!p.pinned);
+  pinBtn.innerHTML = `<i class="fa-solid fa-thumbtack"></i>${p.pinned ? 'Pinned' : 'Pin'}`;
+
+  $('passDetailShareBtn').onclick = () => sharePassById(p.id);
+  pinBtn.onclick = () => togglePassPinById(p.id);
+  $('passDetailDeleteBtn').onclick = () => deletePassById(p.id);
+  $('passDetailModal').classList.add('open');
+}
+function closePassDetailModal(){
+  resetPassDeleteButton();
+  activePassId = null;
+  $('passDetailModal')?.classList.remove('open');
+}
+function sharePassById(passId){
+  const p = loadPasses().find(x => x.id === passId);
+  if (!p) return;
+  const url = encodePassShareLink(p);
+  const ta = document.createElement('textarea');
+  ta.value = url;
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); }catch{}
+  ta.remove();
+  if (navigator.share){
+    navigator.share({ title: p.title, url }).catch(()=>{});
+  }
+  toast('Compact pass link copied');
+}
+function togglePassPinById(passId){
+  const passes = loadPasses();
+  const target = passes.find(x => x.id === passId);
+  if (!target) return;
+  target.pinned = !target.pinned;
+  savePasses(passes);
+  renderPassWallet();
+  openPassDetailModal(passId);
+  toast(target.pinned ? 'Pass pinned' : 'Pass unpinned');
+}
+function deletePassById(passId){
+  if (passDeleteArmedId !== passId){
+    resetPassDeleteButton();
+    passDeleteArmedId = passId;
+    const delBtn = $('passDetailDeleteBtn');
+    if (delBtn){
+      delBtn.classList.add('armed');
+      delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>Confirm?';
+    }
+    passDeleteTimer = setTimeout(() => {
+      if (passDeleteArmedId === passId) resetPassDeleteButton();
+    }, 3000);
+    return;
+  }
+  resetPassDeleteButton();
+  const passes = loadPasses().filter(x => x.id !== passId);
+  savePasses(passes);
+  closePassDetailModal();
+  renderPassWallet();
+  toast('Pass deleted');
+}
+function consumeSharedPassHash(){
+  if (!currentUser) return;
+  const decoded = decodePassShareHash(location.hash);
+  if (!decoded) return;
+  pendingSharedPass = decoded;
+  $('sharedPassCard').style.background = PASS_THEMES[decoded.theme] || PASS_THEMES.cobalt;
+  $('sharedPassName').textContent = decoded.title;
+  $('sharedPassDate').textContent = passSubtitleText(decoded);
+  $('sharedPassType').textContent = codeBadgeLabel(decoded.codeType);
+  renderPassCodeInto($('sharedPassCode'), decoded, 136);
+  const t = normCodeType(decoded.codeType);
+  $('sharedPassMeta').textContent = t === 'qr' ? (decoded.link || '') : t === 'custom' ? (decoded.customInfo || '') : '';
+  $('sharedPassModal').classList.add('open');
+}
+function closeSharedPassModal(){
+  pendingSharedPass = null;
+  $('sharedPassModal')?.classList.remove('open');
+  if (location.hash.startsWith('#pass=')) history.replaceState(null, '', location.pathname + location.search);
+}
+function acceptSharedPass(){
+  if (!currentUser || !pendingSharedPass) return;
+  const passes = loadPasses();
+  if (passes.length >= PASS_CAP){
+    toast('Wallet full (max 15 passes)','error');
+    return;
+  }
+  passes.unshift(pendingSharedPass);
+  savePasses(passes);
+  closeSharedPassModal();
+  renderPassWallet();
+  navigateTo('pass');
+  toast('Pass added to wallet');
+}
+async function finalizePassCreation(){
+  if (!pendingAction || pendingAction.type !== 'createPass') return;
+  const draft = { ...pendingAction.draft };
+  pendingAction = null;
+  isBusy = true;
+  showLoader(true, 'Creating pass · 10 PCX…');
+  try{
+    if (!offlineMode && !localFallbackActive){ try{ await fetchDatabase(); }catch{ offlineMode = true; localFallbackActive = true; } }
+    const u = users.find(x => String(x.username).toLowerCase() === String(currentUser.username).toLowerCase()) || currentUser;
+    if (num(u.balance) < PASS_COST_PCX) throw new Error('Need 10 PCX to create a pass.');
+    u.balance = num(u.balance) - PASS_COST_PCX;
+    const taxAccount = users.find(x => String(x.walletId) === TAX_RECIPIENT_ID);
+    if (taxAccount && String(taxAccount.walletId) !== String(u.walletId)){
+      taxAccount.balance = num(taxAccount.balance) + PASS_COST_PCX;
+    }
+    db.users = users;
+    await saveDatabase();
+    currentUser = u;
+
+    const passes = loadPasses();
+    if (passes.length >= PASS_CAP) throw new Error('Maximum 15 passes per account.');
+    passes.unshift(draft);
+    savePasses(passes);
+    saveLog({
+      id: 'PASS-' + Date.now(),
+      at: new Date().toISOString(),
+      kind: 'transfer',
+      type: 'Created pass · ' + draft.title,
+      direction: 'out',
+      amount: PASS_COST_PCX,
+      tax: 0,
+      net: PASS_COST_PCX,
+      detail: 'Pass wallet fee'
+    });
+    renderWallet();
+    openView('mainView');
+    navigateTo('pass');
+    toast('Pass added (-10 PCX)');
+  }catch(err){
+    openView('mainView');
+    navigateTo('pass');
+    toast(err.message || 'Pass creation failed', 'error');
+  }finally{
+    isBusy = false;
+    showLoader(false);
+  }
+}
+document.querySelectorAll('#passSwatches .swatch').forEach(btn => btn.addEventListener('click', () => {
+  passTheme = btn.dataset.theme;
+  document.querySelectorAll('#passSwatches .swatch').forEach(b => b.classList.toggle('active', b === btn));
+  updatePassPreview();
+}));
+$('passCodeType')?.addEventListener('change', () => { syncPassModeField(); updatePassPreview(); });
+['passTitle','passLink','passCustomInfo','passDate','passCategory'].forEach(id => {
+  $(id)?.addEventListener('input', updatePassPreview);
+  $(id)?.addEventListener('change', updatePassPreview);
+});
+$('createPassForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  $('passError').textContent = '';
+  if (!requireOnline(true) || isBusy) return;
+  const passes = loadPasses();
+  if (passes.length >= PASS_CAP){
+    $('passError').textContent = 'Maximum 15 passes per account.';
+    return;
+  }
+  const title = ($('passTitle').value || '').trim().slice(0, 40);
+  const codeType = normCodeType($('passCodeType').value);
+  const link = ($('passLink').value || '').trim().slice(0, 160);
+  const customInfo = ($('passCustomInfo').value || '').trim().slice(0, 120);
+  const date = ($('passDate').value || '').trim();
+  const category = ($('passCategory').value || 'none').slice(0, 16);
+  if (!title){
+    $('passError').textContent = 'Title is required.';
+    return;
+  }
+  if (codeType === 'qr' && !link){
+    $('passError').textContent = 'QR link or code is required.';
+    return;
+  }
+  if (codeType === 'custom' && !customInfo){
+    $('passError').textContent = 'Custom Info is required.';
+    return;
+  }
+  if (num(currentUser?.balance) < PASS_COST_PCX){
+    $('passError').textContent = 'Insufficient balance · 10 PCX required.';
+    return;
+  }
+  const draft = {
+    id: 'P-' + Date.now().toString(36),
+    title,
+    codeType,
+    link: codeType === 'qr' ? link : '',
+    customInfo: codeType === 'custom' ? customInfo : '',
+    date,
+    category,
+    theme: passTheme,
+    pinned: false
+  };
+  closeCreatePassModal();
+  pendingAction = { type: 'createPass', draft };
+  if (PASS_COST_PCX <= getBioLimit() && bioRecord()?.credentialId){
+    requestBio().then(() => finalizePassCreation()).catch(() => { setPinMode('createPass'); buildKeypad(); openView('pinView'); });
+    return;
+  }
+  setPinMode('createPass');
+  buildKeypad();
+  openView('pinView');
+});
 
 function beginNameChange(){ if(!requireOnline(true)) return; const n=cleanName($('newDisplayName').value); if(n.length<2){ toast('Display name too short','error'); return; } pendingAction={type:'changeName',newName:n}; setPinMode('changeName'); buildKeypad(); openView('pinView'); }
 async function executeNameChange(){
@@ -1679,7 +2030,7 @@ $('changePasswordForm').addEventListener('submit',async e=>{
 });
 
 function askLogout(){ openConfirm('Sign out?','Sign in again to access Playcentrix Credits.',()=>logout(false),'Sign out'); }
-function logout(silent=false){ $('blockedScreen').classList.remove('visible'); localStorage.removeItem(sessionKey); currentUser=null; pendingAction=null; isBusy=false; isVerifying=false; showLoader(false); openView('loginView'); if(!silent) toast('Signed out'); }
+function logout(silent=false){ resetPassDeleteButton(); $('blockedScreen').classList.remove('visible'); localStorage.removeItem(sessionKey); currentUser=null; pendingAction=null; pendingSharedPass=null; activePassId=null; isBusy=false; isVerifying=false; showLoader(false); openView('loginView'); if(!silent) toast('Signed out'); }
 function openDeleteModal(){ if(!requireOnline(true)) return; $('deleteAuthPassword').value=''; $('deleteAuthError').textContent=''; $('deleteAuthModal').classList.add('open'); }
 function closeDeleteAuth(){ $('deleteAuthModal').classList.remove('open'); }
 function verifyDeletePassword(){ const u=users.find(x=>String(x.username).toLowerCase()===String(currentUser?.username||'').toLowerCase())||currentUser; if(!u||(u.password && String(u.password)!==$('deleteAuthPassword').value)){ $('deleteAuthError').textContent='Incorrect password.'; return; } closeDeleteAuth(); pendingAction={type:'deleteAccount'}; setPinMode('deleteAccount'); buildKeypad(); openView('pinView'); }
@@ -1734,8 +2085,9 @@ document.addEventListener('keydown',e=>{
     else if(e.key==='Backspace'&&!isVerifying){ enteredPin=enteredPin.slice(0,-1); updateDots(); }
     else if(e.key==='Escape') cancelPinFlow();
   }
-  if(e.key==='Escape'){ closeQRModal(); closeReceiptModal(); closeAlertsModal(); closeConfirm(); closeDeleteAuth(); closePasswordChangeModal(); }
+  if(e.key==='Escape'){ closeQRModal(); closeReceiptModal(); closeAlertsModal(); closeCreatePassModal(); closePassDetailModal(); closeSharedPassModal(); closeConfirm(); closeDeleteAuth(); closePasswordChangeModal(); }
 });
+window.addEventListener('hashchange', ()=>{ if (currentUser && $('mainView').classList.contains('active')) consumeSharedPassHash(); });
 window.addEventListener('online',()=>{ offlineMode=false; silentRefresh(); });
 window.addEventListener('offline',()=>{ offlineMode=true; localFallbackActive=true; setConn(false,'Local pass'); });
 boot();

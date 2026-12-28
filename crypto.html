@@ -1249,7 +1249,7 @@ async function startTransferProcessing(){
   $('procActions').classList.add('hidden');
   openView('processingView');
   try{
-    await wait(900);
+    await wait(2500);
     await commitTransfer(action);
     $('procMark').innerHTML='<div style="font-size:32px;color:var(--green);font-weight:800"><i class="fa-solid fa-circle-check"></i></div>';
     $('procTitle').textContent='Transfer sent';

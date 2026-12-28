@@ -412,7 +412,8 @@ img,canvas,video,svg{max-width:100%}
           <div id="sendLookupCard" class="lookup-card hidden" aria-live="polite"></div>
           <div class="field">
             <label for="transferAmount">Amount (PCX)</label>
-            <input class="input amt-input tabular" id="transferAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="0" required>
+           <input class="input amt-input tabular" id="transferAmount" type="number" inputmode="numeric" min="1" max="25000" step="1" placeholder="0" required>
+
             <div class="chips">
               <button type="button" class="chip" data-send-chip="100">100</button>
               <button type="button" class="chip" data-send-chip="500">500</button>

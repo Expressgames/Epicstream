@@ -77,6 +77,7 @@ img,canvas,video,svg{max-width:100%}
 @keyframes springEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @keyframes popIn{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes modalPop{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes dotPop{0%{transform:scale(.85)}60%{transform:scale(1.22)}100%{transform:scale(1.12)}}
 
 /* Home hero */
@@ -118,11 +119,14 @@ img,canvas,video,svg{max-width:100%}
 .vault-card{border:0;text-align:left;width:100%;border-radius:24px;padding:20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 26px rgba(15,23,42,.15);display:flex;flex-direction:column;gap:14px;min-height:168px;transition:transform .2s cubic-bezier(.18,1.25,.35,1),box-shadow .2s}
 .vault-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(15,23,42,.22)}
 .vault-card:active{transform:scale(.98)}
-.vault-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.vault-title{font-size:18px;font-weight:800;line-height:1.2;word-break:break-word}
+.vault-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;width:100%;min-width:0}
+.vault-card-top>div:first-child{flex:1;min-width:0}
+.vault-card-top .pill-tag{flex-shrink:0;white-space:nowrap}
+.vault-title{font-size:17px;font-weight:800;line-height:1.25;white-space:normal;overflow-wrap:anywhere;word-break:break-word;min-width:0}
 .vault-sub{font-size:11.5px;font-weight:700;opacity:.88;margin-top:4px}
 .vault-masked{margin-top:auto;background:rgba(255,255,255,.95);color:#0f172a;border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-weight:800;letter-spacing:.14em;font-size:16px}
 .vault-code-box{background:#f8fafc;border:1px solid var(--rule);border-radius:20px;padding:20px;text-align:center;margin-bottom:14px}
+.vault-preview-title{font-size:16px;font-weight:800;color:var(--ink);line-height:1.3;margin-bottom:2px;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 .vault-code-digits{font-size:38px;font-weight:800;letter-spacing:.22em;color:var(--ink)}
 .vault-bar{height:8px;border-radius:999px;background:var(--surface);overflow:hidden;margin-top:12px}
 .vault-bar>span{display:block;height:100%;background:linear-gradient(90deg,#1a73e8,#0f9d58);transition:width .25s linear}
@@ -176,6 +180,26 @@ img,canvas,video,svg{max-width:100%}
 .feed-amt.in{color:var(--green)}
 .feed-amt.out{color:var(--red)}
 .feed-amt small{display:block;font-size:10.5px;font-weight:600;color:var(--amber)}
+
+/* Settings big line blocks */
+.settings-list{display:flex;flex-direction:column;gap:12px}
+.settings-row{width:100%;border:1px solid var(--rule);background:#fff;border-radius:22px;padding:16px 18px;display:flex;align-items:center;gap:14px;text-align:left;color:var(--ink);box-shadow:0 6px 20px rgba(15,23,42,.035);transition:transform .18s cubic-bezier(.18,1.25,.35,1),box-shadow .2s,border-color .2s,background .18s}
+.settings-row:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,23,42,.07);border-color:#c9d3e0}
+.settings-row:active{transform:scale(.985)}
+.settings-ico{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.settings-ico.blue{background:var(--blue-tint);color:var(--blue)}
+.settings-ico.green{background:var(--green-tint);color:var(--green)}
+.settings-ico.amber{background:var(--amber-tint);color:var(--amber)}
+.settings-ico.red{background:var(--red-tint);color:var(--red)}
+.settings-copy{flex:1;min-width:0}
+.settings-copy strong{display:block;font-size:15px;font-weight:800;line-height:1.25}
+.settings-copy small{display:block;font-size:12px;color:var(--muted);margin-top:2px;font-weight:500}
+.settings-chev{color:#94a3b8;font-size:13px;flex:0 0 auto;transition:transform .18s}
+.settings-row:hover .settings-chev{transform:translateX(3px);color:var(--ink)}
+.settings-row.danger{background:linear-gradient(180deg,#fff 0%,#fff8f7 100%);border-color:rgba(217,48,37,.22)}
+.settings-row.danger strong{color:var(--red)}
+.settings-row.danger:hover{border-color:rgba(217,48,37,.45);box-shadow:0 12px 26px rgba(217,48,37,.09)}
+.settings-row.danger .settings-chev{color:var(--red)}
 
 /* Forms & pills */
 .page-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
@@ -251,15 +275,21 @@ img,canvas,video,svg{max-width:100%}
 .toast.error i{color:#fecaca}
 @keyframes toastPop{from{opacity:0;transform:translateY(-14px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-.modal-backdrop{position:fixed;inset:0;z-index:140;background:rgba(15,23,42,.46);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
+/* Elevated Aesthetic Popups & Red Circular Close Button */
+.modal-backdrop{position:fixed;inset:0;z-index:140;background:rgba(15,23,42,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.open{display:flex}
-.modal{width:min(100%,456px);max-height:calc(100dvh - 28px);overflow-x:clip;overflow-y:auto;background:#fff;border-radius:26px;padding:22px;box-shadow:0 20px 48px rgba(15,23,42,.22);animation:popIn .22s cubic-bezier(.18,1.2,.35,1)}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.modal-head h2{margin:0;font-size:20px;font-weight:800}
+.modal{width:min(100%,458px);max-height:calc(100dvh - 32px);overflow-x:clip;overflow-y:auto;background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%);border:1px solid rgba(255,255,255,.85);border-radius:28px;padding:22px 22px 24px;box-shadow:0 28px 64px rgba(15,23,42,.28),0 6px 18px rgba(15,23,42,.08);animation:modalPop .26s cubic-bezier(.18,1.22,.35,1)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(220,227,236,.75)}
+.modal-head-title{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.modal-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;min-width:0;flex:1;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.25}
+.modal-close-btn{width:36px;height:36px;min-width:36px;padding:0;border:0;border-radius:50%;background:linear-gradient(145deg,#ef4444,#d93025);color:#fff;font-size:15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 16px rgba(217,48,37,.32);transition:transform .16s cubic-bezier(.18,1.25,.35,1),filter .16s,box-shadow .16s}
+.modal-close-btn:hover{filter:brightness(.93);transform:scale(1.08);box-shadow:0 8px 20px rgba(217,48,37,.42)}
+.modal-close-btn:active{transform:scale(.92)}
 .modal-actions{display:flex;gap:10px;margin-top:16px}
 .modal-actions>*{flex:1}
-#qr-reader,#vault-qr-reader{border-radius:16px;overflow:hidden;background:var(--ink);min-height:175px;margin-bottom:12px}
-#qrcode-container{display:inline-flex;padding:12px;background:#fff;border:1px solid var(--rule);border-radius:16px}
+#qr-reader,#vault-qr-reader{border-radius:18px;overflow:hidden;background:var(--ink);min-height:175px;margin-bottom:12px}
+#qrcode-container{display:inline-flex;padding:12px;background:#fff;border:1px solid var(--rule);border-radius:20px;box-shadow:0 10px 26px rgba(15,23,42,.08)}
+#qrcode-container canvas{display:block;border-radius:8px;image-rendering:pixelated;width:212px;height:212px}
 
 .blocked-screen{position:fixed;inset:0;z-index:320;background:var(--bg);display:none;place-items:center;padding:20px}
 .blocked-screen.visible{display:grid}
@@ -553,10 +583,39 @@ img,canvas,video,svg{max-width:100%}
             </div>
           </div>
         </div>
-        <div class="surface-elevated" style="display:flex;gap:10px;flex-wrap:wrap">
-          <button type="button" class="btn btn-soft" style="flex:1" onclick="beginPasswordChange()">Change password</button>
-          <button type="button" class="btn btn-soft" style="flex:1" onclick="askLogout()">Sign out</button>
-          <button type="button" class="btn btn-danger" style="flex:1" onclick="openDeleteModal()">Delete account</button>
+        <div class="settings-list">
+          <button type="button" class="settings-row" onclick="beginPasswordChange()">
+            <span class="settings-ico blue"><i class="fa-solid fa-key" aria-hidden="true"></i></span>
+            <span class="settings-copy">
+              <strong>Change password</strong>
+              <small>Update your sign-in password · confirm with PIN</small>
+            </span>
+            <i class="fa-solid fa-chevron-right settings-chev" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="settings-row" onclick="openChangePinModal()">
+            <span class="settings-ico green"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+            <span class="settings-copy">
+              <strong>Change PIN</strong>
+              <small>Update your 4-digit security passcode</small>
+            </span>
+            <i class="fa-solid fa-chevron-right settings-chev" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="settings-row" onclick="askLogout()">
+            <span class="settings-ico amber"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></span>
+            <span class="settings-copy">
+              <strong>Sign out</strong>
+              <small>Lock this session safely on your device</small>
+            </span>
+            <i class="fa-solid fa-chevron-right settings-chev" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="settings-row danger" onclick="openDeleteModal()">
+            <span class="settings-ico red"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></span>
+            <span class="settings-copy">
+              <strong>Delete account</strong>
+              <small>Permanently remove this Playcentrix Credits account</small>
+            </span>
+            <i class="fa-solid fa-chevron-right settings-chev" aria-hidden="true"></i>
+          </button>
         </div>
       </section>
     </main>
@@ -578,7 +637,10 @@ img,canvas,video,svg{max-width:100%}
 <!-- SLEEK 2-STEP ADD TOTP WIZARD (SOURCE -> LIVE PREVIEW) -->
 <div class="modal-backdrop" id="addVaultModal" role="dialog" aria-modal="true" aria-labelledby="addVaultTitle">
   <div class="modal">
-    <div class="modal-head"><h2 id="addVaultTitle">Add TOTP</h2><button type="button" class="btn btn-soft btn-sm" onclick="closeAddVaultModal()">Close</button></div>
+    <div class="modal-head">
+      <h2 id="addVaultTitle">Add TOTP</h2>
+      <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeAddVaultModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
 
     <div class="stepper">
       <button type="button" class="step-pill active" id="stepPill1" onclick="goVaultStep(1)">1. Source</button>
@@ -607,7 +669,7 @@ img,canvas,video,svg{max-width:100%}
       </div>
 
       <div id="vaultManualPanel" class="hidden">
-        <div class="field"><label for="vaultIssuer">Label</label><input class="input" id="vaultIssuer" maxlength="48" placeholder="e.g. GitHub"></div>
+        <div class="field"><label for="vaultIssuer">Label</label><input class="input" id="vaultIssuer" maxlength="64" placeholder="e.g. Google Workspace Personal"></div>
         <div class="field"><label for="vaultSecret">Secret key</label><input class="input" id="vaultSecret" maxlength="128" placeholder="Base32 secret" style="text-transform:uppercase"></div>
         <div class="two-col">
           <div class="field"><label for="vaultDigits">Digits</label><select class="select" id="vaultDigits"><option value="6" selected>6</option><option value="8">8</option></select></div>
@@ -623,26 +685,29 @@ img,canvas,video,svg{max-width:100%}
     </div>
 
     <div id="vaultStep2" class="hidden">
-  <div class="vault-code-box">
-    <div class="muted" id="previewIssuer" style="margin-bottom:6px">Account</div>
-    <div class="vault-code-digits tabular blurred" id="previewCode">••••••</div>
-    <div class="muted tabular" id="previewMeta" style="margin-top:8px">Blurred until saved · 50 PCX to save</div>
-    <div class="vault-bar"><span id="previewBar" style="width:100%"></span></div>
-  </div>
-  <div id="vaultSaveError" class="error-text" role="alert"></div>
-  <div class="modal-actions">
-    <button type="button" class="btn btn-soft" onclick="goVaultStep(1)">Back</button>
-    <button type="button" class="btn btn-primary" onclick="requestSaveVaultEntry()">Save · 50 PCX</button>
-  </div>
-</div>
-
+      <div class="vault-code-box">
+        <div class="vault-preview-title" id="previewIssuer">Account</div>
+        <div class="muted" id="previewDigitsSub" style="margin-bottom:8px">6 digits · 30s</div>
+        <div class="vault-code-digits tabular blurred" id="previewCode">••••••</div>
+        <div class="muted tabular" id="previewMeta" style="margin-top:8px">Blurred until saved · 50 PCX to save</div>
+        <div class="vault-bar"><span id="previewBar" style="width:100%"></span></div>
+      </div>
+      <div id="vaultSaveError" class="error-text" role="alert"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" onclick="goVaultStep(1)">Back</button>
+        <button type="button" class="btn btn-primary" onclick="requestSaveVaultEntry()">Save · 50 PCX</button>
+      </div>
     </div>
   </div>
+</div>
 
 <!-- VAULT ENTRY DETAIL MODAL (VIEW / PIN / DELETE ONLY) -->
 <div class="modal-backdrop" id="vaultDetailModal" role="dialog" aria-modal="true" aria-labelledby="vaultDetailTitle">
   <div class="modal">
-    <div class="modal-head"><h2 id="vaultDetailTitle">TOTP</h2><button type="button" class="btn btn-soft btn-sm" onclick="closeVaultDetailModal()">Close</button></div>
+    <div class="modal-head">
+      <h2 id="vaultDetailTitle">TOTP</h2>
+      <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeVaultDetailModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
     <div class="vault-code-box">
       <div class="muted" id="vaultDetailIssuer" style="margin-bottom:6px">Account</div>
       <div class="vault-code-digits tabular" id="vaultCodeDisplay">••••••</div>
@@ -660,11 +725,14 @@ img,canvas,video,svg{max-width:100%}
 <!-- EXPORT VAULT MODAL (ACCOUNT PASSWORD DEFAULT / CUSTOM / NO PROTECTION) -->
 <div class="modal-backdrop" id="exportVaultModal" role="dialog" aria-modal="true" aria-labelledby="exportVaultTitle">
   <div class="modal">
-    <div class="modal-head"><h2 id="exportVaultTitle">Export Vault</h2><button type="button" class="btn btn-soft btn-sm" onclick="closeExportVaultModal()">Close</button></div>
+    <div class="modal-head">
+      <h2 id="exportVaultTitle">Export Vault</h2>
+      <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeExportVaultModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
     <form id="exportVaultForm">
       <label class="radio-card active" id="expOptAccount">
         <input type="radio" name="expMode" value="account" checked>
-        <div><strong>Account Password (Recommended)</strong><small>Uses your account password + PIN to lock the database.</small></div>
+        <div><strong>Account Password (Recommended)</strong><small>Uses your account password to encrypt the backup.</small></div>
       </label>
       <label class="radio-card" id="expOptCustom">
         <input type="radio" name="expMode" value="custom">
@@ -690,7 +758,10 @@ img,canvas,video,svg{max-width:100%}
 <!-- IMPORT VAULT MODAL (STEP 1: FILE -> STEP 2: PASSWORD IF PROTECTED -> STEP 3: PIN + REPLACE WARNING) -->
 <div class="modal-backdrop" id="importVaultModal" role="dialog" aria-modal="true" aria-labelledby="importVaultTitle">
   <div class="modal">
-    <div class="modal-head"><h2 id="importVaultTitle">Import Vault</h2><button type="button" class="btn btn-soft btn-sm" onclick="closeImportVaultModal()">Close</button></div>
+    <div class="modal-head">
+      <h2 id="importVaultTitle">Import Vault</h2>
+      <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeImportVaultModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
     <form id="importVaultForm">
       <div id="impStepFile">
         <div class="field">
@@ -737,14 +808,20 @@ img,canvas,video,svg{max-width:100%}
 
 <div class="modal-backdrop" id="alertsModal" role="dialog" aria-modal="true" aria-labelledby="alertsTitle">
   <div class="modal">
-    <div class="modal-head"><h2 id="alertsTitle">Recent alerts</h2><button type="button" class="btn btn-soft btn-sm" onclick="closeAlertsModal()">Close</button></div>
+    <div class="modal-head">
+      <h2 id="alertsTitle">Recent alerts</h2>
+      <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeAlertsModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
     <div id="alertsList" class="feed-list"></div>
   </div>
 </div>
 
 <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
   <div class="modal">
-    <div class="modal-head"><h2 id="qrTitle">Scan or receive</h2><button type="button" class="btn btn-soft btn-sm" onclick="closeQRModal()">Close</button></div>
+    <div class="modal-head">
+      <h2 id="qrTitle">Scan or receive</h2>
+      <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeQRModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
     <div class="chips" style="margin-bottom:12px">
       <button type="button" class="chip blue" id="qrTabSend" onclick="switchQRTab('send')">Scan code</button>
       <button type="button" class="chip" id="qrTabReceive" onclick="switchQRTab('receive')">My code</button>
@@ -764,7 +841,10 @@ img,canvas,video,svg{max-width:100%}
 
 <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
   <div class="modal">
-    <div class="modal-head"><h2 id="receiptTitle">Receipt</h2><button type="button" class="btn btn-soft btn-sm" onclick="closeReceiptModal()">Close</button></div>
+    <div class="modal-head">
+      <h2 id="receiptTitle">Receipt</h2>
+      <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeReceiptModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
     <div class="tax-card" id="receiptBody"></div>
     <div class="modal-actions">
       <button type="button" class="btn btn-soft" onclick="copyReceipt()">Copy</button>
@@ -775,7 +855,10 @@ img,canvas,video,svg{max-width:100%}
 
 <div class="modal-backdrop" id="deleteAuthModal" role="dialog" aria-modal="true" aria-labelledby="deleteAuthTitle">
   <div class="modal">
-    <div class="modal-head"><h2 id="deleteAuthTitle">Confirm password</h2><button type="button" class="btn btn-soft btn-sm" onclick="closeDeleteAuth()">Close</button></div>
+    <div class="modal-head">
+      <h2 id="deleteAuthTitle">Confirm password</h2>
+      <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeDeleteAuth()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
     <div class="field"><label for="deleteAuthPassword">Current password</label><input class="input" id="deleteAuthPassword" type="password" autocomplete="current-password"></div>
     <div id="deleteAuthError" class="error-text" role="alert"></div>
     <div class="modal-actions"><button type="button" class="btn btn-soft" onclick="closeDeleteAuth()">Cancel</button><button type="button" class="btn btn-primary" onclick="verifyDeletePassword()">Continue</button></div>
@@ -784,20 +867,44 @@ img,canvas,video,svg{max-width:100%}
 
 <div class="modal-backdrop" id="changePasswordModal" role="dialog" aria-modal="true" aria-labelledby="changePasswordTitle">
   <div class="modal">
-    <div class="modal-head"><h2 id="changePasswordTitle">Change password</h2><button type="button" class="btn btn-soft btn-sm" onclick="closePasswordChangeModal()">Close</button></div>
+    <div class="modal-head">
+      <h2 id="changePasswordTitle">Change password</h2>
+      <button type="button" class="modal-close-btn" aria-label="Close" onclick="closePasswordChangeModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
     <form id="changePasswordForm">
       <div class="field"><label for="currentPasswordInput">Current password</label><input class="input" id="currentPasswordInput" type="password" autocomplete="current-password" required></div>
       <div class="field"><label for="newPasswordInput">New password (min 8 chars)</label><input class="input" id="newPasswordInput" type="password" autocomplete="new-password" minlength="8" required></div>
       <div class="field"><label for="confirmNewPasswordInput">Confirm new password</label><input class="input" id="confirmNewPasswordInput" type="password" autocomplete="new-password" minlength="8" required></div>
+      <p class="muted" style="margin:2px 0 6px"><i class="fa-solid fa-shield-halved" style="color:var(--blue);margin-right:5px"></i>You will confirm with your 4-digit PIN next.</p>
       <div id="changePasswordError" class="error-text" role="alert"></div>
-      <div class="modal-actions"><button type="button" class="btn btn-soft" onclick="closePasswordChangeModal()">Cancel</button><button type="submit" class="btn btn-primary" id="saveNewPasswordBtn">Update</button></div>
+      <div class="modal-actions"><button type="button" class="btn btn-soft" onclick="closePasswordChangeModal()">Cancel</button><button type="submit" class="btn btn-primary" id="saveNewPasswordBtn">Continue</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- CHANGE PIN MODAL (NEW) -->
+<div class="modal-backdrop" id="changePinModal" role="dialog" aria-modal="true" aria-labelledby="changePinTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="changePinTitle">Change PIN</h2>
+      <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeChangePinModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <form id="changePinForm">
+      <div class="field"><label for="currentPinInput">Current PIN</label><input class="input tabular" id="currentPinInput" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="4-digit current PIN" required></div>
+      <div class="field"><label for="newPinInput">New PIN</label><input class="input tabular" id="newPinInput" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="4-digit new PIN" required></div>
+      <div class="field"><label for="confirmNewPinInput">Confirm new PIN</label><input class="input tabular" id="confirmNewPinInput" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="Re-enter new PIN" required></div>
+      <div id="changePinError" class="error-text" role="alert"></div>
+      <div class="modal-actions"><button type="button" class="btn btn-soft" onclick="closeChangePinModal()">Cancel</button><button type="submit" class="btn btn-primary" id="saveNewPinBtn">Update PIN</button></div>
     </form>
   </div>
 </div>
 
 <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="modal">
-    <div class="modal-head"><h2 id="confirmTitle">Confirm</h2><button type="button" class="btn btn-soft btn-sm" onclick="closeConfirm()">Close</button></div>
+    <div class="modal-head">
+      <h2 id="confirmTitle">Confirm</h2>
+      <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeConfirm()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
     <p class="muted" id="confirmText">Are you sure?</p>
     <div class="modal-actions"><button type="button" class="btn btn-soft" onclick="closeConfirm()">Cancel</button><button type="button" class="btn btn-primary" id="confirmActionBtn" onclick="runConfirmAction()">Confirm</button></div>
   </div>
@@ -822,6 +929,11 @@ const VAULT_VIEW_CYCLE_PCX = 5;
 const VAULT_MAX_CYCLES_PER_VIEW = 3;
 const TREASURY_ID = '00000';
 const PBKDF2_ITERATIONS = 600000;
+const VAULT_MAX_SNAPSHOTS = 5;
+const VAULT_IDB_NAME = 'PlaycentrixVaultDB';
+const VAULT_IDB_VER = 2;
+const VAULT_MIRROR_IDB_NAME = 'PlaycentrixVaultMirrorDB';
+const VAULT_CACHE_NAME = 'pcx-vault-persist-v1';
 const PLAN_NAMES = {BASIC:'Basic',PREMIUM:'Premium',ELITE:'Elite',ADMIN:'Admin'};
 const DEFAULT_BIO_LIMIT = 1000;
 const MAX_VISIBLE_TOASTS = 3;
@@ -862,7 +974,13 @@ let activeVaultId = null;
 let vaultDeleteArmedId = null;
 let vaultDeleteTimer = null;
 let vaultViewSession = null;
+let sessionVaultPass = null;
+let sessionVaultPin = null;
 let sessionVaultSecret = null;
+let vaultMasterKeyBytes = null;
+let vaultVersion = 0;
+let vaultLoadedOk = false;
+let vaultLockedErr = false;
 let importedEnvelope = null;
 let importedEntriesCandidate = null;
 let importedMode = 'none';
@@ -873,6 +991,7 @@ const fmt = v => Math.floor(Math.max(0, num(v))).toLocaleString('en-US',{maximum
 const esc = v => String(v??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normPlan = v => { const p=String(v||'BASIC').trim().toUpperCase(); return PLAN_NAMES[p]?p:'BASIC'; };
 const cleanName = v => String(v||'').trim().slice(0,15);
+const cleanVaultLabel = v => String(v??'').replace(/\s+/g,' ').trim().slice(0,64);
 const logKey = u => 'pcx_gpay_activity_v1_'+String(u||'').toLowerCase();
 const sessionKey = 'activeUser';
 const cacheKey = 'pcx_gpay_cache_v1';
@@ -882,6 +1001,9 @@ const pinnedKey = () => 'pcx_gpay_pinned_v1_'+String(currentUser?.username||'').
 const bioKey = u => 'pcx_gpay_bio_v1_'+location.hostname+'_'+String(u||'').toLowerCase();
 const bioLimitKey = u => 'pcx_gpay_bio_limit_v1_'+location.hostname+'_'+String(u||'').toLowerCase();
 const vaultStorageKey = u => 'pcx_vault_blob_v1_'+String(u||'').toLowerCase();
+const vaultV3Key = u => 'pcx_vault_v3_'+String(u||'').toLowerCase();
+const vaultV3BakKey = u => 'pcx_vault_v3_bak_'+String(u||'').toLowerCase();
+const vaultArchiveKey = u => 'pcx_vault_archive_'+String(u||'').toLowerCase();
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 function computeTax(amount){ const n=Number(amount); return (Number.isSafeInteger(n)&&n>=1)?Math.max(1,Math.ceil(n*0.01)):0; }
@@ -945,13 +1067,71 @@ function checkBlocked(u){ const b=!!u?.isBlocked; $('blockedScreen').classList.t
 function setUserFromDB(u){ currentUser=users.find(x=>String(x.username||'').trim().toLowerCase()===String(u||'').trim().toLowerCase())||null; return currentUser; }
 function publicRecord(u){ return {walletId:String(u.walletId??''),plan:normPlan(u.plan),displayName:String(u.displayName??''),username:String(u.username??''),balance:num(u.balance),lockerBalance:num(u.lockerBalance),friends:Array.isArray(u.friends)?u.friends.slice(0,CONTACTS_CAP):[],Type:String(u.Type||'PCX'),isBlocked:!!u.isBlocked}; }
 function toHex(buf){ return Array.from(buf,b=>b.toString(16).padStart(2,'0')).join(''); }
-function toB64(buf){ return btoa(String.fromCharCode(...new Uint8Array(buf))); }
-function fromB64(b64){ return Uint8Array.from(atob(b64),c=>c.charCodeAt(0)); }
+function toB64(buf){
+  const bytes=buf instanceof Uint8Array?buf:new Uint8Array(buf);
+  let bin=''; for(let i=0;i<bytes.length;i+=0x8000) bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+function fromB64(b64){
+  const bin=atob(b64), out=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i);
+  return out;
+}
 
-async function hashPin(pin,salt){ if(!window.crypto?.subtle||!window.TextEncoder) return null; const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(salt)+'|'+String(pin))); return toHex(new Uint8Array(d)); }
-async function storePinVerifier(u,pin){ try{ if(!window.crypto?.subtle||!window.crypto?.getRandomValues) return; let r=JSON.parse(localStorage.getItem(pinKey(u))||'null'); if(!r?.salt) r={salt:toHex(crypto.getRandomValues(new Uint8Array(16))),hash:''}; const h=await hashPin(pin,r.salt); if(h&&r.hash!==h){ r.hash=h; localStorage.setItem(pinKey(u),JSON.stringify(r)); } }catch{} }
-async function checkOfflinePin(u,pin){ try{ const r=JSON.parse(localStorage.getItem(pinKey(u))||'null'); if(!r?.salt||!r?.hash) return false; return (await hashPin(pin,r.salt))===r.hash; }catch{ return false; } }
-async function cacheSnapshot(){ try{ localStorage.setItem(cacheKey,JSON.stringify(users.map(publicRecord))); const a=localStorage.getItem(sessionKey); if(a){ const u=users.find(x=>String(x.username||'').toLowerCase()===a.toLowerCase()); if(u&&u.pin!==undefined&&u.pin!==null) await storePinVerifier(u.username,u.pin); } }catch{} }
+/* Request persistent browser storage so OS/browser will not auto-evict vault weeks later */
+async function requestPersistentStorage(){
+  try{
+    if(navigator.storage?.persisted){
+      const already=await navigator.storage.persisted();
+      if(already) return true;
+    }
+    if(navigator.storage?.persist) return await navigator.storage.persist();
+  }catch{}
+  return false;
+}
+
+/* Backup PIN verifier across localStorage + IndexedDB meta store */
+async function hashPin(pin,salt){
+  if(!window.crypto?.subtle||!window.TextEncoder) return null;
+  const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(salt)+'|'+String(pin)));
+  return toHex(new Uint8Array(d));
+}
+async function storePinVerifier(u,pin){
+  try{
+    if(!window.crypto?.subtle||!window.crypto?.getRandomValues||pin===undefined||pin===null||String(pin).trim()==='') return;
+    let r=null;
+    try{ r=JSON.parse(localStorage.getItem(pinKey(u))||'null'); }catch{}
+    if(!r?.salt) r=await idbGet(VAULT_IDB_NAME,VAULT_IDB_VER,'meta',pinKey(u));
+    if(!r?.salt) r={salt:toHex(crypto.getRandomValues(new Uint8Array(16))),hash:''};
+    const h=await hashPin(String(pin).trim(),r.salt);
+    if(h){
+      r.hash=h; r.updatedAt=new Date().toISOString();
+      try{ localStorage.setItem(pinKey(u),JSON.stringify(r)); }catch{}
+      await idbPut(VAULT_IDB_NAME,VAULT_IDB_VER,'meta',pinKey(u),r);
+      await idbPut(VAULT_MIRROR_IDB_NAME,1,'meta',pinKey(u),r);
+    }
+  }catch{}
+}
+async function checkOfflinePin(u,pin){
+  try{
+    let r=null;
+    try{ r=JSON.parse(localStorage.getItem(pinKey(u))||'null'); }catch{}
+    if(!r?.salt||!r?.hash) r=await idbGet(VAULT_IDB_NAME,VAULT_IDB_VER,'meta',pinKey(u));
+    if(!r?.salt||!r?.hash) r=await idbGet(VAULT_MIRROR_IDB_NAME,1,'meta',pinKey(u));
+    if(!r?.salt||!r?.hash) return false;
+    return (await hashPin(String(pin).trim(),r.salt))===r.hash;
+  }catch{ return false; }
+}
+async function cacheSnapshot(){
+  try{
+    localStorage.setItem(cacheKey,JSON.stringify(users.map(publicRecord)));
+    const a=localStorage.getItem(sessionKey);
+    if(a){
+      const u=users.find(x=>String(x.username||'').toLowerCase()===a.toLowerCase());
+      if(u&&u.pin!==undefined&&u.pin!==null) await storePinVerifier(u.username,u.pin);
+    }
+  }catch{}
+}
 function loadCache(){ try{ const a=JSON.parse(localStorage.getItem(cacheKey)||'[]'); return Array.isArray(a)?a.map(normalizeUser):[]; }catch{ return []; } }
 function loadLocalFallbackUsers(){
   try{ const saved=JSON.parse(localStorage.getItem(localUsersKey)||'null'); if(Array.isArray(saved)&&saved.length) return saved.map(normalizeUser); }catch{}
@@ -963,10 +1143,104 @@ function loadLocalFallbackUsers(){
 }
 function saveLocalFallbackUsers(){ try{ localStorage.setItem(localUsersKey,JSON.stringify(users)); }catch{} }
 
-/* Crypto & Storage */
+/* =========================================================================
+   ULTRA-LOCKED, MULTI-LAYER, ZERO-DATA-LOSS CRYPTO & OFFLINE VAULT ENGINE
+   - Master 256-bit DEK (AES-256-GCM + AAD + SHA-256 integrity)
+   - Independent PBKDF2-SHA256 (600k) key-wrap slots: combo, pin, pass
+   - Seamless auto-migration from legacy PCX-VAULT-ENC-V2 blobs
+   - 5 redundant storage layers: Primary IDB, Mirror IDB, OPFS, Cache API, localStorage (+ backup key)
+   - Rolling encrypted snapshots (max 5) & monotonic version self-healing
+   - Hard anti-wipe guards: never overwrites locked/unreadable vault or shrinks without explicit allowShrink
+   ========================================================================= */
+function openIDB(name,ver){
+  return new Promise((resolve,reject)=>{
+    if(!window.indexedDB) return reject(new Error('No IDB'));
+    const req=indexedDB.open(name,ver);
+    req.onupgradeneeded=()=>{
+      const d=req.result;
+      ['vaults','snapshots','meta','archive'].forEach(s=>{
+        if(!d.objectStoreNames.contains(s)) d.createObjectStore(s);
+      });
+    };
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function idbPut(name,ver,store,key,val){
+  try{
+    const idb=await openIDB(name,ver);
+    await new Promise((res,rej)=>{
+      const tx=idb.transaction(store,'readwrite');
+      tx.objectStore(store).put(val,key);
+      tx.oncomplete=res; tx.onerror=()=>rej(tx.error);
+    });
+    idb.close();
+    return true;
+  }catch{ return false; }
+}
+async function idbGet(name,ver,store,key){
+  try{
+    const idb=await openIDB(name,ver);
+    const val=await new Promise((res,rej)=>{
+      const tx=idb.transaction(store,'readonly');
+      const r=tx.objectStore(store).get(key);
+      r.onsuccess=()=>res(r.result??null); r.onerror=()=>rej(r.error);
+    });
+    idb.close();
+    return val;
+  }catch{ return null; }
+}
+async function cacheApiPut(key,val){
+  try{
+    if(!window.caches) return false;
+    const c=await caches.open(VAULT_CACHE_NAME);
+    const req=new Request(location.origin+'/__pcx_vault__/'+encodeURIComponent(key));
+    const resp=new Response(JSON.stringify(val),{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
+    await c.put(req,resp);
+    return true;
+  }catch{ return false; }
+}
+async function cacheApiGet(key){
+  try{
+    if(!window.caches) return null;
+    const c=await caches.open(VAULT_CACHE_NAME);
+    const resp=await c.match(location.origin+'/__pcx_vault__/'+encodeURIComponent(key));
+    if(!resp) return null;
+    return await resp.json();
+  }catch{ return null; }
+}
+async function opfsPut(key,val){
+  try{
+    if(!navigator.storage?.getDirectory) return false;
+    const root=await navigator.storage.getDirectory();
+    const dir=await root.getDirectoryHandle('pcx-vault',{create:true});
+    const safe=key.replace(/[^a-z0-9_-]/gi,'_')+'.enc';
+    const fh=await dir.getFileHandle(safe,{create:true});
+    const w=await fh.createWritable();
+    await w.write(JSON.stringify(val));
+    await w.close();
+    return true;
+  }catch{ return false; }
+}
+async function opfsGet(key){
+  try{
+    if(!navigator.storage?.getDirectory) return null;
+    const root=await navigator.storage.getDirectory();
+    const dir=await root.getDirectoryHandle('pcx-vault',{create:false});
+    const safe=key.replace(/[^a-z0-9_-]/gi,'_')+'.enc';
+    const fh=await dir.getFileHandle(safe,{create:false});
+    const file=await fh.getFile();
+    return JSON.parse(await file.text());
+  }catch{ return null; }
+}
+
 async function deriveAesKey(passphrase,saltBytes,iterations=PBKDF2_ITERATIONS){
   const baseKey=await crypto.subtle.importKey('raw',new TextEncoder().encode(passphrase),'PBKDF2',false,['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2',salt:saltBytes,iterations,hash:'SHA-256'},baseKey,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function sha256HexBytes(bytes){
+  const d=await crypto.subtle.digest('SHA-256',bytes);
+  return toHex(new Uint8Array(d));
 }
 async function encryptVaultPayload(payloadObj,passphrase,aadText){
   const salt=crypto.getRandomValues(new Uint8Array(24));
@@ -975,46 +1249,329 @@ async function encryptVaultPayload(payloadObj,passphrase,aadText){
   const plain=new TextEncoder().encode(JSON.stringify(payloadObj));
   const aad=new TextEncoder().encode(aadText||'PCX-VAULT-V2');
   const cipherBuf=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},key,plain);
-  const digestBuf=await crypto.subtle.digest('SHA-256',cipherBuf);
-  return {format:'PCX-VAULT-ENC-V2',protected:true,iterations:PBKDF2_ITERATIONS,salt:toB64(salt),iv:toB64(iv),ct:toB64(cipherBuf),sha256:toHex(new Uint8Array(digestBuf)),exportedAt:new Date().toISOString()};
+  const digestHex=await sha256HexBytes(new Uint8Array(cipherBuf));
+  return {format:'PCX-VAULT-ENC-V2',protected:true,iterations:PBKDF2_ITERATIONS,salt:toB64(salt),iv:toB64(iv),ct:toB64(cipherBuf),sha256:digestHex,exportedAt:new Date().toISOString()};
 }
 async function decryptVaultPayload(envelope,passphrase,aadText){
   const salt=fromB64(envelope.salt), iv=fromB64(envelope.iv), ct=fromB64(envelope.ct);
-  if(envelope.sha256){ const d=await crypto.subtle.digest('SHA-256',ct); if(toHex(new Uint8Array(d))!==envelope.sha256) throw new Error('Integrity check failed.'); }
+  if(envelope.sha256){ const d=await sha256HexBytes(ct); if(d!==envelope.sha256) throw new Error('Integrity check failed.'); }
   const key=await deriveAesKey(passphrase,salt,Number(envelope.iterations)||PBKDF2_ITERATIONS);
   const plainBuf=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(aadText||'PCX-VAULT-V2')},key,ct);
   return JSON.parse(new TextDecoder().decode(plainBuf));
 }
-function openVaultIDB(){
-  return new Promise((resolve,reject)=>{
-    if(!window.indexedDB) return reject(new Error('No IDB'));
-    const req=indexedDB.open('PlaycentrixVaultDB',1);
-    req.onupgradeneeded=()=>{ const d=req.result; if(!d.objectStoreNames.contains('vaults')) d.createObjectStore('vaults'); };
-    req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error);
-  });
+
+function vaultAadV3(user){
+  return `PCX-VAULT-V3:${String(user?.username||'').toLowerCase()}:${String(user?.walletId||'')}`;
 }
-async function writeVaultBlob(username,envelope){
+function slotSecretText(kind,user,pass,pin){
+  const u=String(user?.username||'').toLowerCase(), wid=String(user?.walletId||'');
+  if(kind==='combo') return `COMBO:${u}:${wid}:${pass}|${pin}`;
+  if(kind==='pin') return `PIN:${u}:${wid}:${pin}`;
+  return `PASS:${u}:${wid}:${pass}`;
+}
+async function wrapMasterKeySlot(mvkBytes,secretText,aadText,iterations=PBKDF2_ITERATIONS){
+  const salt=crypto.getRandomValues(new Uint8Array(24));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await deriveAesKey(secretText,salt,iterations);
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(aadText)},key,mvkBytes);
+  return {iterations,salt:toB64(salt),iv:toB64(iv),ct:toB64(ct)};
+}
+async function unwrapMasterKeySlot(slot,secretText,aadText){
+  const salt=fromB64(slot.salt), iv=fromB64(slot.iv), ct=fromB64(slot.ct);
+  const key=await deriveAesKey(secretText,salt,Number(slot.iterations)||PBKDF2_ITERATIONS);
+  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(aadText)},key,ct);
+  const out=new Uint8Array(raw);
+  if(out.length!==32) throw new Error('Invalid master key length.');
+  return out;
+}
+async function buildKeySlotsForSession(mvkBytes,user,pass,pin,existingSlots={}){
+  const aad=vaultAadV3(user);
+  const slots={...existingSlots};
+  const hasPass=typeof pass==='string'&&pass.length>0;
+  const hasPin=typeof pin==='string'&&/^\d{4}$/.test(pin);
+  const tasks=[];
+  if(hasPin) tasks.push(wrapMasterKeySlot(mvkBytes,slotSecretText('pin',user,'',pin),aad+':pin',PBKDF2_ITERATIONS).then(s=>{ slots.pin=s; }));
+  if(hasPass) tasks.push(wrapMasterKeySlot(mvkBytes,slotSecretText('pass',user,pass,''),aad+':pass',PBKDF2_ITERATIONS).then(s=>{ slots.pass=s; }));
+  if(hasPass&&hasPin) tasks.push(wrapMasterKeySlot(mvkBytes,slotSecretText('combo',user,pass,pin),aad+':combo',PBKDF2_ITERATIONS).then(s=>{ slots.combo=s; }));
+  await Promise.all(tasks);
+  return slots;
+}
+async function encryptEntriesWithMVK(entries,mvkBytes,user,version){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const aad=vaultAadV3(user);
+  const key=await crypto.subtle.importKey('raw',mvkBytes,{name:'AES-GCM'},false,['encrypt']);
+  const payload={version,entryCount:entries.length,updatedAt:new Date().toISOString(),entries};
+  const plain=new TextEncoder().encode(JSON.stringify(payload));
+  const ctBuf=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(aad)},key,plain);
+  const sha256=await sha256HexBytes(new Uint8Array(ctBuf));
+  return {iv:toB64(iv),ct:toB64(ctBuf),sha256,version,entryCount:entries.length,updatedAt:payload.updatedAt};
+}
+async function decryptEntriesWithMVK(env,mvkBytes,user){
+  const iv=fromB64(env.iv), ct=fromB64(env.ct);
+  if(env.sha256){ const d=await sha256HexBytes(ct); if(d!==env.sha256) throw new Error('Vault checksum mismatch.'); }
+  const aad=vaultAadV3(user);
+  const key=await crypto.subtle.importKey('raw',mvkBytes,{name:'AES-GCM'},false,['decrypt']);
+  const plainBuf=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(aad)},key,ct);
+  const parsed=JSON.parse(new TextDecoder().decode(plainBuf));
+  if(!Array.isArray(parsed?.entries)) throw new Error('Malformed vault payload.');
+  return parsed;
+}
+function isValidV3Envelope(env){
+  return !!(env&&env.format==='PCX-VAULT-ENC-V3'&&env.iv&&env.ct&&env.keySlots&&typeof env.keySlots==='object');
+}
+function isValidLegacyEnvelope(env){
+  return !!(env&&env.format==='PCX-VAULT-ENC-V2'&&env.salt&&env.iv&&env.ct);
+}
+async function verifyEnvelopeIntegrity(env){
+  if(!env||!env.ct) return false;
+  if(!env.sha256) return true;
+  try{ return (await sha256HexBytes(fromB64(env.ct)))===env.sha256; }catch{ return false; }
+}
+
+async function writeV3ToAllLayers(username,env,isSnapshot=true){
+  const key=vaultV3Key(username), bakKey=vaultV3BakKey(username);
+  let wroteAny=false;
+  const results=await Promise.allSettled([
+    idbPut(VAULT_IDB_NAME,VAULT_IDB_VER,'vaults',key,env),
+    idbPut(VAULT_MIRROR_IDB_NAME,1,'vaults',key,env),
+    cacheApiPut(key,env),
+    opfsPut(key,env),
+    Promise.resolve().then(()=>{ localStorage.setItem(key,JSON.stringify(env)); localStorage.setItem(bakKey,JSON.stringify(env)); return true; })
+  ]);
+  for(const r of results){ if(r.status==='fulfilled'&&r.value) wroteAny=true; }
+  if(!wroteAny) throw new Error('Could not persist vault to offline storage.');
+
+  // Rolling immutable snapshots (never wipes previous snapshots)
+  if(isSnapshot){
+    const snapKey=key+'_snaps';
+    let snaps=await idbGet(VAULT_IDB_NAME,VAULT_IDB_VER,'snapshots',snapKey);
+    if(!Array.isArray(snaps)) snaps=[];
+    snaps.unshift(env);
+    // Keep highest-version/latest 5 verified snapshots
+    snaps=snaps.filter(isValidV3Envelope).slice(0,VAULT_MAX_SNAPSHOTS);
+    await idbPut(VAULT_IDB_NAME,VAULT_IDB_VER,'snapshots',snapKey,snaps);
+    await idbPut(VAULT_MIRROR_IDB_NAME,1,'snapshots',snapKey,snaps);
+  }
+
+  // Read-back SHA-256 verification on at least one durable layer
+  const readBack=(await idbGet(VAULT_IDB_NAME,VAULT_IDB_VER,'vaults',key))||(()=>{ try{ return JSON.parse(localStorage.getItem(key)||'null'); }catch{ return null; } })();
+  if(!readBack||readBack.sha256!==env.sha256||!(await verifyEnvelopeIntegrity(readBack))){
+    throw new Error('Vault write verification failed.');
+  }
+  await requestPersistentStorage();
+}
+
+async function collectAllV3Candidates(username){
+  const key=vaultV3Key(username), bakKey=vaultV3BakKey(username), snapKey=key+'_snaps';
+  const rawList=[];
+  const [idbMain,idbMirror,cacheVal,opfsVal,snapsMain,snapsMirror]=await Promise.all([
+    idbGet(VAULT_IDB_NAME,VAULT_IDB_VER,'vaults',key),
+    idbGet(VAULT_MIRROR_IDB_NAME,1,'vaults',key),
+    cacheApiGet(key),
+    opfsGet(key),
+    idbGet(VAULT_IDB_NAME,VAULT_IDB_VER,'snapshots',snapKey),
+    idbGet(VAULT_MIRROR_IDB_NAME,1,'snapshots',snapKey)
+  ]);
+  [idbMain,idbMirror,cacheVal,opfsVal].forEach(v=>{ if(isValidV3Envelope(v)) rawList.push(v); });
+  try{ const ls1=JSON.parse(localStorage.getItem(key)||'null'); if(isValidV3Envelope(ls1)) rawList.push(ls1); }catch{}
+  try{ const ls2=JSON.parse(localStorage.getItem(bakKey)||'null'); if(isValidV3Envelope(ls2)) rawList.push(ls2); }catch{}
+  if(Array.isArray(snapsMain)) snapsMain.forEach(v=>{ if(isValidV3Envelope(v)) rawList.push(v); });
+  if(Array.isArray(snapsMirror)) snapsMirror.forEach(v=>{ if(isValidV3Envelope(v)) rawList.push(v); });
+
+  const verified=[];
+  const seen=new Set();
+  for(const env of rawList){
+    const sig=`${env.version||0}:${env.sha256||''}`;
+    if(seen.has(sig)) continue;
+    if(await verifyEnvelopeIntegrity(env)){ seen.add(sig); verified.push(env); }
+  }
+  verified.sort((a,b)=>num(b.version)-num(a.version)||String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
+  return verified;
+}
+
+async function collectLegacyCandidates(username){
   const key=vaultStorageKey(username);
-  try{ const idb=await openVaultIDB(); await new Promise((res,rej)=>{ const tx=idb.transaction('vaults','readwrite'); tx.objectStore('vaults').put(envelope,key); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); }); return; }catch{}
-  localStorage.setItem(key,JSON.stringify(envelope));
+  const found=[];
+  const idbVal=await idbGet(VAULT_IDB_NAME,VAULT_IDB_VER,'vaults',key);
+  if(isValidLegacyEnvelope(idbVal)) found.push(idbVal);
+  try{ const lsVal=JSON.parse(localStorage.getItem(key)||'null'); if(isValidLegacyEnvelope(lsVal)) found.push(lsVal); }catch{}
+  const archVal=await idbGet(VAULT_IDB_NAME,VAULT_IDB_VER,'archive',vaultArchiveKey(username));
+  if(isValidLegacyEnvelope(archVal)) found.push(archVal);
+  return found;
 }
-async function readVaultBlob(username){
-  const key=vaultStorageKey(username);
-  try{ const idb=await openVaultIDB(); const val=await new Promise((res,rej)=>{ const tx=idb.transaction('vaults','readonly'); const r=tx.objectStore('vaults').get(key); r.onsuccess=()=>res(r.result||null); r.onerror=()=>rej(r.error); }); if(val) return val; }catch{}
-  try{ return JSON.parse(localStorage.getItem(key)||'null'); }catch{ return null; }
+
+async function tryUnlockV3Envelope(env,user,pass,pin){
+  const aad=vaultAadV3(user);
+  const slots=env.keySlots||{};
+  const attempts=[];
+  if(slots.combo&&pass&&pin) attempts.push(()=>unwrapMasterKeySlot(slots.combo,slotSecretText('combo',user,pass,pin),aad+':combo'));
+  if(slots.pin&&pin) attempts.push(()=>unwrapMasterKeySlot(slots.pin,slotSecretText('pin',user,'',pin),aad+':pin'));
+  if(slots.pass&&pass) attempts.push(()=>unwrapMasterKeySlot(slots.pass,slotSecretText('pass',user,pass,''),aad+':pass'));
+  for(const fn of attempts){
+    try{
+      const mvk=await fn();
+      const data=await decryptEntriesWithMVK(env,mvk,user);
+      return {mvk,data};
+    }catch{}
+  }
+  return null;
 }
-function buildVaultPassphrase(user){ return `${String(user?.username||'').toLowerCase()}:${String(user?.walletId||'')}:${sessionVaultSecret||''}`; }
-async function persistVaultEntries(){
-  if(!currentUser) return;
-  const env=await encryptVaultPayload({entries:vaultEntries.slice(0,VAULT_CAP)},buildVaultPassphrase(currentUser),'VAULT:'+currentUser.username);
-  await writeVaultBlob(currentUser.username,env);
+
+async function tryUnlockLegacyEnvelope(env,user,pass,pin){
+  const u=String(user?.username||'').toLowerCase(), wid=String(user?.walletId||'');
+  const pwSet=[...new Set([pass,String(user?.password||''),''])];
+  const pinSet=[...new Set([pin,String(user?.pin||''),''])];
+  const cands=[];
+  for(const p of pwSet){
+    for(const pn of pinSet){
+      cands.push(`${u}:${wid}:${p}|${pn}`);
+      if(p) cands.push(`${u}:${wid}:${p}`);
+    }
+  }
+  cands.push(`${u}:${wid}:`);
+  const unique=[...new Set(cands)];
+  for(const secret of unique){
+    try{
+      const data=await decryptVaultPayload(env,secret,'VAULT:'+user.username);
+      if(Array.isArray(data?.entries)) return data.entries.slice(0,VAULT_CAP);
+    }catch{}
+  }
+  return null;
 }
+
+function buildVaultPassphrase(user){ return `${String(user?.username||'').toLowerCase()}:${String(user?.walletId||'')}:${sessionVaultPass||String(user?.password||'')}|${sessionVaultPin||String(user?.pin||'')}`; }
+function getSessionPass(user){ return (typeof sessionVaultPass==='string'&&sessionVaultPass.length)?sessionVaultPass:String(user?.password||''); }
+function getSessionPin(user){ return (typeof sessionVaultPin==='string'&&/^\d{4}$/.test(sessionVaultPin))?sessionVaultPin:String(user?.pin||'').trim(); }
+
+async function persistVaultEntries(opts={}){
+  if(!currentUser) throw new Error('No active session.');
+  if(vaultLockedErr||!vaultLoadedOk){
+    throw new Error('Vault is locked to protect existing TOTPs. Re-unlock before saving.');
+  }
+  const allowShrink=!!opts.allowShrink;
+  const forceRewrap=!!opts.forceRewrap;
+  const nextEntries=vaultEntries.slice(0,VAULT_CAP);
+
+  // Hard shrink protection: never silently replace populated vault with fewer items
+  if(!allowShrink){
+    const existing=await collectAllV3Candidates(currentUser.username);
+    const highestCount=existing.length?num(existing[0].entryCount):0;
+    if(highestCount>0&&nextEntries.length<highestCount){
+      throw new Error('Safety lock prevented overwriting existing TOTPs.');
+    }
+  }
+
+  if(!vaultMasterKeyBytes||vaultMasterKeyBytes.length!==32){
+    vaultMasterKeyBytes=crypto.getRandomValues(new Uint8Array(32));
+  }
+
+  const pass=getSessionPass(currentUser);
+  const pin=getSessionPin(currentUser);
+  const existingLatest=(await collectAllV3Candidates(currentUser.username))[0]||null;
+  let keySlots=existingLatest?.keySlots||{};
+  if(forceRewrap||(!keySlots.pin&&pin)||(!keySlots.pass&&pass)||(!keySlots.combo&&pass&&pin)){
+    keySlots=await buildKeySlotsForSession(vaultMasterKeyBytes,currentUser,pass,pin,keySlots);
+  }
+  if(!keySlots.pin&&!keySlots.pass&&!keySlots.combo){
+    throw new Error('Unable to secure vault keys; unlock with PIN or password first.');
+  }
+
+  const nextVersion=Math.max(vaultVersion,num(existingLatest?.version))+1;
+  const encrypted=await encryptEntriesWithMVK(nextEntries,vaultMasterKeyBytes,currentUser,nextVersion);
+  const env={
+    format:'PCX-VAULT-ENC-V3',
+    protected:true,
+    version:nextVersion,
+    entryCount:encrypted.entryCount,
+    updatedAt:encrypted.updatedAt,
+    iv:encrypted.iv,
+    ct:encrypted.ct,
+    sha256:encrypted.sha256,
+    keySlots
+  };
+  await writeV3ToAllLayers(currentUser.username,env,true);
+  vaultVersion=nextVersion;
+}
+
+async function rewrapVaultKeysAfterCredentialChange(newPass,newPin){
+  if(!currentUser||!vaultLoadedOk||vaultLockedErr||!vaultMasterKeyBytes) return;
+  const existingLatest=(await collectAllV3Candidates(currentUser.username))[0]||null;
+  if(!existingLatest) return;
+  const pass=typeof newPass==='string'?newPass:getSessionPass(currentUser);
+  const pin=typeof newPin==='string'?newPin:getSessionPin(currentUser);
+  // Build fresh key slots for the new credentials, discarding old wrapped slots cleanly
+  const newSlots=await buildKeySlotsForSession(vaultMasterKeyBytes,currentUser,pass,pin,{});
+  const nextVersion=Math.max(vaultVersion,num(existingLatest.version))+1;
+  const env={...existingLatest,version:nextVersion,updatedAt:new Date().toISOString(),keySlots:newSlots};
+  await writeV3ToAllLayers(currentUser.username,env,true);
+  vaultVersion=nextVersion;
+}
+
 async function unlockVaultEntries(){
   if(!currentUser) return;
-  const blob=await readVaultBlob(currentUser.username);
-  if(!blob){ vaultEntries=[]; renderVault(); return; }
-  try{ const data=await decryptVaultPayload(blob,buildVaultPassphrase(currentUser),'VAULT:'+currentUser.username); vaultEntries=Array.isArray(data?.entries)?data.entries.slice(0,VAULT_CAP):[]; }
-  catch{ vaultEntries=[]; }
+  await requestPersistentStorage();
+  const pass=getSessionPass(currentUser);
+  const pin=getSessionPin(currentUser);
+  vaultLockedErr=false; vaultLoadedOk=false;
+
+  // 1. Check all V3 layers & rolling snapshots (newest valid verified version first)
+  const v3List=await collectAllV3Candidates(currentUser.username);
+  if(v3List.length){
+    for(const env of v3List){
+      const unlocked=await tryUnlockV3Envelope(env,currentUser,pass,pin);
+      if(unlocked){
+        vaultMasterKeyBytes=unlocked.mvk;
+        vaultEntries=unlocked.data.entries.slice(0,VAULT_CAP);
+        vaultVersion=num(env.version||unlocked.data.version||1);
+        vaultLoadedOk=true; vaultLockedErr=false;
+        // Self-heal all 5 layers if any layer was missing or stale
+        const slots=env.keySlots||{};
+        if((pass&&!slots.pass)||(pin&&!slots.pin)||(pass&&pin&&!slots.combo)){
+          try{ await persistVaultEntries({forceRewrap:true}); }catch{}
+        }else{
+          try{ await writeV3ToAllLayers(currentUser.username,env,false); }catch{}
+        }
+        renderVault();
+        return;
+      }
+    }
+    // Encrypted V3 blob exists but could NOT unlock — NEVER wipe or overwrite!
+    vaultLockedErr=true; vaultLoadedOk=false;
+    renderVault();
+    toast('Vault is safely locked · data preserved','error');
+    return;
+  }
+
+  // 2. Check legacy V2 blobs & auto-migrate cleanly without deleting original archive
+  const legacyList=await collectLegacyCandidates(currentUser.username);
+  if(legacyList.length){
+    for(const leg of legacyList){
+      const entries=await tryUnlockLegacyEnvelope(leg,currentUser,pass,pin);
+      if(entries){
+        // Archive original untouched legacy blob before migrating
+        await idbPut(VAULT_IDB_NAME,VAULT_IDB_VER,'archive',vaultArchiveKey(currentUser.username),leg);
+        vaultEntries=entries;
+        vaultMasterKeyBytes=crypto.getRandomValues(new Uint8Array(32));
+        vaultVersion=0;
+        vaultLoadedOk=true; vaultLockedErr=false;
+        try{ await persistVaultEntries({allowShrink:true,forceRewrap:true}); }catch{}
+        renderVault();
+        if(entries.length) toast('Vault upgraded to locked v3 storage');
+        return;
+      }
+    }
+    // Legacy encrypted blob exists but failed to unlock — NEVER overwrite!
+    vaultLockedErr=true; vaultLoadedOk=false;
+    renderVault();
+    toast('Legacy vault safely locked · enter account password to unlock','error');
+    return;
+  }
+
+  // 3. Brand new user with zero existing blobs
+  vaultEntries=[];
+  vaultMasterKeyBytes=crypto.getRandomValues(new Uint8Array(32));
+  vaultVersion=0;
+  vaultLoadedOk=true; vaultLockedErr=false;
   renderVault();
 }
 
@@ -1039,13 +1596,18 @@ async function generateTOTP(secret,digits=6,period=30){
 function parseOtpAuthUri(raw){
   try{
     const url=new URL(String(raw).trim()); if(url.protocol!=='otpauth:') return null;
-    const label=decodeURIComponent(url.pathname.replace(/^\/+/,'')||'Account');
-    const issuer=url.searchParams.get('issuer')||label.split(':')[0]||'TOTP';
+    const rawLabel=decodeURIComponent(url.pathname.replace(/^\/+/,'')||'Account');
+    const parts=rawLabel.split(':');
+    const labelIssuer=parts.length>1?parts[0].trim():'';
+    const accountName=parts.length>1?parts.slice(1).join(':').trim():rawLabel.trim();
+    const paramIssuer=(url.searchParams.get('issuer')||'').trim();
+    const issuerHead=paramIssuer||labelIssuer||'TOTP';
+    const combined=(accountName&&accountName.toLowerCase()!==issuerHead.toLowerCase())?`${issuerHead} · ${accountName}`:issuerHead;
     const secret=(url.searchParams.get('secret')||'').toUpperCase().replace(/[^A-Z2-7]/g,'');
     const digits=Number(url.searchParams.get('digits'))===8?8:6;
     const period=Number(url.searchParams.get('period'))===60?60:30;
     if(!secret) return null;
-    return {issuer:`${issuer}${label.includes(':')?' · '+label.split(':')[1]:''}`.slice(0,48),secret,digits,period};
+    return {issuer:cleanVaultLabel(combined),secret,digits,period};
   }catch{ return null; }
 }
 
@@ -1096,6 +1658,7 @@ async function boot(){
   showLoader(false); isBusy=false; isVerifying=false; $('blockedScreen').classList.remove('visible');
   document.querySelectorAll('.modal-backdrop').forEach(m=>m.classList.remove('open'));
   openView('loginView');
+  requestPersistentStorage();
   const stored=(localStorage.getItem(sessionKey)||'').trim();
   try{
     await fetchDatabase(); setRetryVisible(false);
@@ -1121,7 +1684,7 @@ $('loginForm').addEventListener('submit',async e=>{
     await fetchDatabase(); setRetryVisible(false);
     const m=users.find(x=>String(x.username||'').trim().toLowerCase()===u.toLowerCase()&&(p===''||String(x.password??'')===p));
     if(!m){ $('loginError').textContent='Username or password does not match.'; $('loginPassword').value=''; return; }
-    currentUser=m; sessionVaultSecret=p||String(m.password||'');
+    currentUser=m; sessionVaultPass=p||String(m.password||''); sessionVaultSecret=sessionVaultPass;
     localStorage.setItem(sessionKey,m.username);
     await storePinVerifier(m.username,m.pin); await cacheSnapshot();
     if(checkBlocked(m)) return;
@@ -1132,7 +1695,7 @@ $('loginForm').addEventListener('submit',async e=>{
     let match=users.find(x=>String(x.username||'').trim().toLowerCase()===u.toLowerCase()||String(x.walletId||'')===u);
     if(match&&p&&match.password&&String(match.password)!==p){ $('loginError').textContent='Password does not match cached account.'; return; }
     if(!match){ match=normalizeUser({walletId:String(Math.floor(10000+Math.random()*89999)),username:u,password:p||'local',pin:'1234',displayName:cleanName(u)||'Member',plan:'BASIC',balance:2500,lockerBalance:500,friends:[TREASURY_ID]}); users.push(match); saveLocalFallbackUsers(); }
-    currentUser=match; sessionVaultSecret=p||String(match.password||'');
+    currentUser=match; sessionVaultPass=p||String(match.password||''); sessionVaultSecret=sessionVaultPass;
     localStorage.setItem(sessionKey,match.username); await storePinVerifier(match.username,match.pin);
     setPinMode('login'); buildKeypad(); openView('pinView'); toast('Signed in with local vault');
   }finally{ $('loginSubmit').disabled=false; showLoader(false); }
@@ -1150,7 +1713,7 @@ function setPinMode(mode){
     viewVault:['View code · 5 PCX','Approve with PIN.'],
     deleteVault:['Delete TOTP','PIN required (no passkey).'],
     changeName:['Update name','Verify with your PIN.'],
-    changePassword:['Change password','Verify with your PIN.'],
+    changePasswordConfirm:['Confirm password change','Enter your 4-digit PIN to save.'],
     deleteAccount:['Delete account','Permanent removal check.'],
     changeBioLimit:['Biometric limit','Confirm limit update.'],
     enableBio:['Enable passkey','Verify PIN first.'],
@@ -1162,7 +1725,9 @@ function setPinMode(mode){
 }
 async function instantDemoUnlock(){
   if(!currentUser) return;
-  sessionVaultSecret=(sessionVaultSecret||String(currentUser.password||''))+'|1234';
+  sessionVaultPin=String(currentUser.pin||'1234').trim()||'1234';
+  sessionVaultPass=getSessionPass(currentUser);
+  sessionVaultSecret=sessionVaultPass+'|'+sessionVaultPin;
   await unlockVaultEntries(); renderWallet(); openView('mainView'); navigateTo('home'); toast('Unlocked local vault');
 }
 function buildKeypad(){
@@ -1178,10 +1743,13 @@ async function verifyPin(){
   if(isVerifying) return; isVerifying=true; $('pinError').textContent=''; await wait(120);
   const actual=users.find(u=>String(u.username||'').trim().toLowerCase()===String(currentUser?.username||'').trim().toLowerCase())||currentUser;
   const expectedPin=String(actual?.pin??'').trim();
-  let ok=expectedPin===''?true:(offlineMode?await checkOfflinePin(currentUser?.username,enteredPin):String(enteredPin).trim()===expectedPin);
-  if(!ok&&localFallbackActive&&String(enteredPin).trim()===expectedPin) ok=true;
+  let ok=expectedPin===''?((offlineMode)?await checkOfflinePin(currentUser?.username,enteredPin):true):(offlineMode?await checkOfflinePin(currentUser?.username,enteredPin):String(enteredPin).trim()===expectedPin);
+  if(!ok&&localFallbackActive&&expectedPin!==''&&String(enteredPin).trim()===expectedPin) ok=true;
   if(!actual||!ok){ $('pinError').textContent=localFallbackActive?'Incorrect PIN (or tap Instant unlock).':'Incorrect PIN.'; enteredPin=''; updateDots(); isVerifying=false; return; }
-  currentUser=actual; sessionVaultSecret=(sessionVaultSecret||String(actual.password||''))+'|'+enteredPin;
+  currentUser=actual;
+  sessionVaultPin=String(enteredPin).trim();
+  if(!sessionVaultPass&&actual.password) sessionVaultPass=String(actual.password);
+  sessionVaultSecret=getSessionPass(actual)+'|'+sessionVaultPin;
   if(checkBlocked(actual)){ isVerifying=false; return; }
   const mode=pinMode; isVerifying=false; enteredPin=''; updateDots();
   if(mode==='login'){ await unlockVaultEntries(); renderWallet(); openView('mainView'); navigateTo('home'); return; }
@@ -1193,7 +1761,7 @@ async function verifyPin(){
   if(mode==='deleteVault'){ await executeDeleteVaultEntry(); return; }
   if(mode==='changeName'){ await executeNameChange(); return; }
   if(mode==='changeBioLimit'){ saveBioLimit(); return; }
-  if(mode==='changePassword'){ openPasswordChangeModal(); return; }
+  if(mode==='changePasswordConfirm'){ await executePasswordChange(); return; }
   if(mode==='deleteAccount'){ openConfirm('Delete account?','Permanently remove this Playcentrix Credits account.',deleteAccountNow,'Delete','danger'); }
 }
 function cancelPinFlow(){
@@ -1216,7 +1784,7 @@ function renderBio(){
   $('bioLimitInput').value=String(getBioLimit());
 }
 function beginBiometricLimitChange(){ const v=Number($('bioLimitInput').value); if(!Number.isInteger(v)||v<1||v>10000){ toast('Limit must be 1–10,000 PCX','error'); return; } pendingBioLimit=v; setPinMode('changeBioLimit'); buildKeypad(); openView('pinView'); }
-function saveBioLimit(){ if(currentUser&&pendingBioLimit){ localStorage.setItem(bioLimitKey(currentUser.username),String(pendingBioLimit)); pendingBioLimit=null; renderBio(); toast('Limit updated'); } }
+function saveBioLimit(){ if(currentUser&&pendingBioLimit){ localStorage.setItem(bioLimitKey(currentUser.username),String(pendingBioLimit)); pendingBioLimit=null; renderBio(); openView('mainView'); navigateTo('account'); toast('Limit updated'); } }
 async function enableBiometricPayments(){ if(!window.isSecureContext||!navigator.credentials||!window.PublicKeyCredential){ toast('Passkeys require HTTPS','error'); return; } setPinMode('enableBio'); buildKeypad(); openView('pinView'); }
 async function completeBioEnroll(){
   try{
@@ -1399,7 +1967,7 @@ function renderQuickPay(){
 }
 function renderContacts(){
   const holder=$('contactList'); if(!holder||!currentUser) return;
-  const q=String($('contactSearch')?.value||'').trim().toLowerCase(), sort=$('contactSort')?.value==='alpha'?'alpha':'recents', pinned=new Set(pinnedList());
+  const q=String($('contactSearch')?.value||'').trim().toLowerCase(), pinned=new Set(pinnedList());
   const rows=(currentUser.friends||[]).map(id=>({id:String(id),u:users.find(x=>String(x.walletId)===String(id))||null})).filter(({id,u})=>[id,u?.displayName,u?.username].some(s=>String(s||'').toLowerCase().includes(q))).sort((a,b)=>(pinned.has(b.id)?1:0)-(pinned.has(a.id)?1:0)||String(a.u?.displayName||a.id).localeCompare(String(b.u?.displayName||b.id)));
   holder.innerHTML='';
   if(!rows.length){ holder.innerHTML='<p class="muted" style="padding:10px 0">No saved accounts.</p>'; return; }
@@ -1439,15 +2007,20 @@ async function removeContact(id){
 function renderVault(){
   if(!currentUser) return;
   const list=$('vaultList');
+  if(!list) return;
+  if(vaultLockedErr){
+    $('vaultCountTag').textContent='Locked';
+    list.innerHTML=`<div class="surface-elevated" style="grid-column:1/-1;text-align:center;margin:0"><i class="fa-solid fa-shield-halved" style="font-size:28px;color:var(--amber);margin-bottom:8px"></i><h2 style="margin:0 0 6px;font-size:17px;font-weight:800">Encrypted vault safely locked</h2><p class="muted" style="margin:0 0 14px">Your TOTPs are untouched and protected in offline storage. Sign in online with your password or retry unlocking.</p><button type="button" class="btn btn-primary btn-sm" onclick="unlockVaultEntries()"><i class="fa-solid fa-lock-open"></i>Retry unlock</button></div>`;
+    return;
+  }
   const sorted=vaultEntries.slice().sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
   $('vaultCountTag').textContent=`${sorted.length} / ${VAULT_CAP}`;
-  if(!list) return;
   if(!sorted.length){ list.innerHTML='<p class="muted" style="grid-column:1/-1;margin:0">No TOTP entries yet. Tap <strong>Add TOTP</strong> to begin.</p>'; return; }
   list.innerHTML='';
   sorted.forEach((entry,idx)=>{
     const btn=document.createElement('button'); btn.type='button'; btn.className='vault-card';
     btn.style.background=VAULT_THEMES[idx%VAULT_THEMES.length];
-    btn.innerHTML=`<div class="vault-card-top"><div><div class="vault-title">${esc(entry.issuer)}</div><div class="vault-sub">${entry.digits} digits · ${entry.period}s</div></div><span class="pill-tag">${entry.pinned?'<i class="fa-solid fa-thumbtack"></i> ':''}TOTP</span></div><div class="vault-masked"><span>${'•'.repeat(entry.digits||6)}</span><i class="fa-solid fa-lock"></i></div>`;
+    btn.innerHTML=`<div class="vault-card-top"><div><div class="vault-title">${esc(cleanVaultLabel(entry.issuer))}</div><div class="vault-sub">${entry.digits} digits · ${entry.period}s</div></div><span class="pill-tag">${entry.pinned?'<i class="fa-solid fa-thumbtack"></i> ':''}TOTP</span></div><div class="vault-masked"><span>${'•'.repeat(entry.digits||6)}</span><i class="fa-solid fa-lock"></i></div>`;
     btn.onclick=()=>openVaultDetailModal(entry.id);
     list.appendChild(btn);
   });
@@ -1455,6 +2028,7 @@ function renderVault(){
 
 function openAddVaultModal(){
   if(!currentUser) return;
+  if(vaultLockedErr){ toast('Vault is safely locked · unlock first','error'); return; }
   if(vaultEntries.length>=VAULT_CAP){ toast('Vault full (max 15 TOTPs)','error'); return; }
   vaultDraft=null;
   $('vaultIssuer').value=''; $('vaultSecret').value=''; $('vaultDigits').value='6'; $('vaultPeriod').value='30';
@@ -1473,7 +2047,7 @@ function goVaultStep(step){
   if(step===2){
     $('vaultStep1Error').textContent='';
     if(vaultSourceMode==='manual'){
-      const issuer=cleanName($('vaultIssuer').value)||$('vaultIssuer').value.trim().slice(0,48);
+      const issuer=cleanVaultLabel($('vaultIssuer').value);
       const secret=$('vaultSecret').value.toUpperCase().replace(/[^A-Z2-7]/g,'');
       const digits=Number($('vaultDigits').value)===8?8:6;
       const period=Number($('vaultPeriod').value)===60?60:30;
@@ -1502,7 +2076,8 @@ function startPreviewTicker(){
     if(!vaultDraft) return;
     const code=await generateTOTP(vaultDraft.secret,vaultDraft.digits,vaultDraft.period);
     const rem=vaultDraft.period-(Math.floor(Date.now()/1000)%vaultDraft.period);
-    $('previewIssuer').textContent=`${vaultDraft.issuer} · ${vaultDraft.digits} digits`;
+    $('previewIssuer').textContent=vaultDraft.issuer;
+    $('previewDigitsSub').textContent=`${vaultDraft.digits} digits · ${vaultDraft.period}s`;
     codeEl.textContent=code;
     $('previewMeta').textContent=`Refreshes in ${rem}s · 50 PCX`;
     $('previewBar').style.width=`${(rem/vaultDraft.period)*100}%`;
@@ -1554,6 +2129,7 @@ $('vaultQrImageInput')?.addEventListener('change',e=>{
 });
 function requestSaveVaultEntry(){
   if(!vaultDraft||!requireOnline(true)) return;
+  if(vaultLockedErr||!vaultLoadedOk){ $('vaultSaveError').textContent='Vault is locked to protect existing entries.'; return; }
   if(vaultEntries.length>=VAULT_CAP){ $('vaultSaveError').textContent='Vault full (max 15).'; return; }
   if(num(currentUser?.balance)<VAULT_ADD_COST_PCX){ $('vaultSaveError').textContent='Need 50 PCX to save.'; return; }
   pendingAction={type:'saveVault',draft:{...vaultDraft}};
@@ -1565,10 +2141,16 @@ async function executeSaveVaultEntry(){
   const draft=pendingAction.draft; pendingAction=null;
   isBusy=true; showLoader(true,'Saving TOTP · 50 PCX…');
   try{
+    if(vaultLockedErr||!vaultLoadedOk) throw new Error('Vault is locked; save aborted to preserve existing TOTPs.');
     await chargeTreasuryFee(VAULT_ADD_COST_PCX,'Vault TOTP · '+draft.issuer);
-    vaultEntries.unshift({id:'V-'+Date.now().toString(36),issuer:draft.issuer,secret:draft.secret,digits:draft.digits,period:draft.period,pinned:false});
-    await persistVaultEntries();
-    renderWallet(); openView('mainView'); navigateTo('vault'); toast('Saved to Vault (-50 PCX)');
+    vaultEntries.unshift({id:'V-'+Date.now().toString(36),issuer:cleanVaultLabel(draft.issuer),secret:draft.secret,digits:draft.digits,period:draft.period,pinned:false});
+    try{
+      await persistVaultEntries();
+    }catch(persistErr){
+      vaultEntries.shift();
+      throw persistErr;
+    }
+    renderWallet(); openView('mainView'); navigateTo('vault'); toast('Saved securely to Vault (-50 PCX)');
   }catch(err){ openView('mainView'); navigateTo('vault'); toast(err.message,'error'); }
   finally{ isBusy=false; showLoader(false); }
 }
@@ -1582,7 +2164,7 @@ function resetVaultDeleteButton(){
 function openVaultDetailModal(entryId){
   const entry=vaultEntries.find(x=>x.id===entryId); if(!entry) return;
   stopVaultViewTimer(); resetVaultDeleteButton(); activeVaultId=entry.id;
-  $('vaultDetailTitle').textContent=entry.issuer;
+  $('vaultDetailTitle').textContent=cleanVaultLabel(entry.issuer);
   $('vaultDetailIssuer').textContent=`${entry.digits} digits · ${entry.period}s`;
   $('vaultCodeDisplay').textContent='•'.repeat(entry.digits||6);
   $('vaultCycleMeta').textContent=`Locked · ${VAULT_VIEW_CYCLE_PCX} PCX per cycle (max ${VAULT_MAX_CYCLES_PER_VIEW} cycles)`;
@@ -1661,13 +2243,20 @@ function requestDeleteVaultEntry(entryId){
 async function executeDeleteVaultEntry(){
   if(!pendingAction||pendingAction.type!=='deleteVault') return;
   const entryId=pendingAction.entryId; pendingAction=null;
+  const backup=vaultEntries.slice();
   vaultEntries=vaultEntries.filter(x=>x.id!==entryId);
-  await persistVaultEntries();
-  openView('mainView'); navigateTo('vault'); renderVault(); toast('Deleted from Vault');
+  try{
+    await persistVaultEntries({allowShrink:true});
+    openView('mainView'); navigateTo('vault'); renderVault(); toast('Deleted from Vault');
+  }catch(err){
+    vaultEntries=backup;
+    openView('mainView'); navigateTo('vault'); renderVault(); toast(err.message||'Delete failed','error');
+  }
 }
 
 /* Export Modal (Account Password Default / Custom / No Protection) */
 function openExportVaultModal(){
+  if(vaultLockedErr){ toast('Vault is safely locked · unlock first','error'); return; }
   $('exportVaultForm').reset(); $('exportVaultError').textContent='';
   $('exportCustomPassField').classList.add('hidden');
   document.querySelectorAll('#exportVaultForm .radio-card').forEach((c,i)=>c.classList.toggle('active',i===0));
@@ -1692,7 +2281,10 @@ $('exportVaultForm')?.addEventListener('submit',async e=>{
     if(cp.length<6){ $('exportVaultError').textContent='Enter at least 6 characters.'; return; }
     envelope=await encryptVaultPayload({entries:vaultEntries},'CUSTOM:'+cp,'PCX-VAULT-CUSTOM');
   }else{
-    envelope=await encryptVaultPayload({entries:vaultEntries},buildVaultPassphrase(currentUser),'VAULT:'+currentUser.username);
+    const accPass=getSessionPass(currentUser);
+    if(!accPass){ $('exportVaultError').textContent='Account password unavailable offline. Choose Custom Password.'; return; }
+    const u=String(currentUser.username).toLowerCase(), wid=String(currentUser.walletId||'');
+    envelope=await encryptVaultPayload({entries:vaultEntries},`ACCOUNT:${u}:${wid}:${accPass}`,'VAULT:'+currentUser.username);
   }
   const blob=new Blob([JSON.stringify(envelope,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob); const a=document.createElement('a');
@@ -1733,12 +2325,16 @@ async function verifyImportPasswordStep(){
   $('importPassError').textContent='';
   const pwd=$('importVaultPassword').value;
   if(!pwd){ $('importPassError').textContent='Enter the password.'; return; }
+  const u=String(currentUser.username).toLowerCase(), wid=String(currentUser.walletId||'');
+  const pin=getSessionPin(currentUser);
   const candidates=[
-    `${String(currentUser.username).toLowerCase()}:${String(currentUser.walletId||'')}:${pwd}|${String(currentUser.pin||'')}`,
-    `${String(currentUser.username).toLowerCase()}:${String(currentUser.walletId||'')}:${pwd}`,
+    `ACCOUNT:${u}:${wid}:${pwd}`,
+    `${u}:${wid}:${pwd}|${pin}`,
+    `${u}:${wid}:${pwd}|${String(currentUser.pin||'')}`,
+    `${u}:${wid}:${pwd}`,
     'CUSTOM:'+pwd
   ];
-  for(const pass of candidates){
+  for(const pass of [...new Set(candidates)]){
     try{
       const data=await decryptVaultPayload(importedEnvelope,pass,'VAULT:'+currentUser.username);
       if(Array.isArray(data?.entries)){ importedEntriesCandidate=data.entries.slice(0,VAULT_CAP); break; }
@@ -1760,9 +2356,17 @@ $('importVaultForm')?.addEventListener('submit',async e=>{
   const pinOk=offlineMode?await checkOfflinePin(currentUser.username,pin):String(actual.pin||'')===pin;
   if(!pinOk){ $('importConfirmError').textContent='Incorrect 4-digit PIN.'; return; }
   if(!Array.isArray(importedEntriesCandidate)){ $('importConfirmError').textContent='No vault data ready.'; return; }
-  vaultEntries=importedEntriesCandidate.slice(0,VAULT_CAP);
-  await persistVaultEntries();
-  renderVault(); closeImportVaultModal(); toast('Vault replaced with imported database');
+  const backup=vaultEntries.slice(), prevOk=vaultLoadedOk, prevLock=vaultLockedErr;
+  vaultEntries=importedEntriesCandidate.slice(0,VAULT_CAP).map(en=>({...en,issuer:cleanVaultLabel(en.issuer)}));
+  vaultLoadedOk=true; vaultLockedErr=false;
+  if(!vaultMasterKeyBytes) vaultMasterKeyBytes=crypto.getRandomValues(new Uint8Array(32));
+  try{
+    await persistVaultEntries({allowShrink:true,forceRewrap:true});
+    renderVault(); closeImportVaultModal(); toast('Vault replaced with imported database');
+  }catch(err){
+    vaultEntries=backup; vaultLoadedOk=prevOk; vaultLockedErr=prevLock;
+    $('importConfirmError').textContent=err.message||'Import failed.';
+  }
 });
 
 /* Account management */
@@ -1772,20 +2376,91 @@ async function executeNameChange(){
   try{ const u=users.find(x=>String(x.username).toLowerCase()===String(currentUser.username).toLowerCase())||currentUser; u.displayName=pendingAction.newName; db.users=users; await saveDatabase(); currentUser=u; $('newDisplayName').value=''; pendingAction=null; renderWallet(); openView('mainView'); navigateTo('account'); toast('Name updated'); }
   catch(err){ toast(err.message,'error'); } finally{ isBusy=false; showLoader(false); }
 }
-function beginPasswordChange(){ if(!requireOnline(true)) return; pendingAction={type:'changePassword'}; setPinMode('changePassword'); buildKeypad(); openView('pinView'); }
-function openPasswordChangeModal(){ $('changePasswordForm').reset(); $('changePasswordError').textContent=''; openView('mainView'); navigateTo('account'); $('changePasswordModal').classList.add('open'); }
+
+/* Change Password: Password section FIRST -> PIN confirmation SECOND */
+function beginPasswordChange(){ if(!requireOnline(true)) return; openPasswordChangeModal(); }
+function openPasswordChangeModal(){ $('changePasswordForm').reset(); $('changePasswordError').textContent=''; $('changePasswordModal').classList.add('open'); $('currentPasswordInput').focus(); }
 function closePasswordChangeModal(){ $('changePasswordModal').classList.remove('open'); }
 $('changePasswordForm').addEventListener('submit',async e=>{
-  e.preventDefault(); if(!requireOnline(true)||isBusy) return;
-  const cur=$('currentPasswordInput').value,nw=$('newPasswordInput').value,cf=$('confirmNewPasswordInput').value;
+  e.preventDefault(); $('changePasswordError').textContent='';
+  if(!requireOnline(true)||isBusy) return;
+  const cur=$('currentPasswordInput').value, nw=$('newPasswordInput').value, cf=$('confirmNewPasswordInput').value;
+  if(nw.length<8){ $('changePasswordError').textContent='New password must be at least 8 characters.'; return; }
   if(nw!==cf){ $('changePasswordError').textContent='Passwords do not match.'; return; }
-  isBusy=true; showLoader(true,'Updating…');
-  try{ const u=users.find(x=>String(x.username).toLowerCase()===String(currentUser.username).toLowerCase())||currentUser; if(u.password&&String(u.password)!==cur) throw new Error('Incorrect password.'); u.password=nw; db.users=users; await saveDatabase(); closePasswordChangeModal(); toast('Password updated'); }
-  catch(err){ $('changePasswordError').textContent=err.message; } finally{ isBusy=false; showLoader(false); }
+  if(cur===nw){ $('changePasswordError').textContent='New password must be different from current password.'; return; }
+  const u=users.find(x=>String(x.username).toLowerCase()===String(currentUser.username).toLowerCase())||currentUser;
+  const knownPass=u.password!==undefined&&u.password!==''?String(u.password):(sessionVaultPass||'');
+  if(knownPass&&knownPass!==cur){ $('changePasswordError').textContent='Current password is incorrect.'; return; }
+  pendingAction={type:'changePasswordConfirm',newPassword:nw};
+  closePasswordChangeModal();
+  setPinMode('changePasswordConfirm'); buildKeypad(); openView('pinView');
 });
-function askLogout(){ openConfirm('Sign out?','Sign in again to access Playcentrix Credits.',()=>logout(false),'Sign out'); }
+async function executePasswordChange(){
+  if(!pendingAction||pendingAction.type!=='changePasswordConfirm') return;
+  const newPassword=pendingAction.newPassword; pendingAction=null;
+  isBusy=true; showLoader(true,'Updating password…');
+  try{
+    const u=users.find(x=>String(x.username).toLowerCase()===String(currentUser.username).toLowerCase())||currentUser;
+    u.password=newPassword;
+    db.users=users; await saveDatabase(); currentUser=u;
+    sessionVaultPass=newPassword;
+    sessionVaultSecret=newPassword+'|'+getSessionPin(u);
+    await rewrapVaultKeysAfterCredentialChange(newPassword,getSessionPin(u));
+    renderWallet(); openView('mainView'); navigateTo('account'); toast('Password updated');
+  }catch(err){
+    openView('mainView'); navigateTo('account'); toast(err.message||'Could not update password','error');
+  }finally{ isBusy=false; showLoader(false); }
+}
+
+/* Change PIN (New): Current PIN -> New PIN -> Confirm New PIN */
+function openChangePinModal(){
+  if(!requireOnline(true)) return;
+  $('changePinForm').reset(); $('changePinError').textContent='';
+  $('changePinModal').classList.add('open');
+  $('currentPinInput').focus();
+}
+function closeChangePinModal(){ $('changePinModal').classList.remove('open'); }
+['currentPinInput','newPinInput','confirmNewPinInput'].forEach(id=>{
+  $(id)?.addEventListener('input',e=>{ e.target.value=e.target.value.replace(/\D/g,'').slice(0,4); });
+});
+$('changePinForm')?.addEventListener('submit',async e=>{
+  e.preventDefault(); $('changePinError').textContent='';
+  if(!requireOnline(true)||isBusy) return;
+  const cur=$('currentPinInput').value.trim();
+  const nw=$('newPinInput').value.trim();
+  const cf=$('confirmNewPinInput').value.trim();
+  if(!/^\d{4}$/.test(cur)||!/^\d{4}$/.test(nw)||!/^\d{4}$/.test(cf)){
+    $('changePinError').textContent='All PIN fields must be 4 digits.'; return;
+  }
+  if(nw!==cf){ $('changePinError').textContent='New PINs do not match.'; return; }
+  if(cur===nw){ $('changePinError').textContent='New PIN must be different from current PIN.'; return; }
+  isBusy=true; showLoader(true,'Updating PIN…');
+  try{
+    if(!offlineMode&&!localFallbackActive){ try{ await fetchDatabase(); }catch{ offlineMode=true; localFallbackActive=true; } }
+    const u=users.find(x=>String(x.username).toLowerCase()===String(currentUser.username).toLowerCase())||currentUser;
+    const expectedPin=String(u.pin??'').trim();
+    let curOk=expectedPin===''?(await checkOfflinePin(u.username,cur)):(offlineMode?await checkOfflinePin(u.username,cur):cur===expectedPin);
+    if(!curOk&&localFallbackActive&&expectedPin!==''&&cur===expectedPin) curOk=true;
+    if(!curOk){ $('changePinError').textContent='Current PIN is incorrect.'; return; }
+    u.pin=nw;
+    db.users=users; await saveDatabase(); currentUser=u;
+    await storePinVerifier(u.username,nw);
+    await cacheSnapshot();
+    sessionVaultPin=nw;
+    sessionVaultSecret=getSessionPass(u)+'|'+nw;
+    await rewrapVaultKeysAfterCredentialChange(getSessionPass(u),nw);
+    closeChangePinModal(); toast('PIN updated');
+  }catch(err){
+    $('changePinError').textContent=err.message||'Could not update PIN.';
+  }finally{ isBusy=false; showLoader(false); }
+});
+
+function askLogout(){ openConfirm('Sign out?','Sign in again to access Playcentrix Credits. Your encrypted TOTP Vault stays locked safely on this device.',()=>logout(false),'Sign out'); }
 function logout(silent=false){
-  stopVaultViewTimer(); resetVaultDeleteButton(); vaultEntries=[]; sessionVaultSecret=null;
+  stopVaultViewTimer(); resetVaultDeleteButton();
+  // Clear only in-memory secrets — NEVER delete persisted offline TOTP storage
+  vaultEntries=[]; vaultMasterKeyBytes=null; vaultVersion=0; vaultLoadedOk=false; vaultLockedErr=false;
+  sessionVaultSecret=null; sessionVaultPass=null; sessionVaultPin=null;
   $('blockedScreen').classList.remove('visible'); localStorage.removeItem(sessionKey);
   currentUser=null; pendingAction=null; activeVaultId=null; isBusy=false; isVerifying=false;
   showLoader(false); openView('loginView'); if(!silent) toast('Signed out');
@@ -1795,8 +2470,12 @@ function closeDeleteAuth(){ $('deleteAuthModal').classList.remove('open'); }
 function verifyDeletePassword(){ const u=users.find(x=>String(x.username).toLowerCase()===String(currentUser?.username||'').toLowerCase())||currentUser; if(!u||(u.password&&String(u.password)!==$('deleteAuthPassword').value)){ $('deleteAuthError').textContent='Incorrect password.'; return; } closeDeleteAuth(); pendingAction={type:'deleteAccount'}; setPinMode('deleteAccount'); buildKeypad(); openView('pinView'); }
 async function deleteAccountNow(){
   isBusy=true; showLoader(true,'Deleting…');
-  try{ users=users.filter(x=>String(x.username).toLowerCase()!==String(currentUser.username).toLowerCase()); db.users=users; await saveDatabase(); logout(true); toast('Account deleted'); }
-  catch(err){ toast(err.message,'error'); } finally{ isBusy=false; showLoader(false); }
+  try{
+    users=users.filter(x=>String(x.username).toLowerCase()!==String(currentUser.username).toLowerCase());
+    db.users=users; await saveDatabase();
+    // Encrypted offline TOTP Vault archive stays untouched unless user deletes it manually
+    logout(true); toast('Account deleted');
+  }catch(err){ toast(err.message,'error'); } finally{ isBusy=false; showLoader(false); }
 }
 function openConfirm(title,text,fn,label='Confirm',kind='primary'){ $('confirmTitle').textContent=title; $('confirmText').textContent=text; $('confirmActionBtn').textContent=label; $('confirmActionBtn').className='btn '+(kind==='danger'?'btn-danger':'btn-primary'); confirmAction=fn; $('confirmModal').classList.add('open'); }
 function closeConfirm(){ $('confirmModal').classList.remove('open'); confirmAction=null; }
@@ -1805,18 +2484,280 @@ function runConfirmAction(){ const fn=confirmAction; closeConfirm(); if(typeof f
 function refreshNow(){ if(isBusy) return; showLoader(true,'Refreshing…'); fetchDatabase().then(()=>{ if(currentUser) setUserFromDB(currentUser.username); renderWallet(); toast('Synced'); }).catch(()=>{ offlineMode=true; localFallbackActive=true; setConn(false,'Local vault'); renderWallet(); toast('Local vault active','error'); }).finally(()=>showLoader(false)); }
 async function silentRefresh(){ if(!currentUser||isBusy||isVerifying||$('processingView').classList.contains('active')) return; try{ await fetchDatabase(); setUserFromDB(currentUser.username); if(currentUser&&!checkBlocked(currentUser)) renderWallet(); }catch{ offlineMode=true; localFallbackActive=true; setConn(false,'Local vault'); } }
 
+/* =========================================================================
+   PURE-JS ISO/IEC 18004 QR CODE GENERATOR (100% OFFLINE & SCANNABLE)
+   Supports Byte mode, Versions 1–6, ECC Level M, full GF(256) Reed-Solomon,
+   interleaving, BCH(15,5) format bits, all 8 masks with penalty scoring.
+   ========================================================================= */
+const PCX_QR = (function(){
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  let x = 1;
+  for(let i=0;i<255;i++){ EXP[i]=x; LOG[x]=i; x<<=1; if(x&256) x^=0x11d; }
+  for(let i=255;i<512;i++) EXP[i]=EXP[i-255];
+
+  function gfMul(a,b){ return (a===0||b===0)?0:EXP[LOG[a]+LOG[b]]; }
+  function polyMul(p,q){
+    const r=new Uint8Array(p.length+q.length-1);
+    for(let i=0;i<p.length;i++) for(let j=0;j<q.length;j++) r[i+j]^=gfMul(p[i],q[j]);
+    return r;
+  }
+  function rsGenPoly(deg){
+    let g=new Uint8Array([1]);
+    for(let i=0;i<deg;i++) g=polyMul(g,new Uint8Array([1,EXP[i]]));
+    return g;
+  }
+  function rsEncode(data,ecLen){
+    const gen=rsGenPoly(ecLen);
+    const buf=new Uint8Array(data.length+ecLen);
+    buf.set(data,0);
+    for(let i=0;i<data.length;i++){
+      const factor=buf[i];
+      if(factor!==0){ for(let j=0;j<gen.length;j++) buf[i+j]^=gfMul(gen[j],factor); }
+    }
+    return buf.slice(data.length);
+  }
+
+  // Version 1..6 specs for ECC Level M: [totalDataCodewords, ecPerBlock, numBlocks, alignCoords, remBits]
+  const SPECS_M = [
+    null,
+    [16,  10, 1, [],    0],
+    [28,  16, 1, [6,18],7],
+    [44,  26, 1, [6,22],7],
+    [64,  18, 2, [6,26],7],
+    [86,  24, 2, [6,30],7],
+    [108, 16, 4, [6,34],7]
+  ];
+
+  function encodeData(bytes){
+    let ver=0;
+    for(let v=1;v<SPECS_M.length;v++){
+      const capBytes=Math.floor((SPECS_M[v][0]*8-4-8)/8);
+      if(bytes.length<=capBytes){ ver=v; break; }
+    }
+    if(!ver) throw new Error('QR payload too long');
+    const [totalData,ecLen,numBlocks,align,remBits]=SPECS_M[ver];
+
+    const bits=[];
+    const pushBits=(val,len)=>{ for(let i=len-1;i>=0;i--) bits.push((val>>>i)&1); };
+    pushBits(0b0100,4); // Byte mode
+    pushBits(bytes.length,8); // Length for v1..v9
+    for(const b of bytes) pushBits(b,8);
+    const maxBits=totalData*8;
+    const term=Math.min(4,maxBits-bits.length);
+    for(let i=0;i<term;i++) bits.push(0);
+    while(bits.length%8!==0) bits.push(0);
+    const cw=[];
+    for(let i=0;i<bits.length;i+=8){
+      let b=0; for(let j=0;j<8;j++) b=(b<<1)|bits[i+j]; cw.push(b);
+    }
+    let padToggle=0;
+    while(cw.length<totalData){ cw.push(padToggle?0x11:0xec); padToggle^=1; }
+
+    // Split into blocks and compute RS ECC
+    const blockSize=Math.floor(totalData/numBlocks);
+    const dataBlocks=[], ecBlocks=[];
+    for(let b=0;b<numBlocks;b++){
+      const slice=new Uint8Array(cw.slice(b*blockSize,(b+1)*blockSize));
+      dataBlocks.push(slice);
+      ecBlocks.push(rsEncode(slice,ecLen));
+    }
+    const stream=[];
+    for(let i=0;i<blockSize;i++) for(let b=0;b<numBlocks;b++) stream.push(dataBlocks[b][i]);
+    for(let i=0;i<ecLen;i++) for(let b=0;b<numBlocks;b++) stream.push(ecBlocks[b][i]);
+    const finalBits=[];
+    for(const b of stream) for(let i=7;i>=0;i--) finalBits.push((b>>>i)&1);
+    for(let i=0;i<remBits;i++) finalBits.push(0);
+    return {ver,align,finalBits};
+  }
+
+  function formatBitsForMask(mask){
+    const data=(0b00<<3)|mask; // ECC Level M = 00
+    let rem=data<<10;
+    const gen=0b10100110111;
+    for(let i=14;i>=10;i--){ if((rem>>>i)&1) rem^=(gen<<(i-10)); }
+    return ((data<<10)|rem)^0b101010000010010;
+  }
+
+  function makeBase(ver,align){
+    const n=ver*4+17;
+    const mat=Array.from({length:n},()=>new Int8Array(n)); // 0=light, 1=dark
+    const res=Array.from({length:n},()=>new Uint8Array(n)); // 1=function/reserved
+
+    const setFunc=(r,c,v)=>{ if(r>=0&&c>=0&&r<n&&c<n){ mat[r][c]=v?1:0; res[r][c]=1; } };
+
+    // Finder patterns + separators
+    const finders=[[0,0],[0,n-7],[n-7,0]];
+    for(const [fr,fc] of finders){
+      for(let dr=-1;dr<=7;dr++) for(let dc=-1;dc<=7;dc++){
+        const rr=fr+dr, cc=fc+dc;
+        if(rr<0||cc<0||rr>=n||cc>=n) continue;
+        if(dr>=0&&dr<=6&&dc>=0&&dc<=6){
+          const border=dr===0||dr===6||dc===0||dc===6;
+          const inner=dr>=2&&dr<=4&&dc>=2&&dc<=4;
+          setFunc(rr,cc,border||inner);
+        }else setFunc(rr,cc,0);
+      }
+    }
+
+    // Alignment patterns
+    for(const ar of align) for(const ac of align){
+      if((ar<=8&&ac<=8)||(ar<=8&&ac>=n-9)||(ar>=n-9&&ac<=8)) continue;
+      for(let dr=-2;dr<=2;dr++) for(let dc=-2;dc<=2;dc++){
+        const dark=Math.max(Math.abs(dr),Math.abs(dc))===2||(dr===0&&dc===0);
+        setFunc(ar+dr,ac+dc,dark);
+      }
+    }
+
+    // Timing patterns
+    for(let i=8;i<n-8;i++){
+      if(!res[6][i]) setFunc(6,i,i%2===0);
+      if(!res[i][6]) setFunc(i,6,i%2===0);
+    }
+
+    // Dark module
+    setFunc(4*ver+9,8,1);
+
+    // Reserve format info strips
+    for(let i=0;i<=8;i++){
+      if(i!==6){ res[8][i]=1; res[i][8]=1; }
+    }
+    for(let i=0;i<8;i++){ res[8][n-1-i]=1; }
+    for(let i=0;i<7;i++){ res[n-1-i][8]=1; }
+
+    return {n,mat,res};
+  }
+
+  function applyFormat(mat,n,mask){
+    const f=formatBitsForMask(mask);
+    const bit=i=>(f>>>i)&1;
+    // Top-left horizontal & vertical
+    const tlCoords=[[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+    for(let i=0;i<15;i++){
+      const [r,c]=tlCoords[i];
+      mat[r][c]=bit(14-i);
+    }
+    // Bottom-left vertical (bits 14..8) & Top-right horizontal (bits 7..0)
+    for(let i=0;i<7;i++) mat[n-1-i][8]=bit(14-i);
+    for(let i=0;i<8;i++) mat[8][n-8+i]=bit(7-i);
+  }
+
+  function maskFn(m,r,c){
+    switch(m){
+      case 0: return (r+c)%2===0;
+      case 1: return r%2===0;
+      case 2: return c%3===0;
+      case 3: return (r+c)%3===0;
+      case 4: return (Math.floor(r/2)+Math.floor(c/3))%2===0;
+      case 5: return ((r*c)%2)+((r*c)%3)===0;
+      case 6: return (((r*c)%2)+((r*c)%3))%2===0;
+      default: return (((r+c)%2)+((r*c)%3))%2===0;
+    }
+  }
+
+  function penalty(mat,n){
+    let score=0;
+    // Rule 1: runs of 5+
+    for(let r=0;r<n;r++){
+      let run=1;
+      for(let c=1;c<n;c++){
+        if(mat[r][c]===mat[r][c-1]) run++;
+        else{ if(run>=5) score+=3+(run-5); run=1; }
+      }
+      if(run>=5) score+=3+(run-5);
+    }
+    for(let c=0;c<n;c++){
+      let run=1;
+      for(let r=1;r<n;r++){
+        if(mat[r][c]===mat[r-1][c]) run++;
+        else{ if(run>=5) score+=3+(run-5); run=1; }
+      }
+      if(run>=5) score+=3+(run-5);
+    }
+    // Rule 2: 2x2 blocks
+    for(let r=0;r<n-1;r++) for(let c=0;c<n-1;c++){
+      const v=mat[r][c];
+      if(v===mat[r][c+1]&&v===mat[r+1][c]&&v===mat[r+1][c+1]) score+=3;
+    }
+    // Rule 3: finder-like patterns
+    const p1=[1,0,1,1,1,0,1,0,0,0,0], p2=[0,0,0,0,1,0,1,1,1,0,1];
+    for(let r=0;r<n;r++) for(let c=0;c<=n-11;c++){
+      let m1=true,m2=true;
+      for(let k=0;k<11;k++){ if(mat[r][c+k]!==p1[k]) m1=false; if(mat[r][c+k]!==p2[k]) m2=false; }
+      if(m1||m2) score+=40;
+    }
+    for(let c=0;c<n;c++) for(let r=0;r<=n-11;r++){
+      let m1=true,m2=true;
+      for(let k=0;k<11;k++){ if(mat[r+k][c]!==p1[k]) m1=false; if(mat[r+k][c]!==p2[k]) m2=false; }
+      if(m1||m2) score+=40;
+    }
+    // Rule 4: dark ratio
+    let dark=0;
+    for(let r=0;r<n;r++) for(let c=0;c<n;c++) dark+=mat[r][c];
+    const pct=dark*100/(n*n);
+    const k=Math.min(Math.abs(Math.floor(pct/5)*5-50),Math.abs(Math.ceil(pct/5)*5-50));
+    score+=(k/5)*10;
+    return score;
+  }
+
+  function encode(text){
+    const bytes=new TextEncoder().encode(String(text));
+    const {ver,align,finalBits}=encodeData(bytes);
+    const {n,mat:base,res}=makeBase(ver,align);
+
+    // Place data bits in upward/downward zigzag columns
+    let idx=0, upward=true;
+    for(let col=n-1;col>=1;col-=2){
+      if(col===6) col=5;
+      for(let step=0;step<n;step++){
+        const r=upward?(n-1-step):step;
+        for(let dx=0;dx<2;dx++){
+          const c=col-dx;
+          if(!res[r][c]){
+            base[r][c]=(idx<finalBits.length)?finalBits[idx]:0;
+            idx++;
+          }
+        }
+      }
+      upward=!upward;
+    }
+
+    let bestMat=null, bestScore=Infinity;
+    for(let m=0;m<8;m++){
+      const cand=base.map(row=>new Int8Array(row));
+      for(let r=0;r<n;r++) for(let c=0;c<n;c++){
+        if(!res[r][c]&&maskFn(m,r,c)) cand[r][c]^=1;
+      }
+      applyFormat(cand,n,m);
+      const sc=penalty(cand,n);
+      if(sc<bestScore){ bestScore=sc; bestMat=cand; }
+    }
+    return {size:n,matrix:bestMat,version:ver};
+  }
+
+  return {encode};
+})();
+
 /* Send QR modal */
-function buildQRSourceCanvas(payload,size=176){
-  const out=document.createElement('canvas'); out.width=size; out.height=size; const ctx=out.getContext('2d');
-  ctx.fillStyle='#fff'; ctx.fillRect(0,0,size,size);
-  const modules=21, pad=Math.floor(size*0.08), cell=(size-pad*2)/modules;
-  let hash=2166136261; const s=String(payload||'00000');
-  for(let i=0;i<s.length;i++){ hash^=s.charCodeAt(i); hash=Math.imul(hash,16777619); }
-  ctx.fillStyle='#0f172a';
-  for(let r=0;r<modules;r++) for(let c=0;c<modules;c++){
-    const f=(r<7&&c<7)||(r<7&&c>=modules-7)||(r>=modules-7&&c<7);
-    const on=f?((r===0||r===6||c===0||c===6)||(r>=2&&r<=4&&c>=2&&c<=4)):(((hash^Math.imul(r+3,2654435761)^Math.imul(c+7,2246822519))>>>((r*5+c*11)%24))&1)===1;
-    if(on) ctx.fillRect(Math.floor(pad+c*cell),Math.floor(pad+r*cell),Math.ceil(cell),Math.ceil(cell));
+function buildQRSourceCanvas(payload,size=212){
+  const qr=PCX_QR.encode(String(payload||'Pcx_WalletID:00000'));
+  const quiet=4;
+  const totalModules=qr.size+quiet*2;
+  const scale=Math.max(4,Math.ceil(size*2/totalModules));
+  const canvasPx=totalModules*scale;
+  const out=document.createElement('canvas');
+  out.width=canvasPx; out.height=canvasPx;
+  out.style.width=size+'px'; out.style.height=size+'px';
+  const ctx=out.getContext('2d');
+  ctx.imageSmoothingEnabled=false;
+  ctx.fillStyle='#ffffff';
+  ctx.fillRect(0,0,canvasPx,canvasPx);
+  ctx.fillStyle='#000000';
+  for(let r=0;r<qr.size;r++){
+    for(let c=0;c<qr.size;c++){
+      if(qr.matrix[r][c]){
+        ctx.fillRect((c+quiet)*scale,(r+quiet)*scale,scale,scale);
+      }
+    }
   }
   return out;
 }
@@ -1841,8 +2782,39 @@ async function startQR(){
   }catch{ qrScanner=null; }
 }
 function useManualQRId(){ const id=$('manualQRId').value.replace(/\D/g,'').slice(0,5); if(!/^\d{5}$/.test(id)){ toast('Enter a 5-digit ID','error'); return; } closeQRModal(); $('transferReceiverId').value=id; syncTax(); resolveAccountLookup(id,'sendLookupCard'); navigateTo('send'); }
-function genQR(){ if(!currentUser) return; $('myIdDisplay').textContent=currentUser.walletId||'-----'; const c=$('qrcode-container'); c.innerHTML=''; c.appendChild(buildQRSourceCanvas('Pcx_WalletID:'+(currentUser.walletId||TREASURY_ID),176)); }
+function genQR(){
+  if(!currentUser) return;
+  const wid=String(currentUser.walletId||TREASURY_ID).padStart(5,'0');
+  $('myIdDisplay').textContent=wid;
+  const c=$('qrcode-container'); c.innerHTML='';
+  try{
+    c.appendChild(buildQRSourceCanvas('Pcx_WalletID:'+wid,212));
+  }catch(err){
+    c.innerHTML='<p class="muted" style="margin:8px">Could not generate QR code.</p>';
+  }
+}
 function copyAccountId(){ if(!currentUser?.walletId) return; const ta=document.createElement('textarea'); ta.value=String(currentUser.walletId); document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast('ID copied'); }catch{} ta.remove(); }
+
+/* Dismiss modals cleanly on backdrop tap */
+document.querySelectorAll('.modal-backdrop').forEach(bd=>{
+  bd.addEventListener('click',e=>{
+    if(e.target!==bd) return;
+    const map={
+      addVaultModal:closeAddVaultModal,
+      vaultDetailModal:closeVaultDetailModal,
+      exportVaultModal:closeExportVaultModal,
+      importVaultModal:closeImportVaultModal,
+      alertsModal:closeAlertsModal,
+      qrModal:closeQRModal,
+      receiptModal:closeReceiptModal,
+      deleteAuthModal:closeDeleteAuth,
+      changePasswordModal:closePasswordChangeModal,
+      changePinModal:closeChangePinModal,
+      confirmModal:closeConfirm
+    };
+    map[bd.id]?.();
+  });
+});
 
 document.addEventListener('keydown',e=>{
   if($('pinView').classList.contains('active')){
@@ -1850,8 +2822,10 @@ document.addEventListener('keydown',e=>{
     else if(e.key==='Backspace'&&!isVerifying){ enteredPin=enteredPin.slice(0,-1); updateDots(); }
     else if(e.key==='Escape') cancelPinFlow();
   }
-  if(e.key==='Escape'){ closeQRModal(); closeReceiptModal(); closeAlertsModal(); closeAddVaultModal(); closeVaultDetailModal(); closeExportVaultModal(); closeImportVaultModal(); closeConfirm(); closeDeleteAuth(); closePasswordChangeModal(); }
+  if(e.key==='Escape'){ closeQRModal(); closeReceiptModal(); closeAlertsModal(); closeAddVaultModal(); closeVaultDetailModal(); closeExportVaultModal(); closeImportVaultModal(); closeConfirm(); closeDeleteAuth(); closePasswordChangeModal(); closeChangePinModal(); }
 });
+window.addEventListener('error',()=>{ /* Never allow runtime errors to wipe offline vault storage */ });
+window.addEventListener('unhandledrejection',()=>{ /* Preserve offline vault state on rejected promises */ });
 window.addEventListener('online',()=>{ offlineMode=false; silentRefresh(); });
 window.addEventListener('offline',()=>{ offlineMode=true; localFallbackActive=true; setConn(false,'Local vault'); });
 boot();

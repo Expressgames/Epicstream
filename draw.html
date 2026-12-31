@@ -2,29 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0d0d0b">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Sonita Wallet</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap" rel="stylesheet">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode"></script>
 
 <style>
 :root {
-    --bg:#0c0c0a;
-    --panel:#151512;
-    --panel2:#1b1b17;
-    --gold:#d8b76a;
-    --gold2:#f1d99a;
-    --text:#f4f0e7;
-    --muted:#929087;
-    --border:rgba(216,183,106,.17);
-    --red:#df7777;
-    --green:#9cc99b;
+    --bg:#f7f8fa;
+    --surface:#ffffff;
+    --surface2:#f1f3f5;
+    --surface3:#e9edf1;
+    --text:#202124;
+    --muted:#747982;
+    --line:#e8eaed;
+    --gold:#b68a36;
+    --gold-light:#f8efd9;
+    --gold-dark:#79591f;
+    --green:#188653;
+    --green-bg:#e8f5ed;
+    --red:#c43d3d;
+    --red-bg:#fcebea;
+    --shadow:0 5px 24px rgba(30,40,55,.055);
+    --radius:22px;
 }
 
 * {
@@ -32,12 +40,18 @@
     -webkit-tap-highlight-color:transparent;
 }
 
+html {
+    scroll-behavior:smooth;
+}
+
 body {
     margin:0;
     background:var(--bg);
     color:var(--text);
-    font-family:'DM Sans',sans-serif;
+    font-family:'Google Sans Flex','Google Sans',Arial,sans-serif;
     min-height:100vh;
+    min-height:100svh;
+    font-size:14px;
 }
 
 button,input {
@@ -49,7 +63,7 @@ button {
 }
 
 button:disabled {
-    opacity:.4;
+    opacity:.45;
     cursor:not-allowed;
 }
 
@@ -57,106 +71,115 @@ button:disabled {
     display:none!important;
 }
 
+button:focus-visible,
+input:focus-visible {
+    outline:3px solid rgba(182,138,54,.2);
+    outline-offset:2px;
+}
+
 /* INTRO */
 
 .intro {
     min-height:100svh;
     display:flex;
-    justify-content:center;
     align-items:center;
-    padding:28px;
-    text-align:center;
-    background:
-    radial-gradient(ellipse at 50% 35%,rgba(216,183,106,.10),transparent 55%),
-    var(--bg);
+    justify-content:center;
+    padding:30px;
+    background:var(--bg);
 }
 
 .intro-content {
-    max-width:420px;
+    max-width:390px;
     width:100%;
+    text-align:center;
 }
 
 .brand-symbol {
-    width:76px;
-    height:76px;
-    border:1px solid rgba(216,183,106,.6);
-    border-radius:25px;
+    height:78px;
+    width:78px;
+    margin:0 auto 25px;
+    border-radius:27px;
     display:grid;
     place-items:center;
-    margin:0 auto 30px;
-    color:var(--gold2);
-    font-family:'Playfair Display',serif;
-    font-size:37px;
-    box-shadow:0 0 60px rgba(216,183,106,.08);
+    background:var(--gold-light);
+    color:var(--gold-dark);
+    font-size:39px;
+    font-weight:650;
 }
 
 .brand-name {
-    font-family:'Playfair Display',serif;
-    font-size:49px;
-    font-weight:600;
-    letter-spacing:-1.5px;
+    font-size:43px;
+    font-weight:650;
+    letter-spacing:-2px;
 }
 
 .brand-subtitle {
     color:var(--muted);
-    margin-top:12px;
+    margin-top:7px;
     font-size:13px;
-    letter-spacing:2.5px;
-    text-transform:uppercase;
-}
-
-.intro-line {
-    width:45px;
-    height:1px;
-    background:var(--gold);
-    margin:35px auto;
 }
 
 .intro-description {
-    color:#aaa79d;
-    line-height:1.8;
+    color:var(--muted);
     font-size:14px;
-    margin-bottom:35px;
+    line-height:1.8;
+    margin:35px 0;
 }
 
 /* BUTTONS */
 
-.gold-button {
-    width:100%;
+.primary {
     border:0;
-    background:linear-gradient(135deg,#f0d99b,#c6a456);
-    color:#17140d;
-    font-weight:800;
-    padding:16px;
-    border-radius:14px;
-    font-size:14px;
-    transition:.2s;
-}
-
-.gold-button:active {
-    transform:scale(.98);
-}
-
-.secondary-button {
-    width:100%;
-    border:1px solid var(--border);
-    background:var(--panel2);
-    color:var(--text);
-    padding:15px;
-    border-radius:13px;
+    border-radius:15px;
+    padding:16px 20px;
+    background:var(--text);
+    color:white;
     font-weight:600;
+    width:100%;
+    min-height:52px;
+    transition:transform .15s,opacity .15s;
+}
+
+.primary:active {
+    transform:scale(.985);
+}
+
+.gold {
+    background:var(--gold);
+    color:white;
+}
+
+.secondary {
+    background:var(--surface2);
+    border:1px solid var(--line);
+    color:var(--text);
+    border-radius:14px;
+    padding:14px 17px;
+    width:100%;
+    font-weight:600;
+    min-height:48px;
 }
 
 .text-button {
-    background:none;
     border:0;
-    color:var(--gold);
-    padding:12px;
+    background:transparent;
+    color:var(--gold-dark);
+    padding:13px;
+    font-weight:600;
+}
+
+.danger-button {
+    color:var(--red);
+    background:var(--red-bg);
+    border:1px solid #f3d5d3;
+    border-radius:13px;
+    padding:12px 15px;
+    font-weight:600;
 }
 
 /* AUTH */
 
-.auth-container {
+.auth {
     min-height:100svh;
     display:flex;
     align-items:center;
@@ -169,212 +192,316 @@ button:disabled {
     max-width:420px;
 }
 
-.small-brand {
-    color:var(--gold);
-    font-family:'Playfair Display',serif;
-    font-size:28px;
-    margin-bottom:35px;
+.auth-brand {
+    font-size:25px;
+    font-weight:650;
+    margin-bottom:45px;
+    letter-spacing:-1px;
 }
 
-.step-title {
-    font-family:'Playfair Display',serif;
+.auth-title {
     font-size:34px;
-    margin-bottom:10px;
+    line-height:1.15;
+    font-weight:650;
+    letter-spacing:-1.3px;
+    margin-bottom:12px;
 }
 
-.step-description {
+.auth-description {
+    font-size:14px;
     color:var(--muted);
     line-height:1.7;
-    font-size:13px;
     margin-bottom:30px;
 }
 
-.field-label {
+.label {
     display:block;
     font-size:12px;
-    color:#b7b3a7;
-    margin:19px 0 9px;
+    font-weight:600;
+    color:#656b73;
+    margin:20px 0 9px;
 }
 
 .input {
     width:100%;
-    background:var(--panel);
-    border:1px solid var(--border);
-    padding:16px;
-    color:var(--text);
-    border-radius:12px;
+    height:54px;
+    border:1px solid #dadde2;
+    border-radius:14px;
+    padding:0 16px;
     outline:none;
+    background:white;
+    color:var(--text);
     font-size:16px;
+    transition:border .2s,box-shadow .2s;
 }
 
 .input:focus {
     border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(182,138,54,.10);
 }
 
-.auth-actions {
-    margin-top:25px;
-}
-
-.note {
-    font-size:11px;
+.auth-note {
     color:var(--muted);
-    line-height:1.6;
-    margin-top:18px;
+    font-size:12px;
+    line-height:1.7;
+    margin-top:20px;
 }
 
-/* APPLICATION */
+/* APP */
 
 .app {
-    max-width:520px;
+    max-width:560px;
     margin:auto;
     min-height:100svh;
-    padding-bottom:100px;
+    padding-bottom:110px;
 }
 
 .topbar {
-    height:75px;
+    height:72px;
     padding:0 22px;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    border-bottom:1px solid rgba(255,255,255,.04);
+    background:rgba(247,248,250,.92);
+    position:sticky;
+    top:0;
+    z-index:5;
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--line);
 }
 
 .top-logo {
-    font-family:'Playfair Display',serif;
-    color:var(--gold2);
-    font-size:24px;
+    font-size:23px;
+    font-weight:650;
+    letter-spacing:-1px;
 }
 
-.top-status {
+.top-right {
+    display:flex;
+    align-items:center;
+    gap:7px;
     color:var(--green);
     font-size:11px;
+    font-weight:600;
+}
+
+.status-dot {
+    height:8px;
+    width:8px;
+    border-radius:50%;
+    background:#20a36b;
 }
 
 .page {
-    padding:25px 20px;
+    padding:26px 20px;
 }
 
-.greeting {
-    font-size:13px;
+.eyebrow {
+    font-size:11px;
     color:var(--muted);
+    font-weight:650;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
 }
 
-.username {
-    font-family:'Playfair Display',serif;
-    font-size:27px;
-    margin-top:5px;
+.page-title {
+    font-size:29px;
+    font-weight:650;
+    letter-spacing:-1.2px;
+    margin-top:7px;
 }
 
-.wallet-card {
+.page-description {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.65;
+    margin-top:9px;
+}
+
+/* BALANCE CARD */
+
+.balance-card {
+    background:#fff;
+    border:1px solid #e9e4d9;
+    border-radius:25px;
+    padding:24px;
     margin-top:25px;
-    padding:25px;
-    min-height:205px;
-    border-radius:22px;
-    color:#201a0d;
-    background:
-    radial-gradient(circle at 90% 5%,rgba(255,255,255,.3),transparent 40%),
-    linear-gradient(135deg,#f1dca6,#c4a052);
     position:relative;
     overflow:hidden;
+    box-shadow:var(--shadow);
 }
 
-.wallet-card:after {
+.balance-card:after {
     content:"";
     position:absolute;
     width:180px;
     height:180px;
-    border:1px solid rgba(60,43,12,.14);
     border-radius:50%;
-    right:-55px;
-    bottom:-100px;
+    right:-85px;
+    top:-95px;
+    background:var(--gold-light);
+    opacity:.75;
 }
 
-.card-label {
-    font-size:11px;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    opacity:.7;
+.balance-card-content {
+    position:relative;
+    z-index:1;
 }
 
-.balance {
-    font-size:42px;
-    font-weight:800;
-    margin-top:20px;
+.balance-label {
+    color:var(--muted);
+    font-size:12px;
+    font-weight:550;
+}
+
+.balance-number {
+    font-size:43px;
+    font-weight:650;
     letter-spacing:-2px;
+    margin-top:12px;
+    color:#252525;
+    word-break:break-word;
 }
 
 .balance-unit {
     font-size:15px;
+    color:var(--gold-dark);
+    letter-spacing:0;
     font-weight:600;
 }
 
-.card-bottom {
+.balance-footer {
     display:flex;
     justify-content:space-between;
     align-items:end;
-    margin-top:25px;
+    margin-top:28px;
 }
 
-.wallet-id {
-    font-size:11px;
-    opacity:.7;
+.wallet-id-label {
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:1px;
+    margin-bottom:5px;
 }
 
-.card-id {
-    font-size:13px;
-    font-weight:800;
+.wallet-id-number {
+    font-size:17px;
+    font-weight:650;
 }
+
+.card-brand {
+    color:var(--gold-dark);
+    font-weight:700;
+    font-size:17px;
+}
+
+/* SECTION */
 
 .section-heading {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin:32px 0 15px;
-    font-weight:700;
-    font-size:15px;
+    margin:30px 0 14px;
+    font-weight:650;
+    font-size:16px;
 }
+
+.section-small {
+    color:var(--muted);
+    font-size:11px;
+    font-weight:500;
+}
+
+/* PANELS */
+
+.panel {
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:19px;
+    padding:19px;
+    margin-bottom:14px;
+    box-shadow:var(--shadow);
+}
+
+.panel-title {
+    font-size:15px;
+    font-weight:650;
+}
+
+.panel-description {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+    margin-top:7px;
+}
+
+.form-group {
+    margin-top:20px;
+}
+
+.form-label {
+    font-size:11px;
+    font-weight:650;
+    color:#6d727a;
+    margin-bottom:9px;
+}
+
+.form-group .input {
+    margin-top:0;
+}
+
+/* QUICK ACTIONS */
 
 .action-grid {
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:12px;
+    gap:11px;
+    margin-top:20px;
 }
 
 .action-card {
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:16px;
-    padding:20px 8px;
+    border:1px solid var(--line);
+    background:white;
+    border-radius:18px;
+    padding:17px 5px;
     text-align:center;
     color:var(--text);
+    box-shadow:var(--shadow);
 }
 
 .action-icon {
-    color:var(--gold);
-    font-size:23px;
-    margin-bottom:12px;
+    width:42px;
+    height:42px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:var(--gold-light);
+    color:var(--gold-dark);
+    font-size:20px;
+    margin:0 auto 10px;
 }
 
-.action-card span {
-    font-size:12px;
-    font-weight:600;
+.action-name {
+    font-size:11px;
+    font-weight:650;
 }
+
+/* ACTIVITY */
 
 .activity-item {
-    padding:16px;
-    background:var(--panel);
-    border:1px solid rgba(255,255,255,.04);
-    border-radius:14px;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:10px;
+    padding:15px;
+    border:1px solid var(--line);
+    border-radius:15px;
+    background:white;
+    margin-bottom:9px;
 }
 
 .activity-title {
     font-size:13px;
-    font-weight:700;
+    font-weight:600;
 }
 
 .activity-date {
@@ -384,8 +511,9 @@ button:disabled {
 }
 
 .activity-amount {
-    font-size:14px;
-    font-weight:700;
+    font-size:13px;
+    font-weight:650;
+    white-space:nowrap;
 }
 
 .positive {
@@ -404,118 +532,101 @@ button:disabled {
     left:50%;
     transform:translateX(-50%);
     width:100%;
-    max-width:520px;
+    max-width:560px;
     display:grid;
     grid-template-columns:repeat(4,1fr);
-    background:rgba(17,17,14,.96);
-    backdrop-filter:blur(25px);
-    border-top:1px solid var(--border);
-    padding:12px 8px calc(12px + env(safe-area-inset-bottom));
-    z-index:10;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(22px);
+    border-top:1px solid var(--line);
+    padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+    z-index:20;
 }
 
 .nav-item {
     border:0;
-    background:none;
-    color:#77766e;
+    background:transparent;
+    color:#858a92;
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:6px;
+    gap:5px;
     font-size:10px;
+    font-weight:600;
+    padding:5px;
 }
 
 .nav-icon {
     font-size:21px;
+    height:24px;
 }
 
 .nav-item.active {
-    color:var(--gold2);
+    color:var(--gold-dark);
 }
 
-/* INNER PAGES */
-
-.panel {
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:17px;
-    padding:20px;
-    margin-bottom:15px;
+.nav-item.active .nav-icon {
+    background:var(--gold-light);
+    border-radius:10px;
+    width:43px;
+    height:29px;
+    display:grid;
+    place-items:center;
 }
 
-.panel-title {
-    font-size:15px;
-    font-weight:700;
-    margin-bottom:8px;
-}
-
-.panel-description {
-    font-size:12px;
-    line-height:1.7;
-    color:var(--muted);
-}
-
-.form-group {
-    margin-top:22px;
-}
-
-.form-group .input {
-    margin-top:9px;
-}
-
-.form-label {
-    font-size:12px;
-    color:#aaa79d;
-}
+/* PACKAGES */
 
 .package-card {
-    background:var(--panel);
-    border:1px solid var(--border);
+    background:white;
+    border:1px solid var(--line);
+    border-radius:17px;
     padding:17px;
-    border-radius:15px;
     margin-bottom:12px;
+    box-shadow:var(--shadow);
 }
 
 .package-header {
     display:flex;
     justify-content:space-between;
+    align-items:start;
+    gap:10px;
 }
 
 .package-amount {
     font-size:22px;
-    font-weight:800;
-    color:var(--gold2);
-}
-
-.badge {
-    font-size:10px;
-    padding:6px 9px;
-    border-radius:8px;
-    background:rgba(216,183,106,.12);
-    color:var(--gold);
-    height:max-content;
+    font-weight:650;
+    letter-spacing:-.5px;
 }
 
 .package-meta {
     color:var(--muted);
     font-size:11px;
-    margin-top:12px;
-    word-break:break-all;
+    margin-top:9px;
+    word-break:break-word;
 }
 
-.package-link {
+.badge {
+    border-radius:30px;
+    padding:7px 11px;
     font-size:10px;
-    color:var(--gold);
-    margin-top:10px;
-    word-break:break-all;
+    font-weight:650;
+    background:var(--gold-light);
+    color:var(--gold-dark);
+}
+
+.badge.cancelled {
+    background:var(--red-bg);
+    color:var(--red);
 }
 
 .empty {
+    padding:38px 15px;
     text-align:center;
-    padding:45px 15px;
     color:var(--muted);
     font-size:13px;
     line-height:1.8;
+    background:white;
+    border:1px dashed #dce0e5;
+    border-radius:18px;
 }
 
 /* SETTINGS */
@@ -526,32 +637,38 @@ button:disabled {
     justify-content:space-between;
     gap:12px;
     padding:17px 0;
-    border-bottom:1px solid rgba(255,255,255,.06);
+    border-bottom:1px solid var(--line);
 }
 
 .setting-row:last-child {
-    border:0;
+    border-bottom:0;
 }
 
 .setting-name {
     font-size:13px;
-    font-weight:700;
+    font-weight:650;
 }
 
 .setting-description {
-    font-size:10px;
     color:var(--muted);
+    font-size:11px;
+    line-height:1.5;
     margin-top:5px;
 }
 
 .setting-button {
-    background:var(--panel2);
-    border:1px solid var(--border);
-    color:var(--gold);
-    border-radius:10px;
-    padding:10px 12px;
+    background:var(--surface2);
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:10px 13px;
+    color:var(--text);
     font-size:11px;
+    font-weight:650;
     white-space:nowrap;
+}
+
+.setting-button.gold-text {
+    color:var(--gold-dark);
 }
 
 /* MODALS */
@@ -559,37 +676,37 @@ button:disabled {
 .modal-overlay {
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,.75);
-    backdrop-filter:blur(10px);
-    z-index:30;
+    z-index:50;
+    background:rgba(25,30,38,.36);
+    backdrop-filter:blur(7px);
     display:flex;
-    justify-content:center;
     align-items:center;
+    justify-content:center;
     padding:20px;
 }
 
 .modal {
     width:100%;
-    max-width:400px;
-    background:#191914;
-    border:1px solid var(--border);
-    border-radius:23px;
-    padding:25px;
+    max-width:420px;
     max-height:85svh;
-    overflow:auto;
+    overflow-y:auto;
+    background:white;
+    border-radius:25px;
+    padding:24px;
+    box-shadow:0 20px 70px rgba(0,0,0,.15);
 }
 
 .modal-title {
-    font-family:'Playfair Display',serif;
-    font-size:27px;
-    margin-bottom:10px;
+    font-size:25px;
+    font-weight:650;
+    letter-spacing:-.8px;
 }
 
 .modal-description {
-    color:var(--muted);
-    font-size:12px;
+    font-size:13px;
     line-height:1.7;
-    margin-bottom:23px;
+    color:var(--muted);
+    margin:10px 0 20px;
 }
 
 .modal-actions {
@@ -599,43 +716,64 @@ button:disabled {
 }
 
 #qrcode {
-    background:white;
-    padding:15px;
     width:max-content;
     margin:20px auto;
-    border-radius:12px;
+    background:white;
+    padding:14px;
+    border:1px solid var(--line);
+    border-radius:15px;
 }
 
 #reader {
     width:100%;
     overflow:hidden;
-    border-radius:14px;
+    border-radius:15px;
+    margin-top:15px;
 }
+
+/* TOAST */
 
 .toast {
     position:fixed;
-    bottom:100px;
+    bottom:calc(100px + env(safe-area-inset-bottom));
     left:50%;
     transform:translateX(-50%);
-    background:#29271f;
-    border:1px solid var(--border);
-    padding:13px 20px;
-    border-radius:12px;
-    color:var(--gold2);
-    font-size:12px;
     z-index:100;
-    white-space:nowrap;
+    background:#24272d;
+    color:white;
+    border-radius:13px;
+    padding:13px 18px;
+    font-size:12px;
+    font-weight:550;
+    max-width:90%;
+    text-align:center;
+    box-shadow:0 5px 25px rgba(0,0,0,.15);
 }
 
-.danger {
-    color:var(--red)!important;
-    border-color:rgba(223,119,119,.3)!important;
+.note {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+    margin-top:17px;
 }
 
 @media(min-width:600px) {
+    body {
+        padding:20px 0;
+    }
+
     .app {
-        border-left:1px solid rgba(255,255,255,.04);
-        border-right:1px solid rgba(255,255,255,.04);
+        border:1px solid var(--line);
+        border-radius:24px;
+        overflow:hidden;
+        min-height:calc(100svh - 40px);
+        padding-bottom:100px;
+        background:var(--bg);
+    }
+
+    .bottom-nav {
+        bottom:20px;
+        border-radius:0 0 24px 24px;
     }
 }
 </style>
@@ -649,52 +787,63 @@ button:disabled {
     <div class="intro-content">
         <div class="brand-symbol">S</div>
         <div class="brand-name">Sonita</div>
-        <div class="brand-subtitle">A more personal wallet</div>
-        <div class="intro-line"></div>
+        <div class="brand-subtitle">Your personal wallet</div>
+
         <div class="intro-description">
-            Your wallet. Your identity. Your ESM.<br>
-            Protected by your device's passkey.
+            A simpler way to manage your ESM.<br>
+            Your wallet, your identity, your control.
         </div>
-        <button class="gold-button" onclick="startApp()">Get Started</button>
-        <div class="note">A private, locally stored wallet experience.</div>
+
+        <button class="primary gold" onclick="startApp()">
+            Get Started
+        </button>
+
+        <div class="note">
+            Your wallet is stored locally on this device.
+        </div>
     </div>
 </section>
 
-<!-- AUTHENTICATION -->
+<!-- AUTH -->
 
-<section id="auth" class="auth-container hidden">
+<section id="auth" class="auth hidden">
     <div class="auth-card">
-        <div class="small-brand">Sonita.</div>
-
+        <div class="auth-brand">Sonita.</div>
         <div id="auth-step"></div>
     </div>
 </section>
 
-<!-- MAIN APPLICATION -->
+<!-- APPLICATION -->
 
 <section id="application" class="app hidden">
 
     <header class="topbar">
         <div class="top-logo">Sonita.</div>
-        <div class="top-status">● Locally secured</div>
+        <div class="top-right">
+            <span class="status-dot"></span>
+            Locally stored
+        </div>
     </header>
 
     <main id="main-content" class="page"></main>
 
     <nav class="bottom-nav">
-        <button class="nav-item active" onclick="navigate('send',this)">
+        <button class="nav-item active" data-page="send" onclick="navigate('send')">
             <div class="nav-icon">↗</div>
-            Send
+            Home
         </button>
-        <button class="nav-item" onclick="navigate('receive',this)">
+
+        <button class="nav-item" data-page="receive" onclick="navigate('receive')">
             <div class="nav-icon">⌑</div>
             Receive
         </button>
-        <button class="nav-item" onclick="navigate('packages',this)">
+
+        <button class="nav-item" data-page="packages" onclick="navigate('packages')">
             <div class="nav-icon">▤</div>
             Packages
         </button>
-        <button class="nav-item" onclick="navigate('settings',this)">
+
+        <button class="nav-item" data-page="settings" onclick="navigate('settings')">
             <div class="nav-icon">⚙</div>
             Settings
         </button>
@@ -704,39 +853,96 @@ button:disabled {
 <!-- MODAL -->
 
 <div id="modal-overlay" class="modal-overlay hidden">
-    <div class="modal" id="modal-content"></div>
+    <div id="modal-content" class="modal"></div>
 </div>
 
 <script>
+"use strict";
 
 /* =========================================
-   SONITA WALLET CORE
+   STORAGE AND MIGRATION
 ========================================= */
 
-const STORAGE_KEY = "sonita_wallet_v1";
+const STORAGE_KEY = "sonita_wallet_v2";
+const MIGRATION_KEY = "sonita_wallet_v2_legacy_cleared";
 
 let wallet = null;
 let currentPage = "send";
+let pendingCredential = null;
+let pendingName = "";
+let activeIncoming = null;
 let qrScanner = null;
+
+function runOneTimeMigration() {
+    if (localStorage.getItem(MIGRATION_KEY) === "yes") return;
+
+    // Clear the previous Sonita wallet version once.
+    localStorage.removeItem("sonita_wallet_v1");
+
+    // Mark migration as completed so this never repeats.
+    localStorage.setItem(MIGRATION_KEY, "yes");
+}
+
+runOneTimeMigration();
 
 function loadWallet() {
     try {
         wallet = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    } catch(e) {
+
+        if (
+            !wallet ||
+            !wallet.id ||
+            !wallet.credential ||
+            !wallet.name ||
+            !Number.isFinite(wallet.balance)
+        ) {
+            wallet = null;
+        }
+
+        if (wallet) {
+            wallet.credentials = Array.isArray(wallet.credentials)
+                ? wallet.credentials
+                : [wallet.credential];
+
+            wallet.packages = Array.isArray(wallet.packages)
+                ? wallet.packages
+                : [];
+
+            wallet.transactions = Array.isArray(wallet.transactions)
+                ? wallet.transactions
+                : [];
+
+            wallet.redeemed = Array.isArray(wallet.redeemed)
+                ? wallet.redeemed
+                : [];
+        }
+    } catch (e) {
         wallet = null;
     }
 }
 
 function saveWallet() {
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(wallet));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(wallet));
 }
 
-function generateId() {
-    let id;
-    do {
-        id = String(Math.floor(100000 + Math.random()*899999));
-    } while(id === "000");
-    return id;
+loadWallet();
+
+/* =========================================
+   HELPERS
+========================================= */
+
+function $(id) {
+    return document.getElementById(id);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
 }
 
 function randomChallenge() {
@@ -744,32 +950,85 @@ function randomChallenge() {
 }
 
 function bufferToBase64(buffer) {
-    return btoa(String.fromCharCode(...new Uint8Array(buffer)));
+    const bytes = new Uint8Array(buffer);
+    let binary = "";
+
+    bytes.forEach(byte => binary += String.fromCharCode(byte));
+
+    return btoa(binary);
 }
 
 function base64ToBuffer(base64) {
-    return Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+
+    for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+
+    return bytes;
 }
 
-function escapeHTML(str) {
-    return String(str).replace(/[&<>"']/g,c=>({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
-    })[c]);
+function encodeObject(object) {
+    const bytes = new TextEncoder().encode(JSON.stringify(object));
+    let binary = "";
+
+    bytes.forEach(byte => binary += String.fromCharCode(byte));
+
+    return btoa(binary);
+}
+
+function decodeObject(encoded) {
+    const binary = atob(encoded);
+    const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+
+    return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function generateId() {
+    let id;
+
+    do {
+        id = String(Math.floor(100000 + Math.random() * 900000));
+    } while (id === "000000");
+
+    return id;
+}
+
+function toast(message) {
+    document.querySelector(".toast")?.remove();
+
+    const element = document.createElement("div");
+    element.className = "toast";
+    element.textContent = message;
+
+    document.body.appendChild(element);
+
+    setTimeout(() => element.remove(), 2800);
+}
+
+function formatAmount(amount) {
+    return Number(amount).toLocaleString("en-IN", {
+        maximumFractionDigits: 2
+    });
+}
+
+function formatDate(date) {
+    return new Date(date).toLocaleString();
 }
 
 /* =========================================
-   APPLICATION START
+   VIEW MANAGEMENT
 ========================================= */
 
-loadWallet();
+function showView(view) {
+    $("intro").classList.toggle("hidden", view !== "intro");
+    $("auth").classList.toggle("hidden", view !== "auth");
+    $("application").classList.toggle("hidden", view !== "app");
+}
 
 function startApp() {
-
-    if(wallet) {
+    if (wallet) {
         showAuth();
     } else {
         showRegistration(1);
@@ -781,145 +1040,158 @@ function startApp() {
 ========================================= */
 
 function showRegistration(step) {
+    showView("auth");
 
-    document.getElementById("intro").classList.add("hidden");
-    document.getElementById("application").classList.add("hidden");
-    document.getElementById("auth").classList.remove("hidden");
+    const container = $("auth-step");
 
-    const container = document.getElementById("auth-step");
-
-    if(step === 1) {
-
+    if (step === 1) {
         container.innerHTML = `
-            <div class="step-title">Create your wallet.</div>
-            <div class="step-description">
-                Your Sonita identity starts with a passkey.
-                No traditional passwords required.
+            <div class="auth-title">Create your wallet.</div>
+            <div class="auth-description">
+                Start with a passkey. Use your device's
+                supported biometric authentication.
             </div>
 
-            <button class="gold-button" onclick="registerPasskey()">
-                Add a Passkey →
+            <button class="primary gold" onclick="registerPasskey()">
+                Create a passkey
             </button>
 
-            <div class="note">
-                Use Face ID, Touch ID, Windows Hello or
-                another passkey provider supported by your device.
+            <div class="auth-note">
+                You may use Face ID, Touch ID, Windows Hello
+                or another supported passkey provider.
             </div>
         `;
-
     }
 
-    if(step === 2) {
-
+    if (step === 2) {
         container.innerHTML = `
-            <div class="step-title">What should we call you?</div>
-            <div class="step-description">
-                Enter the name that will appear when
-                you send or receive ESM.
+            <div class="auth-title">What should we call you?</div>
+            <div class="auth-description">
+                Choose the display name people will see
+                when you send or receive ESM.
             </div>
 
-            <label class="field-label">YOUR NAME</label>
+            <label class="label">DISPLAY NAME</label>
             <input id="register-name" class="input"
-            placeholder="Enter your name" maxlength="35">
+                placeholder="Your name"
+                maxlength="35"
+                autocomplete="name">
 
-            <div class="auth-actions">
-                <button class="gold-button" onclick="registrationName()">
-                    Continue →
+            <div style="margin-top:23px">
+                <button class="primary gold" onclick="registrationName()">
+                    Continue
                 </button>
             </div>
         `;
-
     }
 
-    if(step === 3) {
-
+    if (step === 3) {
         container.innerHTML = `
-            <div class="step-title">Have an invitation?</div>
-            <div class="step-description">
-                Invitation codes may provide additional ESM
-                when creating your wallet.
+            <div class="auth-title">One last thing.</div>
+            <div class="auth-description">
+                Do you have an invitation code?
+                You can skip this step.
             </div>
 
-            <label class="field-label">INVITATION CODE</label>
-
+            <label class="label">INVITATION CODE</label>
             <input id="register-invite" class="input"
-            placeholder="Enter invitation code">
+                placeholder="Enter invitation code"
+                autocapitalize="characters">
 
-            <div class="auth-actions">
-                <button class="gold-button" onclick="finishRegistration()">
-                    Create Wallet →
+            <div style="margin-top:23px">
+                <button class="primary gold" onclick="finishRegistration()">
+                    Create my wallet
                 </button>
 
-                <button class="text-button" onclick="finishRegistration(true)">
-                    Skip invitation code
+                <button class="text-button" style="width:100%"
+                    onclick="finishRegistration(true)">
+                    Skip this step
                 </button>
-            </div>
-
-            <div class="note">
-                Invitation codes are optional.
             </div>
         `;
     }
 }
 
-let pendingCredential = null;
-let pendingName = "";
+/* =========================================
+   PASSKEY REGISTRATION
+========================================= */
 
-async function registerPasskey() {
-
-    if(!window.PublicKeyCredential) {
-        return toast("Passkeys are not supported here.");
+function checkPasskeySupport() {
+    if (!window.isSecureContext) {
+        toast("Passkeys require a secure HTTPS connection.");
+        return false;
     }
 
-    try {
+    if (!window.PublicKeyCredential || !navigator.credentials) {
+        toast("Passkeys are not supported in this environment.");
+        return false;
+    }
 
+    return true;
+}
+
+async function registerPasskey() {
+    if (!checkPasskeySupport()) return;
+
+    try {
         const userId = crypto.getRandomValues(new Uint8Array(16));
 
         const credential = await navigator.credentials.create({
-            publicKey:{
-                challenge:randomChallenge(),
-                rp:{
-                    name:"Sonita Wallet",
-                    id:location.hostname
+            publicKey: {
+                challenge: randomChallenge(),
+
+                rp: {
+                    name: "Sonita Wallet",
+                    id: location.hostname
                 },
-                user:{
-                    id:userId,
-                    name:"sonita-user",
-                    displayName:"Sonita Wallet User"
+
+                user: {
+                    id: userId,
+                    name: "sonita-user",
+                    displayName: "Sonita Wallet User"
                 },
-                pubKeyCredParams:[
-                    {type:"public-key",alg:-7},
-                    {type:"public-key",alg:-257}
+
+                pubKeyCredParams: [
+                    { type: "public-key", alg: -7 },
+                    { type: "public-key", alg: -257 }
                 ],
-                authenticatorSelection:{
-                    authenticatorAttachment:"platform",
-                    residentKey:"preferred",
-                    userVerification:"required"
+
+                authenticatorSelection: {
+                    authenticatorAttachment: "platform",
+                    residentKey: "preferred",
+                    userVerification: "required"
                 },
-                timeout:60000,
-                attestation:"none"
+
+                timeout: 60000,
+                attestation: "none"
             }
         });
 
-        if(!credential) throw new Error("No credential");
+        if (!credential) {
+            throw new Error("No credential returned.");
+        }
 
         pendingCredential = {
-            id:bufferToBase64(credential.rawId)
+            id: bufferToBase64(credential.rawId)
         };
 
         showRegistration(2);
 
-    } catch(e) {
-        console.error(e);
-        toast("Passkey registration cancelled or failed.");
+    } catch (error) {
+        console.error("Passkey registration:", error);
+
+        toast(
+            error.name === "NotAllowedError"
+                ? "Passkey registration was cancelled."
+                : "Unable to create passkey: " + error.name
+        );
     }
 }
 
 function registrationName() {
+    const name = $("register-name").value.trim();
 
-    const name = document.getElementById("register-name").value.trim();
-
-    if(name.length < 2) {
+    if (name.length < 2) {
         return toast("Please enter a valid name.");
     }
 
@@ -927,40 +1199,48 @@ function registrationName() {
     showRegistration(3);
 }
 
-function finishRegistration(skipped=false) {
+function finishRegistration(skip = false) {
+    const inviteInput = $("register-invite");
+    const code = skip ? "" : (inviteInput?.value || "").trim().toUpperCase();
 
-    const code = skipped ? "" :
-        document.getElementById("register-invite").value.trim().toUpperCase();
-
-    if(!pendingCredential) {
+    if (!pendingCredential) {
         return toast("Create your passkey first.");
     }
 
-    const admin = code === "ADMIN500";
+    const isAdmin = code === "ADMIN500";
 
     wallet = {
-        id:admin ? "000" : generateId(),
-        name:pendingName,
-        balance:admin ? 500 : 0,
-        credential:pendingCredential,
-        packages:[],
-        transactions:[],
-        redeemed:[],
-        createdAt:Date.now()
+        version: 2,
+        id: isAdmin ? "000" : generateId(),
+        name: pendingName,
+        balance: isAdmin ? 500 : 0,
+
+        credential: pendingCredential,
+        credentials: [pendingCredential],
+
+        packages: [],
+        transactions: [],
+        redeemed: [],
+
+        createdAt: Date.now()
     };
 
-    if(admin) {
+    if (isAdmin) {
         wallet.transactions.push({
-            type:"credit",
-            amount:500,
-            description:"Invitation reward",
-            date:Date.now()
+            type: "credit",
+            amount: 500,
+            description: "Invitation reward",
+            date: Date.now()
         });
     }
 
     saveWallet();
+
+    pendingCredential = null;
+    pendingName = "";
+
     showDashboard();
-    toast("Your Sonita wallet is ready.");
+    toast("Your new Sonita wallet is ready.");
 }
 
 /* =========================================
@@ -968,158 +1248,198 @@ function finishRegistration(skipped=false) {
 ========================================= */
 
 async function authenticate() {
+    if (!wallet) return false;
 
-    if(!wallet || !wallet.credential) {
-        return false;
-    }
+    if (!checkPasskeySupport()) return false;
 
     try {
+        const credentials = wallet.credentials?.length
+            ? wallet.credentials
+            : [wallet.credential];
+
+        const allowCredentials = credentials
+            .filter(item => item && item.id)
+            .map(item => ({
+                type: "public-key",
+                id: base64ToBuffer(item.id)
+            }));
+
+        if (!allowCredentials.length) {
+            throw new Error("No registered passkey found.");
+        }
 
         const assertion = await navigator.credentials.get({
-            publicKey:{
-                challenge:randomChallenge(),
-                allowCredentials:[{
-                    type:"public-key",
-                    id:base64ToBuffer(wallet.credential.id)
-                }],
-                userVerification:"required",
-                timeout:60000
+            publicKey: {
+                challenge: randomChallenge(),
+                allowCredentials,
+                userVerification: "required",
+                timeout: 60000
             }
         });
 
         return !!assertion;
 
-    } catch(e) {
-        console.error(e);
-        toast("Passkey verification failed.");
+    } catch (error) {
+        console.error("Authentication:", error);
+
+        toast(
+            error.name === "NotAllowedError"
+                ? "Authentication cancelled."
+                : "Authentication failed: " + error.name
+        );
+
         return false;
     }
 }
 
 function showAuth() {
+    showView("auth");
 
-    document.getElementById("intro").classList.add("hidden");
-    document.getElementById("application").classList.add("hidden");
-    document.getElementById("auth").classList.remove("hidden");
-
-    document.getElementById("auth-step").innerHTML = `
-        <div class="step-title">Welcome back.</div>
-        <div class="step-description">
-            Authenticate using your registered passkey
-            to access your Sonita wallet.
+    $("auth-step").innerHTML = `
+        <div class="auth-title">Welcome back.</div>
+        <div class="auth-description">
+            Use your registered passkey to access
+            your Sonita wallet.
         </div>
 
-        <button class="gold-button" onclick="login()">
-            Authenticate with Passkey
+        <button class="primary gold" onclick="login()">
+            Continue with passkey
         </button>
 
-        <div class="note">
-            No PIN. No password. Your device handles authentication.
+        <div class="auth-note">
+            Authenticate using the passkey registered
+            on this device or your synced passkey provider.
         </div>
     `;
 }
 
 async function login() {
-
     const success = await authenticate();
 
-    if(success) {
+    if (success) {
         showDashboard();
-        toast("Wallet unlocked.");
+        toast("Wallet opened.");
     }
 }
 
 /* =========================================
-   DASHBOARD
+   MAIN APP
 ========================================= */
 
 function showDashboard() {
-
-    document.getElementById("intro").classList.add("hidden");
-    document.getElementById("auth").classList.add("hidden");
-    document.getElementById("application").classList.remove("hidden");
-
+    showView("app");
     navigate(currentPage);
 }
 
-function navigate(page,button=null) {
-
+function navigate(page) {
     currentPage = page;
 
-    document.querySelectorAll(".nav-item").forEach(el=>{
-        el.classList.remove("active");
+    document.querySelectorAll(".nav-item").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
     });
 
-    if(button) {
-        button.classList.add("active");
-    } else {
-        const index = ["send","receive","packages","settings"].indexOf(page);
-        document.querySelectorAll(".nav-item")[index]?.classList.add("active");
-    }
+    if (page === "send") renderSend();
+    if (page === "receive") renderReceive();
+    if (page === "packages") renderPackages();
+    if (page === "settings") renderSettings();
 
-    if(page === "send") renderSend();
-    if(page === "receive") renderReceive();
-    if(page === "packages") renderPackages();
-    if(page === "settings") renderSettings();
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function renderSend() {
+/* =========================================
+   HOME / SEND
+========================================= */
 
-    const el = document.getElementById("main-content");
+function renderSend() {
+    const el = $("main-content");
 
     el.innerHTML = `
-        <div class="greeting">YOUR SONITA WALLET</div>
-        <div class="username">Hello, ${escapeHTML(wallet.name)}.</div>
+        <div class="eyebrow">YOUR SONITA WALLET</div>
+        <div class="page-title">
+            Hello, ${escapeHTML(wallet.name)}.
+        </div>
 
-        <div class="wallet-card">
-            <div class="card-label">Available balance</div>
-            <div class="balance">
-                ${wallet.balance.toLocaleString("en-IN")}
-                <span class="balance-unit">ESM</span>
-            </div>
+        <div class="balance-card">
+            <div class="balance-card-content">
+                <div class="balance-label">Available balance</div>
 
-            <div class="card-bottom">
-                <div>
-                    <div class="wallet-id">WALLET ID</div>
-                    <div class="card-id">${wallet.id}</div>
+                <div class="balance-number">
+                    ${formatAmount(wallet.balance)}
+                    <span class="balance-unit">ESM</span>
                 </div>
-                <div style="font-family:'Playfair Display';font-size:19px">
-                    SONITA
+
+                <div class="balance-footer">
+                    <div>
+                        <div class="wallet-id-label">WALLET ID</div>
+                        <div class="wallet-id-number">${escapeHTML(wallet.id)}</div>
+                    </div>
+
+                    <div class="card-brand">SONITA</div>
                 </div>
             </div>
         </div>
 
-        <div class="section-heading">Transfer ESM</div>
+        <div class="action-grid">
+            <button class="action-card" onclick="navigate('send')">
+                <div class="action-icon">↗</div>
+                <div class="action-name">Send ESM</div>
+            </button>
+
+            <button class="action-card" onclick="navigate('receive')">
+                <div class="action-icon">⌑</div>
+                <div class="action-name">Receive</div>
+            </button>
+
+            <button class="action-card" onclick="navigate('packages')">
+                <div class="action-icon">▤</div>
+                <div class="action-name">Packages</div>
+            </button>
+        </div>
+
+        <div class="section-heading">Send ESM</div>
 
         <div class="panel">
-            <div class="panel-title">Create a package</div>
+            <div class="panel-title">Create a transfer</div>
+
             <div class="panel-description">
-                Enter the recipient's wallet ID and
-                the amount you wish to transfer.
+                Enter the destination wallet ID and
+                the amount you want to transfer.
             </div>
 
             <div class="form-group">
                 <div class="form-label">RECIPIENT WALLET ID</div>
                 <input id="recipient-id" class="input"
-                placeholder="Enter wallet ID" inputmode="numeric">
+                    placeholder="Enter wallet ID"
+                    inputmode="numeric"
+                    maxlength="20">
             </div>
 
             <div class="form-group">
-                <div class="form-label">AMOUNT (ESM)</div>
+                <div class="form-label">AMOUNT IN ESM</div>
                 <input id="send-amount" class="input"
-                placeholder="0.00" type="number" min="0.01" step="0.01">
+                    placeholder="0.00"
+                    type="number"
+                    min="0.01"
+                    step="0.01">
             </div>
 
             <div style="margin-top:22px">
-                <button class="gold-button" onclick="createPackage()">
-                    Create Transfer Package →
+                <button class="primary gold" onclick="createPackage()">
+                    Continue
                 </button>
+            </div>
+
+            <div class="note">
+                Funds are reserved locally when a package is created.
             </div>
         </div>
 
         <div class="section-heading">
-            Recent Activity
-            <span style="color:var(--muted);font-size:11px">Latest</span>
+            Recent activity
+            <span class="section-small">Latest 5</span>
         </div>
 
         ${renderActivity()}
@@ -1127,603 +1447,649 @@ function renderSend() {
 }
 
 function renderActivity() {
+    const transactions = wallet.transactions
+        .slice(-5)
+        .reverse();
 
-    const transactions = wallet.transactions.slice(-5).reverse();
-
-    if(!transactions.length) {
-        return `<div class="empty">No transactions yet.</div>`;
+    if (!transactions.length) {
+        return `<div class="empty">Your activity will appear here.</div>`;
     }
 
-    return transactions.map(t=>`
+    return transactions.map(transaction => `
         <div class="activity-item">
             <div>
                 <div class="activity-title">
-                    ${escapeHTML(t.description)}
+                    ${escapeHTML(transaction.description)}
                 </div>
                 <div class="activity-date">
-                    ${new Date(t.date).toLocaleString()}
+                    ${formatDate(transaction.date)}
                 </div>
             </div>
 
-            <div class="activity-amount ${t.type==="credit"?"positive":"negative"}">
-                ${t.type==="credit"?"+":"−"}${t.amount} ESM
+            <div class="activity-amount ${
+                transaction.type === "credit" ? "positive" : "negative"
+            }">
+                ${transaction.type === "credit" ? "+" : "−"}${formatAmount(transaction.amount)} ESM
             </div>
         </div>
     `).join("");
 }
 
 /* =========================================
-   CREATE TRANSFER PACKAGE
+   TRANSFER PACKAGES
 ========================================= */
 
 async function createPackage() {
+    const recipient = $("recipient-id").value.trim();
+    const amount = Number($("send-amount").value);
 
-    const recipient = document.getElementById("recipient-id").value.trim();
-    const amount = Number(document.getElementById("send-amount").value);
-
-    if(!recipient || recipient === wallet.id) {
+    if (!recipient || recipient === wallet.id) {
         return toast("Enter a valid recipient ID.");
     }
 
-    if(!Number.isFinite(amount) || amount <= 0) {
+    if (!Number.isFinite(amount) || amount <= 0) {
         return toast("Enter a valid amount.");
     }
 
-    if(amount > wallet.balance) {
-        return toast("Insufficient ESM balance.");
+    if (amount > wallet.balance) {
+        return toast("Insufficient balance.");
     }
 
-    if(wallet.packages.length >= 15) {
-        return toast("Package storage is full. Remove an old package first.");
+    if (wallet.packages.length >= 15) {
+        return toast("Your package storage is full.");
     }
 
     const success = await authenticate();
 
-    if(!success) return;
+    if (!success) return;
 
     const pkg = {
-        id:crypto.randomUUID(),
-        senderId:wallet.id,
-        senderName:wallet.name,
-        recipientId:recipient,
-        amount:amount,
-        createdAt:Date.now(),
-        status:"Pending"
+        id: crypto.randomUUID(),
+        senderId: wallet.id,
+        senderName: wallet.name,
+        recipientId: recipient,
+        amount,
+        createdAt: Date.now(),
+        status: "Pending"
     };
 
-    // Reserve funds locally.
     wallet.balance -= amount;
-
     wallet.packages.unshift(pkg);
 
-    wallet.packages = wallet.packages.slice(0,15);
+    wallet.transactions.push({
+        type: "debit",
+        amount,
+        description: "Transfer package created",
+        date: Date.now()
+    });
+
+    wallet.packages = wallet.packages.slice(0, 15);
 
     saveWallet();
 
-    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify({
-        id:pkg.id,
-        senderId:pkg.senderId,
-        senderName:pkg.senderName,
-        recipientId:pkg.recipientId,
-        amount:pkg.amount
-    }))));
+    const link = createPackageLink(pkg);
 
-    const link = location.href.split("#")[0] + "#package=" + encoded;
-
-    showPackageCreated(pkg,link);
+    showPackageCreated(pkg, link);
 }
 
-function showPackageCreated(pkg,link) {
+function createPackageLink(pkg) {
+    const payload = {
+        id: pkg.id,
+        senderId: pkg.senderId,
+        senderName: pkg.senderName,
+        recipientId: pkg.recipientId,
+        amount: pkg.amount,
+        createdAt: pkg.createdAt
+    };
 
+    return location.href.split("#")[0] +
+        "#package=" + encodeURIComponent(encodeObject(payload));
+}
+
+function showPackageCreated(pkg, link) {
     showModal(`
-        <div class="modal-title">Package created.</div>
+        <div class="modal-title">Transfer created.</div>
 
         <div class="modal-description">
-            Your transfer package is ready.
-            The amount has been reserved locally.
+            Your transfer package is ready to share.
+            The amount has been deducted from your local balance.
         </div>
 
-        <div class="panel">
-            <div class="card-label">TRANSFER AMOUNT</div>
-            <div class="balance" style="font-size:32px;color:var(--gold2)">
-                ${pkg.amount} ESM
+        <div class="balance-card" style="margin-top:0">
+            <div class="balance-label">TRANSFER AMOUNT</div>
+            <div class="balance-number">
+                ${formatAmount(pkg.amount)}
+                <span class="balance-unit">ESM</span>
             </div>
-            <div class="package-meta">
-                Recipient: ${escapeHTML(pkg.recipientId)}
+            <div class="balance-footer">
+                <div>
+                    <div class="wallet-id-label">RECIPIENT</div>
+                    <div class="wallet-id-number">${escapeHTML(pkg.recipientId)}</div>
+                </div>
+                <div class="card-brand">SONITA</div>
             </div>
         </div>
 
         <div class="modal-actions">
-            <button class="gold-button"
-            onclick="copyPackageLink('${encodeURIComponent(link)}')">
-                Copy Package Link
+            <button class="primary gold"
+                onclick="copyPackageLink(${JSON.stringify(link)})">
+                Copy transfer link
             </button>
 
-            <button class="secondary-button"
-            onclick="sharePackage('${encodeURIComponent(link)}')">
-                Share Package
+            <button class="secondary"
+                onclick="sharePackage(${JSON.stringify(link)})">
+                Share package
             </button>
 
-            <button class="secondary-button"
-            onclick="closeModal();navigate('packages')">
-                View Packages
+            <button class="secondary"
+                onclick="closeModal();navigate('packages')">
+                View packages
             </button>
         </div>
     `);
 }
 
-async function copyPackageLink(encodedLink) {
-
-    const link = decodeURIComponent(encodedLink);
-
+async function copyPackageLink(link) {
     try {
         await navigator.clipboard.writeText(link);
-        toast("Package link copied.");
-    } catch(e) {
-        prompt("Copy your package link:",link);
+        toast("Transfer link copied.");
+    } catch (e) {
+        prompt("Copy your transfer link:", link);
     }
 }
 
-async function sharePackage(encodedLink) {
-
-    const link = decodeURIComponent(encodedLink);
-
-    if(navigator.share) {
+async function sharePackage(link) {
+    if (navigator.share) {
         try {
             await navigator.share({
-                title:"Sonita Wallet Transfer",
-                text:"You have received an ESM transfer package.",
-                url:link
+                title: "Sonita Wallet Transfer",
+                text: "You have received an ESM transfer package.",
+                url: link
             });
-        } catch(e) {}
+        } catch (error) {}
     } else {
-        copyPackageLink(encodedLink);
+        copyPackageLink(link);
     }
 }
 
 /* =========================================
-   PACKAGE REDEMPTION
+   INCOMING PACKAGE
 ========================================= */
 
-function checkIncomingPackage() {
-
-    const hash = location.hash;
-
-    if(!hash.startsWith("#package=")) return;
+function readIncomingPackage() {
+    if (!location.hash.startsWith("#package=")) return null;
 
     try {
-
-        const encoded = hash.substring(9);
-
-        const data = JSON.parse(
-            decodeURIComponent(escape(atob(encoded)))
+        const encoded = decodeURIComponent(
+            location.hash.substring("#package=".length)
         );
 
-        history.replaceState(null,"",location.pathname+location.search);
+        const data = decodeObject(encoded);
 
-        if(!wallet) {
-            pendingIncoming = data;
-            return;
+        history.replaceState(
+            null,
+            "",
+            location.pathname + location.search
+        );
+
+        if (
+            !data.id ||
+            !data.senderId ||
+            !data.recipientId ||
+            !Number.isFinite(data.amount) ||
+            data.amount <= 0
+        ) {
+            throw new Error("Invalid package.");
         }
 
-        setTimeout(()=>showIncomingPackage(data),500);
+        return data;
 
-    } catch(e) {
-        console.error(e);
-        toast("Invalid package link.");
+    } catch (error) {
+        console.error(error);
+        toast("Invalid transfer package.");
+        return null;
     }
 }
 
-let pendingIncoming = null;
-
 function showIncomingPackage(pkg) {
+    if (!wallet) return;
 
-    if(!wallet) return;
+    activeIncoming = pkg;
 
-    if(pkg.recipientId !== wallet.id) {
+    if (pkg.recipientId !== wallet.id) {
         return showModal(`
-            <div class="modal-title">Wrong recipient.</div>
+            <div class="modal-title">This isn't your package.</div>
             <div class="modal-description">
-                This transfer package belongs to wallet
-                ${escapeHTML(pkg.recipientId)}.
-                Your wallet ID is ${wallet.id}.
+                This package is intended for wallet
+                <strong>${escapeHTML(pkg.recipientId)}</strong>.
+                Your wallet ID is ${escapeHTML(wallet.id)}.
             </div>
-            <button class="gold-button" onclick="closeModal()">Close</button>
+            <button class="primary" onclick="closeModal()">Close</button>
         `);
     }
 
-    if(wallet.redeemed.includes(pkg.id)) {
-        return toast("This package has already been used on this wallet.");
-    }
-
-    if(wallet.packages.some(p=>p.id===pkg.id && p.status==="Cancelled")) {
-        return toast("This package has been cancelled on this wallet.");
+    if (wallet.redeemed.includes(pkg.id)) {
+        return showModal(`
+            <div class="modal-title">Already received.</div>
+            <div class="modal-description">
+                This package has already been redeemed
+                on this wallet.
+            </div>
+            <button class="primary" onclick="closeModal()">Close</button>
+        `);
     }
 
     showModal(`
         <div class="modal-title">You've received ESM.</div>
 
         <div class="modal-description">
-            ${escapeHTML(pkg.senderName)} has created
-            a transfer package for your wallet.
+            ${escapeHTML(pkg.senderName || "A Sonita user")}
+            has created a transfer package for you.
         </div>
 
-        <div class="wallet-card" style="min-height:150px">
-            <div class="card-label">AMOUNT RECEIVED</div>
-            <div class="balance">${pkg.amount}
+        <div class="balance-card" style="margin-top:0">
+            <div class="balance-label">AMOUNT TO RECEIVE</div>
+            <div class="balance-number">
+                ${formatAmount(pkg.amount)}
                 <span class="balance-unit">ESM</span>
             </div>
-            <div class="card-bottom">
-                <div class="card-id">${escapeHTML(pkg.senderId)}</div>
-                <div style="font-size:11px">SONITA</div>
+            <div class="balance-footer">
+                <div>
+                    <div class="wallet-id-label">FROM WALLET</div>
+                    <div class="wallet-id-number">${escapeHTML(pkg.senderId)}</div>
+                </div>
+                <div class="card-brand">SONITA</div>
             </div>
         </div>
 
         <div class="modal-actions">
-            <button class="gold-button"
-            onclick="acceptPackage(${JSON.stringify(pkg.id)})">
+            <button class="primary gold" onclick="acceptPackage()">
                 Accept ESM
             </button>
 
-            <button class="secondary-button" onclick="closeModal()">
-                Not Now
+            <button class="secondary" onclick="closeModal()">
+                Not now
             </button>
         </div>
     `);
 }
 
-async function acceptPackage(id) {
+async function acceptPackage() {
+    const pkg = activeIncoming;
+
+    if (!pkg || !wallet) return;
+
+    if (pkg.recipientId !== wallet.id) {
+        return toast("This package belongs to another wallet.");
+    }
+
+    if (wallet.redeemed.includes(pkg.id)) {
+        return toast("This package has already been redeemed.");
+    }
 
     const success = await authenticate();
 
-    if(!success) return;
+    if (!success) return;
 
-    const hash = location.hash;
-
-    // Find package data from the modal's current incoming package.
-    const pkg = activeIncoming;
-
-    if(!pkg || pkg.id !== id) return;
-
-    if(pkg.recipientId !== wallet.id) return;
-
-    if(wallet.redeemed.includes(id)) {
-        return toast("Package already redeemed.");
+    // Recheck after authentication.
+    if (wallet.redeemed.includes(pkg.id)) {
+        return toast("This package has already been redeemed.");
     }
 
     wallet.balance += pkg.amount;
-
-    wallet.redeemed.push(id);
+    wallet.redeemed.push(pkg.id);
 
     wallet.transactions.push({
-        type:"credit",
-        amount:pkg.amount,
-        description:"Received from "+pkg.senderName,
-        date:Date.now()
+        type: "credit",
+        amount: pkg.amount,
+        description: "Received from " + (pkg.senderName || "Sonita user"),
+        date: Date.now()
     });
 
     saveWallet();
 
-    closeModal();
-    renderSend();
+    activeIncoming = null;
 
-    toast("ESM received successfully.");
+    closeModal();
+    navigate("send");
+
+    toast("ESM added to your wallet.");
 }
 
-let activeIncoming = null;
-
-const originalShowIncoming = showIncomingPackage;
-
-showIncomingPackage = function(pkg) {
-    activeIncoming = pkg;
-    originalShowIncoming(pkg);
-};
-
 /* =========================================
-   RECEIVE
+   RECEIVE PAGE
 ========================================= */
 
 function renderReceive() {
+    $("main-content").innerHTML = `
+        <div class="eyebrow">YOUR WALLET DETAILS</div>
+        <div class="page-title">Receive ESM.</div>
 
-    document.getElementById("main-content").innerHTML = `
-        <div class="greeting">SONITA WALLET</div>
-        <div class="username">Receive ESM.</div>
+        <div class="page-description">
+            Share your wallet ID or scan a transfer package.
+        </div>
 
-        <div class="panel" style="margin-top:25px">
+        <div class="panel" style="margin-top:24px">
             <div class="panel-title">Your wallet ID</div>
 
-            <div style="font-family:'Playfair Display';
-            font-size:40px;color:var(--gold2);margin:15px 0">
-                ${wallet.id}
+            <div style="
+                font-size:42px;
+                font-weight:650;
+                letter-spacing:-1.5px;
+                color:var(--gold-dark);
+                margin:18px 0 20px;
+            ">
+                ${escapeHTML(wallet.id)}
             </div>
 
-            <button class="secondary-button"
-            onclick="copyText('${wallet.id}')">
-                Copy Wallet ID
+            <button class="primary gold" onclick="copyText(${JSON.stringify(wallet.id)})">
+                Copy wallet ID
             </button>
         </div>
 
         <div class="panel">
             <div class="panel-title">Scan a transfer package</div>
+
             <div class="panel-description">
-                Scan a Sonita transfer QR code to receive
-                an ESM package.
+                Scan a Sonita package QR code to inspect
+                and accept a transfer.
             </div>
 
             <div style="margin-top:20px">
-                <button class="gold-button" onclick="startScanner()">
-                    Open QR Scanner
+                <button class="primary" onclick="startScanner()">
+                    Open QR scanner
                 </button>
             </div>
 
-            <div id="reader" style="margin-top:20px"></div>
+            <div id="reader"></div>
         </div>
 
         <div class="panel">
-            <div class="panel-title">Already have a package link?</div>
+            <div class="panel-title">Open a transfer link</div>
             <div class="panel-description">
-                Open the shared link in your browser to
-                inspect and accept the transfer.
+                You can also open a package link shared
+                with you by another Sonita user.
             </div>
         </div>
     `;
 }
 
 async function startScanner() {
+    if (!window.Html5Qrcode) {
+        return toast("QR scanner library could not load.");
+    }
 
-    const reader = document.getElementById("reader");
+    const reader = $("reader");
 
-    if(!reader) return;
+    if (!reader) return;
 
     try {
-
         qrScanner = new Html5Qrcode("reader");
 
         await qrScanner.start(
-            {facingMode:"environment"},
+            { facingMode: "environment" },
             {
-                fps:10,
-                qrbox:{width:230,height:230}
+                fps: 10,
+                qrbox: { width: 230, height: 230 }
             },
-            async text=>{
-
-                await qrScanner.stop();
-                qrScanner = null;
-
+            async text => {
                 try {
-
                     const url = new URL(text);
 
-                    if(!url.hash.startsWith("#package=")) {
-                        return toast("Not a Sonita package QR.");
+                    if (!url.hash.startsWith("#package=")) {
+                        toast("This is not a Sonita package QR.");
+                        return;
                     }
 
+                    await stopScanner();
                     location.href = text;
 
-                } catch(e) {
+                } catch (error) {
                     toast("Invalid QR code.");
                 }
-
             },
-            ()=>{}
+            () => {}
         );
 
-    } catch(e) {
-        toast("Unable to access camera.");
+    } catch (error) {
+        console.error(error);
+        toast("Camera unavailable. Check camera permission.");
     }
 }
 
-function copyText(text) {
+async function stopScanner() {
+    if (!qrScanner) return;
 
+    try {
+        await qrScanner.stop();
+        await qrScanner.clear();
+    } catch (error) {}
+
+    qrScanner = null;
+}
+
+function copyText(text) {
     navigator.clipboard.writeText(text)
-    .then(()=>toast("Copied to clipboard."))
-    .catch(()=>prompt("Copy:",text));
+        .then(() => toast("Copied."))
+        .catch(() => prompt("Copy this:", text));
 }
 
 /* =========================================
-   PACKAGES
+   PACKAGES PAGE
 ========================================= */
 
 function renderPackages() {
+    const packages = wallet.packages;
 
-    const list = wallet.packages;
+    $("main-content").innerHTML = `
+        <div class="eyebrow">TRANSFER MANAGEMENT</div>
+        <div class="page-title">Packages.</div>
 
-    document.getElementById("main-content").innerHTML = `
-        <div class="greeting">YOUR TRANSFERS</div>
-        <div class="username">Packages.</div>
-
-        <div class="panel" style="margin-top:25px">
+        <div class="panel" style="margin-top:24px">
             <div class="panel-title">Package storage</div>
             <div class="panel-description">
-                Your 15 most recently created transfer packages
-                are stored locally.
+                Your latest 15 locally created transfer packages.
             </div>
-            <div style="font-size:22px;color:var(--gold2);
-            font-weight:800;margin-top:15px">
-                ${list.length} / 15
+
+            <div style="font-size:27px;font-weight:650;margin-top:14px">
+                ${packages.length}
+                <span style="font-size:13px;color:var(--muted)">/ 15 packages</span>
             </div>
         </div>
 
-        <div class="section-heading">Recent packages</div>
+        <div class="section-heading">Your transfers</div>
 
-        ${list.length ? list.map(p=>`
-            <div class="package-card">
-                <div class="package-header">
-                    <div>
-                        <div class="package-amount">${p.amount} ESM</div>
-                        <div class="package-meta">
-                            To wallet ${escapeHTML(p.recipientId)}
+        ${
+            packages.length
+            ? packages.map(pkg => `
+                <div class="package-card">
+                    <div class="package-header">
+                        <div>
+                            <div class="package-amount">
+                                ${formatAmount(pkg.amount)} ESM
+                            </div>
+
+                            <div class="package-meta">
+                                To wallet ${escapeHTML(pkg.recipientId)}
+                            </div>
+                        </div>
+
+                        <div class="badge ${
+                            pkg.status === "Cancelled" ? "cancelled" : ""
+                        }">
+                            ${escapeHTML(pkg.status)}
                         </div>
                     </div>
 
-                    <div class="badge">${escapeHTML(p.status)}</div>
-                </div>
+                    <div class="package-meta">
+                        ${formatDate(pkg.createdAt)}
+                    </div>
 
-                <div class="package-meta">
-                    ${new Date(p.createdAt).toLocaleString()}
-                </div>
+                    <div style="display:flex;gap:9px;margin-top:15px;flex-wrap:wrap">
+                        <button class="setting-button gold-text"
+                            onclick="showStoredPackage(${JSON.stringify(pkg.id)})">
+                            View details
+                        </button>
 
-                <div style="display:flex;gap:9px;margin-top:15px">
-                    <button class="setting-button"
-                    onclick="showStoredPackage('${p.id}')">
-                        View package
-                    </button>
-
-                    ${p.status==="Pending" ? `
-                    <button class="setting-button danger"
-                    onclick="cancelPackage('${p.id}')">
-                        Cancel
-                    </button>`:""}
+                        ${
+                            pkg.status === "Pending"
+                            ? `<button class="setting-button"
+                                onclick="cancelPackage(${JSON.stringify(pkg.id)})">
+                                Cancel transfer
+                            </button>`
+                            : ""
+                        }
+                    </div>
                 </div>
-            </div>
-        `).join("") : `
-            <div class="empty">
-                No packages created yet.<br>
-                Your transfers will appear here.
-            </div>
-        `}
+            `).join("")
+            : `<div class="empty">
+                No transfer packages yet.<br>
+                Packages you create will appear here.
+            </div>`
+        }
     `;
 }
 
 function showStoredPackage(id) {
+    const pkg = wallet.packages.find(item => item.id === id);
 
-    const p = wallet.packages.find(x=>x.id===id);
+    if (!pkg) return;
 
-    if(!p) return;
-
-    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify({
-        id:p.id,
-        senderId:p.senderId,
-        senderName:p.senderName,
-        recipientId:p.recipientId,
-        amount:p.amount
-    }))));
-
-    const link = location.href.split("#")[0]+"#package="+encoded;
+    const link = createPackageLink(pkg);
 
     showModal(`
-        <div class="modal-title">Transfer package</div>
-
+        <div class="modal-title">Transfer details.</div>
         <div class="modal-description">
-            Package details and status.
+            Review your package information.
         </div>
 
         <div class="panel">
-            <div class="package-amount">${p.amount} ESM</div>
-            <div class="package-meta">Recipient: ${p.recipientId}</div>
-            <div class="package-meta">Status: ${p.status}</div>
+            <div class="package-amount">
+                ${formatAmount(pkg.amount)} ESM
+            </div>
+            <div class="package-meta">
+                Recipient: ${escapeHTML(pkg.recipientId)}
+            </div>
+            <div class="package-meta">
+                Status: ${escapeHTML(pkg.status)}
+            </div>
+            <div class="package-meta">
+                Created: ${formatDate(pkg.createdAt)}
+            </div>
         </div>
 
         <div class="modal-actions">
-            ${p.status==="Pending" ? `
-            <button class="gold-button"
-            onclick="copyPackageLink('${encodeURIComponent(link)}')">
-                Copy Package Link
-            </button>`:""}
+            ${
+                pkg.status === "Pending"
+                ? `<button class="primary gold"
+                    onclick="copyPackageLink(${JSON.stringify(link)})">
+                    Copy transfer link
+                </button>`
+                : ""
+            }
 
-            <button class="secondary-button"
-            onclick="closeModal()">
-                Close
-            </button>
+            <button class="secondary" onclick="closeModal()">Close</button>
         </div>
     `);
 }
 
 async function cancelPackage(id) {
+    const pkg = wallet.packages.find(item => item.id === id);
 
-    const p = wallet.packages.find(x=>x.id===id);
-
-    if(!p || p.status!=="Pending") return;
+    if (!pkg || pkg.status !== "Pending") return;
 
     const success = await authenticate();
 
-    if(!success) return;
+    if (!success) return;
 
-    p.status = "Cancelled";
-
-    wallet.balance += p.amount;
+    pkg.status = "Cancelled";
+    wallet.balance += pkg.amount;
 
     wallet.transactions.push({
-        type:"credit",
-        amount:p.amount,
-        description:"Cancelled transfer refund",
-        date:Date.now()
+        type: "credit",
+        amount: pkg.amount,
+        description: "Transfer cancellation refund",
+        date: Date.now()
     });
 
     saveWallet();
 
     renderPackages();
-    toast("Package cancelled. ESM refunded.");
+    toast("Transfer cancelled. Balance refunded.");
 }
 
 /* =========================================
-   SETTINGS
+   SETTINGS PAGE
 ========================================= */
 
 function renderSettings() {
+    $("main-content").innerHTML = `
+        <div class="eyebrow">YOUR PREFERENCES</div>
+        <div class="page-title">Settings.</div>
 
-    document.getElementById("main-content").innerHTML = `
-        <div class="greeting">PERSONALISE YOUR WALLET</div>
-        <div class="username">Settings.</div>
-
-        <div class="panel" style="margin-top:25px">
-
+        <div class="panel" style="margin-top:24px">
             <div class="setting-row">
                 <div>
                     <div class="setting-name">Wallet identity</div>
                     <div class="setting-description">
-                        ${escapeHTML(wallet.name)} · ${wallet.id}
+                        ${escapeHTML(wallet.name)} · ${escapeHTML(wallet.id)}
                     </div>
                 </div>
             </div>
 
             <div class="setting-row">
                 <div>
-                    <div class="setting-name">Change display name</div>
+                    <div class="setting-name">Display name</div>
                     <div class="setting-description">
-                        Update your wallet name.
+                        Change the name shown on your transfers.
                     </div>
                 </div>
-                <button class="setting-button"
-                onclick="changeName()">Change</button>
+                <button class="setting-button gold-text" onclick="changeName()">
+                    Change
+                </button>
             </div>
 
             <div class="setting-row">
                 <div>
-                    <div class="setting-name">Add another passkey</div>
+                    <div class="setting-name">Additional passkey</div>
                     <div class="setting-description">
-                        Register an additional authenticator.
+                        Register another passkey for this wallet.
                     </div>
                 </div>
-                <button class="setting-button"
-                onclick="addPasskey()">Add</button>
+                <button class="setting-button gold-text" onclick="beginAddPasskey()">
+                    Add
+                </button>
             </div>
 
             <div class="setting-row">
                 <div>
                     <div class="setting-name">Export wallet</div>
                     <div class="setting-description">
-                        Save a local wallet backup.
+                        Create a local JSON backup.
                     </div>
                 </div>
-                <button class="setting-button"
-                onclick="exportWallet()">Export</button>
+                <button class="setting-button" onclick="exportWallet()">
+                    Export
+                </button>
             </div>
 
             <div class="setting-row">
                 <div>
                     <div class="setting-name">Import wallet</div>
                     <div class="setting-description">
-                        Restore a previously exported wallet.
+                        Restore a previous JSON backup.
                     </div>
                 </div>
-                <button class="setting-button"
-                onclick="document.getElementById('import-file').click()">
+
+                <button class="setting-button" onclick="$('import-file').click()">
                     Import
                 </button>
-                <input id="import-file" type="file"
-                accept=".json,application/json" class="hidden"
-                onchange="importWallet(event)">
+
+                <input id="import-file"
+                    type="file"
+                    accept=".json,application/json"
+                    class="hidden"
+                    onchange="importWallet(event)">
             </div>
 
             <div class="setting-row">
@@ -1733,51 +2099,53 @@ function renderSettings() {
                         Permanently remove local wallet data.
                     </div>
                 </div>
-                <button class="setting-button danger"
-                onclick="deleteWallet()">Delete</button>
+                <button class="danger-button" onclick="deleteWallet()">
+                    Delete
+                </button>
             </div>
-
         </div>
 
         <div class="panel">
             <div class="panel-title">About Sonita</div>
             <div class="panel-description">
-                Sonita Wallet · ESM Currency<br>
-                Local wallet prototype<br><br>
+                Sonita Wallet · Version 2<br>
+                Local ESM wallet prototype<br><br>
                 Your wallet data is stored in this browser.
             </div>
         </div>
 
-        <div style="text-align:center;color:var(--muted);
-        font-size:10px;padding:15px">
-            SONITA WALLET · PRIVATE BY DESIGN
+        <div style="text-align:center;color:var(--muted);font-size:10px;padding:18px">
+            SONITA WALLET
         </div>
     `;
 }
 
 /* =========================================
-   SETTINGS ACTIONS
+   CHANGE NAME
 ========================================= */
 
 async function changeName() {
-
     const success = await authenticate();
 
-    if(!success) return;
+    if (!success) return;
 
     showModal(`
         <div class="modal-title">Change your name.</div>
+        <div class="modal-description">
+            Enter your new display name.
+        </div>
 
-        <label class="field-label">NEW NAME</label>
+        <label class="label">NEW DISPLAY NAME</label>
 
-        <input class="input" id="new-name"
-        value="${escapeHTML(wallet.name)}" maxlength="35">
+        <input id="new-name" class="input"
+            value="${escapeHTML(wallet.name)}"
+            maxlength="35">
 
         <div class="modal-actions">
-            <button class="gold-button" onclick="saveName()">
-                Save Changes
+            <button class="primary gold" onclick="saveName()">
+                Save changes
             </button>
-            <button class="secondary-button" onclick="closeModal()">
+            <button class="secondary" onclick="closeModal()">
                 Cancel
             </button>
         </div>
@@ -1785,10 +2153,11 @@ async function changeName() {
 }
 
 function saveName() {
+    const name = $("new-name").value.trim();
 
-    const name = document.getElementById("new-name").value.trim();
-
-    if(name.length<2) return toast("Enter a valid name.");
+    if (name.length < 2) {
+        return toast("Enter a valid name.");
+    }
 
     wallet.name = name;
 
@@ -1796,238 +2165,306 @@ function saveName() {
     closeModal();
     renderSettings();
 
-    toast("Name updated.");
+    toast("Display name updated.");
 }
 
-async function addPasskey() {
+/* =========================================
+   ADDITIONAL PASSKEY
+========================================= */
 
+async function beginAddPasskey() {
     const success = await authenticate();
 
-    if(!success) return;
+    if (!success) return;
+
+    // Important for iOS standalone web apps:
+    // use a fresh button tap to initiate WebAuthn creation.
+    showModal(`
+        <div class="modal-title">Add another passkey.</div>
+
+        <div class="modal-description">
+            First, confirm that you want to register
+            another passkey. The next button starts
+            your device's passkey registration.
+        </div>
+
+        <div class="modal-actions">
+            <button class="primary gold" onclick="createAdditionalPasskey()">
+                Continue to passkey setup
+            </button>
+
+            <button class="secondary" onclick="closeModal()">
+                Cancel
+            </button>
+        </div>
+    `);
+}
+
+async function createAdditionalPasskey() {
+    if (!checkPasskeySupport()) return;
 
     try {
-
         const credential = await navigator.credentials.create({
-            publicKey:{
-                challenge:randomChallenge(),
-                rp:{
-                    name:"Sonita Wallet",
-                    id:location.hostname
+            publicKey: {
+                challenge: randomChallenge(),
+
+                rp: {
+                    name: "Sonita Wallet",
+                    id: location.hostname
                 },
-                user:{
-                    id:crypto.getRandomValues(new Uint8Array(16)),
-                    name:"sonita-user",
-                    displayName:wallet.name
+
+                user: {
+                    id: crypto.getRandomValues(new Uint8Array(16)),
+                    name: "sonita-user",
+                    displayName: wallet.name
                 },
-                pubKeyCredParams:[
-                    {type:"public-key",alg:-7},
-                    {type:"public-key",alg:-257}
+
+                pubKeyCredParams: [
+                    { type: "public-key", alg: -7 },
+                    { type: "public-key", alg: -257 }
                 ],
-                authenticatorSelection:{
-                    authenticatorAttachment:"platform",
-                    residentKey:"preferred",
-                    userVerification:"required"
-                }
+
+                authenticatorSelection: {
+                    authenticatorAttachment: "platform",
+                    residentKey: "preferred",
+                    userVerification: "required"
+                },
+
+                timeout: 60000,
+                attestation: "none"
             }
         });
 
-        if(credential) {
-
-            wallet.credential = {
-                id:bufferToBase64(credential.rawId)
-            };
-
-            saveWallet();
-
-            toast("Passkey updated.");
-
+        if (!credential) {
+            throw new Error("No credential returned.");
         }
 
-    } catch(e) {
-        toast("Unable to register passkey.");
+        const newCredential = {
+            id: bufferToBase64(credential.rawId)
+        };
+
+        wallet.credentials = wallet.credentials || [wallet.credential];
+
+        if (!wallet.credentials.some(item => item.id === newCredential.id)) {
+            wallet.credentials.push(newCredential);
+        }
+
+        wallet.credential = wallet.credentials[0];
+
+        saveWallet();
+        closeModal();
+
+        toast("Additional passkey registered.");
+
+    } catch (error) {
+        console.error("Additional passkey:", error);
+
+        toast(
+            error.name === "NotAllowedError"
+                ? "Passkey setup was cancelled."
+                : "Passkey setup failed: " + error.name
+        );
     }
 }
 
-async function exportWallet() {
+/* =========================================
+   EXPORT
+========================================= */
 
+async function exportWallet() {
     const success = await authenticate();
 
-    if(!success) return;
+    if (!success) return;
 
     const blob = new Blob(
-        [JSON.stringify(wallet,null,2)],
-        {type:"application/json"}
+        [JSON.stringify(wallet, null, 2)],
+        { type: "application/json" }
     );
 
     const url = URL.createObjectURL(blob);
 
-    const a = document.createElement("a");
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "sonita-wallet-backup.json";
 
-    a.href=url;
-    a.download="sonita-wallet-backup.json";
-    a.click();
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 
     toast("Wallet backup exported.");
 }
 
+/* =========================================
+   IMPORT
+========================================= */
+
 async function importWallet(event) {
+    const file = event.target.files?.[0];
 
-    const file = event.target.files[0];
-
-    if(!file) return;
+    if (!file) return;
 
     try {
-
         const imported = JSON.parse(await file.text());
 
-        if(!imported.id || !imported.credential ||
-           !Array.isArray(imported.packages) ||
-           !Array.isArray(imported.transactions) ||
-           !Array.isArray(imported.redeemed) ||
-           !Number.isFinite(imported.balance) ||
-           imported.balance < 0 ||
-           imported.balance > 1e12) {
-            throw new Error("Invalid wallet backup");
+        if (
+            !imported.id ||
+            !imported.name ||
+            !imported.credential ||
+            !Number.isFinite(imported.balance) ||
+            imported.balance < 0 ||
+            !Array.isArray(imported.packages) ||
+            !Array.isArray(imported.transactions) ||
+            !Array.isArray(imported.redeemed)
+        ) {
+            throw new Error("Invalid wallet backup.");
         }
+
+        imported.credentials = Array.isArray(imported.credentials)
+            ? imported.credentials
+            : [imported.credential];
 
         showModal(`
             <div class="modal-title">Restore wallet?</div>
             <div class="modal-description">
-                This will replace the currently stored wallet
+                This will replace your current local wallet
                 with the selected backup.
             </div>
+
             <div class="modal-actions">
-                <button class="gold-button"
-                id="confirm-import">Confirm Restore</button>
-                <button class="secondary-button"
-                onclick="closeModal()">Cancel</button>
+                <button class="primary gold" id="confirm-import">
+                    Confirm restore
+                </button>
+
+                <button class="secondary" onclick="closeModal()">
+                    Cancel
+                </button>
             </div>
         `);
 
-        document.getElementById("confirm-import").onclick = async()=>{
-
+        $("confirm-import").onclick = async () => {
             const success = await authenticate();
 
-            if(!success) return;
+            if (!success) return;
 
             wallet = imported;
 
             saveWallet();
-
             closeModal();
             showDashboard();
 
             toast("Wallet restored.");
         };
 
-    } catch(e) {
+    } catch (error) {
+        console.error(error);
         toast("Invalid wallet backup.");
     }
 
-    event.target.value="";
+    event.target.value = "";
 }
 
-async function deleteWallet() {
+/* =========================================
+   DELETE WALLET
+========================================= */
 
+async function deleteWallet() {
     const success = await authenticate();
 
-    if(!success) return;
+    if (!success) return;
 
     showModal(`
         <div class="modal-title">Delete your wallet?</div>
 
         <div class="modal-description">
-            This permanently deletes your local Sonita
-            wallet, including its balance, transaction history
-            and saved packages.
-            Make sure you have a backup.
+            This permanently removes your locally stored wallet,
+            balance, transaction history and transfer packages.
+            Export a backup first if you need one.
         </div>
 
         <div class="modal-actions">
-            <button class="gold-button"
-            style="background:var(--red)"
-            onclick="confirmDelete()">
-                Permanently Delete
+            <button class="primary"
+                style="background:var(--red)"
+                onclick="confirmDelete()">
+                Permanently delete
             </button>
 
-            <button class="secondary-button"
-            onclick="closeModal()">
-                Keep My Wallet
+            <button class="secondary" onclick="closeModal()">
+                Keep my wallet
             </button>
         </div>
     `);
 }
 
 async function confirmDelete() {
-
     const success = await authenticate();
 
-    if(!success) return;
+    if (!success) return;
 
     localStorage.removeItem(STORAGE_KEY);
 
-    wallet=null;
+    wallet = null;
+    activeIncoming = null;
 
     closeModal();
+    showView("intro");
 
-    document.getElementById("application").classList.add("hidden");
-    document.getElementById("auth").classList.add("hidden");
-    document.getElementById("intro").classList.remove("hidden");
-
-    toast("Local wallet deleted.");
+    toast("Wallet deleted.");
 }
 
 /* =========================================
-   MODAL HELPERS
+   MODALS
 ========================================= */
 
 function showModal(content) {
-
-    document.getElementById("modal-content").innerHTML =
-        content + (content.includes("onclick=\"closeModal()\"") ? "" : `
-            <button class="text-button" style="width:100%"
-            onclick="closeModal()">Close</button>
-        `);
-
-    document.getElementById("modal-overlay").classList.remove("hidden");
+    $("modal-content").innerHTML = content;
+    $("modal-overlay").classList.remove("hidden");
 }
 
 function closeModal() {
-    document.getElementById("modal-overlay").classList.add("hidden");
-}
-
-function toast(message) {
-
-    const old = document.querySelector(".toast");
-
-    if(old) old.remove();
-
-    const el=document.createElement("div");
-
-    el.className="toast";
-    el.textContent=message;
-
-    document.body.appendChild(el);
-
-    setTimeout(()=>el.remove(),2600);
+    $("modal-overlay").classList.add("hidden");
+    activeIncoming = null;
 }
 
 /* =========================================
-   INITIALISATION
+   STARTUP
 ========================================= */
 
-checkIncomingPackage();
+const startupPackage = readIncomingPackage();
 
-if(wallet) {
-    // Require passkey authentication on every fresh session.
-    document.getElementById("intro").classList.remove("hidden");
-} else {
-    document.getElementById("intro").classList.remove("hidden");
+showView("intro");
+
+if (startupPackage) {
+    if (wallet) {
+        setTimeout(() => showIncomingPackage(startupPackage), 400);
+    } else {
+        // Save the incoming package until registration/login.
+        sessionStorage.setItem(
+            "sonita_pending_package",
+            JSON.stringify(startupPackage)
+        );
+    }
 }
 
-</script>
+// Process a package after the user logs in or registers.
+const originalShowDashboard = showDashboard;
 
+showDashboard = function() {
+    originalShowDashboard();
+
+    const pending = sessionStorage.getItem("sonita_pending_package");
+
+    if (pending) {
+        sessionStorage.removeItem("sonita_pending_package");
+
+        try {
+            const pkg = JSON.parse(pending);
+            setTimeout(() => showIncomingPackage(pkg), 500);
+        } catch (error) {}
+    }
+};
+
+</script>
 </body>
 </html>

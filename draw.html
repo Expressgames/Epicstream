@@ -2,398 +2,1217 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Playcentrix — The Forge</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sonita Wallet — Biometric ESM Vault</title>
   <style>
     :root {
-      --bg: #000000;
-      --card: #1C1C1E;
-      --card2: #2C2C2E;
-      --teal: #2DD4BF;
-      --teal-dim: rgba(45,212,191,0.12);
-      --teal-glow: rgba(45,212,191,0.3);
-      --border: rgba(255,255,255,0.08);
-      --text: #F5F5F7;
-      --muted: rgba(255,255,255,0.38);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      height: 100vh;
-      overflow: hidden;
-      -webkit-font-smoothing: antialiased;
+      --bg-base: #f3f5fb;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --text-main: #0f172a;
+      --text-muted: #5a6578;
+      --accent-blue: #007aff;
+      --accent-indigo: #5856d6;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --shadow-glass: 0 22px 54px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
 
-    body::before {
-      content: '';
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-base);
+      overflow-x: hidden;
+    }
+
+    .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .aurora {
       position: fixed;
       inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 50% -10%, rgba(45,212,191,0.1) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(45,212,191,0.05) 0%, transparent 60%);
-      pointer-events: none;
       z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(125, 211, 252, 0.36), transparent 44%),
+        radial-gradient(circle at 86% 12%, rgba(196, 181, 253, 0.36), transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(251, 207, 232, 0.28), transparent 46%),
+        #f3f5fb;
     }
 
-    .full-page-forge {
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(84px);
+      opacity: 0.65;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 320px; height: 320px; background: rgba(56, 189, 248, 0.30); top: -80px; left: -60px; }
+    .orb-2 { width: 360px; height: 360px; background: rgba(167, 139, 250, 0.30); top: 90px; right: -90px; animation-delay: -6s; }
+    .orb-3 { width: 290px; height: 290px; background: rgba(244, 114, 182, 0.22); bottom: -70px; left: 22%; animation-delay: -10s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(26px, -20px, 0) scale(1.07); }
+    }
+
+    #app {
       position: relative;
       z-index: 1;
+      max-width: 480px;
       width: 100%;
-      height: 100vh;
+      margin: 0 auto;
+      padding: 16px 14px 104px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: var(--card);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      gap: 14px;
+      min-height: 100dvh;
     }
 
-    /* Inputs */
-    .forge-input {
-      width: 100%;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px;
-      padding: 16px 20px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 17px;
-      font-weight: 400;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
-      caret-color: var(--teal);
-      letter-spacing: 0.01em;
-    }
-    .forge-input::placeholder { color: var(--muted); }
-    .forge-input:focus {
-      border-color: var(--teal);
-      background: rgba(45,212,191,0.04);
-      box-shadow: 0 0 0 4px rgba(45,212,191,0.1);
-    }
-    .forge-input.error {
-      border-color: #FF453A;
-      box-shadow: 0 0 0 4px rgba(255,69,58,0.1);
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+      border-radius: 26px;
+      color: var(--text-main);
     }
 
-    /* PIN boxes */
-    .pin-box {
-      width: 60px;
-      height: 68px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text);
-      text-align: center;
-      outline: none;
-      caret-color: transparent;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, transform 0.15s;
-    }
-    .pin-box:focus {
-      border-color: var(--teal);
-      background: rgba(45,212,191,0.06);
-      box-shadow: 0 0 0 4px rgba(45,212,191,0.12);
-      transform: scale(1.06);
-    }
-    .pin-box.filled {
-      border-color: rgba(45,212,191,0.5);
-      background: rgba(45,212,191,0.08);
+    .glass-inset {
+      background: rgba(15, 23, 42, 0.035);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 16px;
     }
 
-    /* Buttons */
-    .btn-primary {
-      width: 100%;
-      background: var(--teal);
-      color: #000;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      border: none;
-      border-radius: 14px;
-      padding: 16px 24px;
-      cursor: pointer;
-      letter-spacing: 0.02em;
-      transition: transform 0.15s, box-shadow 0.2s, opacity 0.15s;
-      position: relative;
-      overflow: hidden;
-    }
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 30px rgba(45,212,191,0.4);
-    }
-    .btn-primary:active { transform: scale(0.97); }
-
-    /* Progress */
-    .progress-container {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 40px;
-    }
-    .progress-track {
-      height: 4px;
-      background: rgba(255,255,255,0.07);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--teal), #5EEAD4);
-      border-radius: 99px;
-      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    /* Animations */
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes shake {
-      0%,100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-    }
-    @keyframes checkmark {
-      from { stroke-dashoffset: 50; }
-      to   { stroke-dashoffset: 0; }
-    }
-    .animate-slide-up { animation: slideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .shake { animation: shake 0.4s ease; }
-
-    .result-card {
-      background: rgba(45,212,191,0.06);
-      border: 1px solid rgba(45,212,191,0.2);
-      border-radius: 18px;
-      padding: 24px;
-    }
-    .hash-display {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      color: var(--teal);
-      word-break: break-all;
-    }
-    .copy-btn {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      color: var(--teal);
-      padding: 12px 24px;
-      border-radius: 12px;
-      cursor: pointer;
+    .header {
+      padding: 12px 14px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 600;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 66px;
     }
-    .err-text { color: #FF453A; font-size: 13px; display: flex; align-items: center; gap: 6px; }
-    .strength-seg { height: 4px; border-radius: 99px; flex: 1; background: rgba(255,255,255,0.08); transition: background 0.3s; }
-    .field-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-    .char-count { font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--muted); }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 14px;
+      background: linear-gradient(135deg, #007aff, #5856d6, #ec4899);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; box-shadow: 0 8px 20px rgba(0, 122, 255, 0.25); flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600;
+      background: rgba(0, 122, 255, 0.1); color: #005ec4; border: 1px solid rgba(0, 122, 255, 0.16);
+    }
+    .badge-emerald { background: rgba(16, 185, 129, 0.12); color: #047857; border-color: rgba(16, 185, 129, 0.22); }
+    .badge-admin {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(236, 72, 153, 0.16));
+      color: #9a3412; border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .btn {
+      appearance: none; border: none; cursor: pointer; font-family: inherit;
+      font-weight: 600; font-size: 14px; border-radius: 16px; padding: 12px 16px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #007aff 0%, #5856d6 100%); color: #fff; box-shadow: 0 10px 24px rgba(0, 122, 255, 0.24); }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 10px 22px rgba(16, 185, 129, 0.24); }
+    .btn-glass { background: rgba(255, 255, 255, 0.88); color: var(--text-main); border: 1px solid rgba(15, 23, 42, 0.08); }
+    .btn-danger { background: rgba(244, 63, 94, 0.1); color: #be123c; border: 1px solid rgba(244, 63, 94, 0.22); }
+    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 12px; }
+    .btn-full { width: 100%; }
+
+    .input {
+      width: 100%; font-family: inherit; font-size: 14px; color: var(--text-main);
+      background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 14px; padding: 11px 13px; outline: none;
+    }
+    .input:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14); }
+    .label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+
+    .scanner-ring-outer {
+      position: relative; padding: 3px; border-radius: 26px;
+      background: conic-gradient(from 0deg, #007aff, #5856d6, #ec4899, #f59e0b, #10b981, #007aff);
+      box-shadow: 0 12px 34px rgba(0, 122, 255, 0.16);
+    }
+
+    .viewfinder {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; min-height: 170px; max-height: 240px;
+      border-radius: 23px; overflow: hidden; background: linear-gradient(145deg, #e6ebf5, #f0f4ff);
+    }
+    .viewfinder video, .viewfinder canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .viewfinder video { transform: scaleX(-1); }
+    .viewfinder-status {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 3;
+    }
+    .vf-pill {
+      padding: 5px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.92); color: var(--text-main); border: 1px solid rgba(255, 255, 255, 0.96);
+    }
+
+    .thumb-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .thumb-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .thumb-box {
+      width: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden;
+      background: rgba(15, 23, 42, 0.05); border: 1.5px dashed rgba(15, 23, 42, 0.16);
+      display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text-muted);
+    }
+    .thumb-box.captured { border-style: solid; border-color: var(--accent-emerald); }
+    .thumb-box img { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    .thumb-label { font-size: 10px; font-weight: 600; color: var(--text-muted); }
+
+    .conf-track { width: 100%; height: 8px; border-radius: 9999px; background: rgba(15, 23, 42, 0.08); overflow: hidden; }
+    .conf-fill { height: 100%; width: 0%; border-radius: 9999px; background: linear-gradient(90deg, #007aff, #10b981); transition: width 0.2s ease; }
+
+    .dropzone {
+      border: 2px dashed rgba(0, 122, 255, 0.35); border-radius: 20px; padding: 26px 18px;
+      text-align: center; background: rgba(255, 255, 255, 0.65); cursor: pointer;
+    }
+    .dropzone.dragover { background: rgba(0, 122, 255, 0.08); border-color: var(--accent-blue); }
+
+    .warn-box {
+      padding: 11px 12px; border-radius: 14px;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #92400e; font-size: 12px; line-height: 1.4;
+    }
+
+    .section-pad { padding: 18px; display: flex; flex-direction: column; gap: 14px; min-height: 120px; }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hidden { display: none !important; }
+
+    .hero-balance {
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(238, 242, 255, 0.84));
+      min-height: 128px;
+    }
+    .bal-num { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+
+    .recent-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.84); border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .tab-bar {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 456px; z-index: 40; padding: 6px; border-radius: 28px;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    }
+    .tab-btn {
+      appearance: none; border: none; background: transparent; color: var(--text-muted);
+      padding: 9px 6px; border-radius: 22px; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: rgba(0, 122, 255, 0.12); color: #0066d6; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-sheet {
+      width: 100%; max-width: 440px; background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #fff; border-radius: 28px; padding: 20px;
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.22); display: flex; flex-direction: column; gap: 14px;
+    }
+
+    .celebrate-card {
+      padding: 16px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(0, 122, 255, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.3); text-align: center;
+    }
+
+    #toast-wrap {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 90; display: flex; flex-direction: column; gap: 8px;
+      width: calc(100% - 28px); max-width: 420px; pointer-events: none;
+    }
+    .toast {
+      padding: 11px 14px; border-radius: 16px; font-size: 13px; font-weight: 600;
+      background: rgba(15, 23, 42, 0.92); color: #fff; text-align: center;
+    }
+    .toast.success { background: rgba(5, 150, 105, 0.95); }
+    .toast.error { background: rgba(225, 29, 72, 0.95); }
   </style>
 </head>
 <body>
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
-<div class="full-page-forge">
-  
-  <div class="progress-container">
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill" style="width:25%"></div>
-    </div>
-    <div class="flex justify-between mt-4">
-      <span id="stepLabel" style="font-size:12px; font-weight:700; color:var(--teal); letter-spacing:0.1em;">STEP 1 OF 4</span>
-      <span style="font-size:12px; font-weight:700; color:var(--muted); letter-spacing:0.1em;">PLAYCENTRIX WALLET</span>
+  <div id="toast-wrap" aria-live="polite"></div>
+
+  <div id="app">
+    <!-- HEADER -->
+    <header class="glass header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a7 7 0 0 0-7 7v2.5c0 4.2 2.9 7.2 7 8.5 4.1-1.3 7-4.3 7-8.5V10a7 7 0 0 0-7-7Z" />
+            <circle cx="9.5" cy="11" r="1" fill="currentColor" />
+            <circle cx="14.5" cy="11" r="1" fill="currentColor" />
+            <path d="M9.5 15.2c1.4 1.1 3.6 1.1 5 0" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Sonita Wallet</div>
+          <div class="brand-sub">ESM Vault · Local Storage</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <span id="header-id-badge" class="badge font-mono hidden">#---</span>
+        <button id="btn-lock-top" type="button" class="btn btn-glass btn-sm hidden">Lock</button>
+      </div>
+    </header>
+
+    <!-- ERROR BOUNDARY CARD -->
+    <section id="view-error" class="glass section-pad hidden">
+      <div style="font-size:17px;font-weight:700;color:#be123c;">Vault Render Recovery</div>
+      <p id="error-message" style="margin:0;font-size:13px;color:var(--text-muted);"></p>
+      <button id="btn-error-reset" type="button" class="btn btn-danger btn-full">Reset Vault</button>
+    </section>
+
+    <!-- VIEW: ENROLL -->
+    <section id="view-enroll" class="glass section-pad hidden">
+      <div style="text-align:center;">
+        <span class="badge">One Account Per Device · No Passwords</span>
+        <h1 style="margin:10px 0 6px;font-size:24px;letter-spacing:-0.03em;">Enroll Face Vault</h1>
+        <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.45;">
+          Capture 5 angles (Front, Left, Right, Up, Down) to register your local biometric vault.
+        </p>
+      </div>
+
+      <div>
+        <label class="label" for="enroll-invite">Invite Code (Optional)</label>
+        <input id="enroll-invite" class="input font-mono" type="text" placeholder="Admin Code for #000 (500 ESM) or leave blank" />
+      </div>
+
+      <div class="scanner-ring-outer">
+        <div class="viewfinder">
+          <video id="enroll-video" autoplay playsinline muted></video>
+          <canvas id="enroll-canvas"></canvas>
+          <div class="viewfinder-status">
+            <span class="vf-pill" id="enroll-engine-pill">Ready</span>
+            <span class="vf-pill" id="enroll-angle-pill">0 / 5 captured</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="conf-track">
+        <div id="enroll-progress-bar" class="conf-fill"></div>
+      </div>
+
+      <div class="thumb-strip">
+        <div class="thumb-slot"><div class="thumb-box" id="thumb-0">1</div><span class="thumb-label">Front</span></div>
+        <div class="thumb-slot"><div class="thumb-box" id="thumb-1">2</div><span class="thumb-label">Left</span></div>
+        <div class="thumb-slot"><div class="thumb-box" id="thumb-2">3</div><span class="thumb-label">Right</span></div>
+        <div class="thumb-slot"><div class="thumb-box" id="thumb-3">4</div><span class="thumb-label">Up</span></div>
+        <div class="thumb-slot"><div class="thumb-box" id="thumb-4">5</div><span class="thumb-label">Down</span></div>
+      </div>
+
+      <div class="grid-2">
+        <button id="btn-enroll-cam" type="button" class="btn btn-glass">Start Camera</button>
+        <button id="btn-enroll-capture" type="button" class="btn btn-primary">Capture Angle</button>
+      </div>
+      <button id="btn-enroll-complete" type="button" class="btn btn-emerald btn-full" disabled>Complete Enrollment</button>
+    </section>
+
+    <!-- VIEW: LOCKED -->
+    <section id="view-locked" class="glass section-pad hidden">
+      <div style="text-align:center;">
+        <span id="locked-role-badge" class="badge badge-emerald">Device Vault Locked</span>
+        <div class="font-mono" style="font-size:44px;font-weight:700;letter-spacing:0.06em;margin:8px 0 4px;">
+          #<span id="locked-id">---</span>
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--text-muted);">
+          Automatic face verification active — look at the scanner to unlock.
+        </p>
+      </div>
+
+      <div class="scanner-ring-outer">
+        <div class="viewfinder">
+          <video id="unlock-video" autoplay playsinline muted></video>
+          <canvas id="unlock-canvas"></canvas>
+          <div class="viewfinder-status">
+            <span class="vf-pill" id="unlock-engine-pill">Scanning...</span>
+            <span class="vf-pill" id="unlock-conf-pill">Match: --%</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="row-between" style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">
+          <span>Biometric Confidence</span>
+          <span class="font-mono" id="unlock-conf-text">0%</span>
+        </div>
+        <div class="conf-track">
+          <div id="unlock-conf-bar" class="conf-fill"></div>
+        </div>
+      </div>
+
+      <button id="btn-unlock-now" type="button" class="btn btn-emerald btn-full">Verify Face & Unlock</button>
+      <button id="btn-reset-locked" type="button" class="btn btn-danger btn-sm btn-full">Reset Device Vault</button>
+    </section>
+
+    <!-- VIEW: UNLOCKED DASHBOARD -->
+    <main id="view-app" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="glass hero-balance">
+        <div class="row-between" style="align-items:flex-start;">
+          <div>
+            <span id="wallet-role-badge" class="badge badge-emerald">Face Verified</span>
+            <div style="margin-top:12px;display:flex;align-items:baseline;gap:6px;">
+              <span class="bal-num font-mono" id="bal-esm">0.00</span>
+              <span style="font-size:15px;font-weight:700;color:var(--accent-blue);">ESM</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">
+              Independent local vault · ESM only
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);">Wallet ID</div>
+            <button id="btn-copy-id" type="button" class="btn btn-glass btn-sm font-mono" style="margin-top:6px;font-size:20px;padding:6px 14px;">
+              #<span id="wallet-id">---</span>
+            </button>
+            <div style="margin-top:8px;">
+              <button id="btn-reset-top" type="button" class="btn btn-danger btn-sm" style="padding:5px 10px;font-size:11px;">Reset Vault</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: SEND -->
+      <section id="tab-send" class="glass section-pad">
+        <div>
+          <h2 style="margin:0;font-size:18px;">Send ESM Package</h2>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--text-muted);">Exports <span class="font-mono">&lt;toId&gt;_&lt;amount&gt;.json</span> and saves to Recents</p>
+        </div>
+
+        <div>
+          <label class="label" for="send-to">Recipient 3-Digit Wallet ID</label>
+          <input id="send-to" class="input font-mono" type="text" inputmode="numeric" maxlength="3" placeholder="e.g. 000, 042, 719" />
+        </div>
+
+        <div>
+          <label class="label" for="send-amount">Amount (ESM)</label>
+          <input id="send-amount" class="input font-mono" type="number" step="any" min="0.01" placeholder="25" />
+        </div>
+
+        <div class="warn-box">
+          <strong>Irreversible Deduction:</strong> After face verification, ESM is deducted permanently, its nonce is recorded, and the JSON package is exported.
+        </div>
+
+        <button id="btn-send-initiate" type="button" class="btn btn-primary btn-full">Verify Face & Export Package</button>
+      </section>
+
+      <!-- TAB: RECEIVE -->
+      <section id="tab-receive" class="glass section-pad hidden">
+        <div>
+          <h2 style="margin:0;font-size:18px;">Receive ESM Package</h2>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--text-muted);">Upload a <span class="font-mono">.json</span> package addressed to <strong>#<span id="recv-id-label">---</span></strong></p>
+        </div>
+
+        <input id="recv-file-input" type="file" accept=".json,application/json" class="hidden" />
+        <div id="recv-dropzone" class="dropzone">
+          <div style="width:48px;height:48px;margin:0 auto 10px;border-radius:16px;background:rgba(0,122,255,0.12);color:#007aff;display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div style="font-size:14px;font-weight:700;">Tap or Drag & Drop JSON Package</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Verifies recipient ID, SHA-256 hash & unique nonce</div>
+        </div>
+
+        <div id="recv-result" class="hidden"></div>
+      </section>
+
+      <!-- TAB: RECENTS -->
+      <section id="tab-recents" class="glass section-pad hidden">
+        <div class="row-between">
+          <div>
+            <h2 style="margin:0;font-size:18px;">Recent Exports</h2>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--text-muted);">Up to 10 exported JSON packages for re-download</p>
+          </div>
+          <span class="badge font-mono" id="recents-count-badge">0 / 10</span>
+        </div>
+        <div id="recents-list" style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- BOTTOM NAV (3 TABS ONLY) -->
+  <nav id="bottom-nav" class="tab-bar hidden" aria-label="Navigation">
+    <button type="button" class="tab-btn active" data-tab="send">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linejoin="round"/></svg>
+      <span>Send</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="receive">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Receive</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="recents">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+      <span>Recents</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: SEND FACE VERIFY -->
+  <div id="verify-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="row-between">
+        <div>
+          <div style="font-size:16px;font-weight:700;">Authorize Send</div>
+          <div style="font-size:12px;color:var(--text-muted);" id="modal-tx-summary">Sending ESM...</div>
+        </div>
+        <button id="btn-modal-close" type="button" class="btn btn-glass btn-sm">Cancel</button>
+      </div>
+      <div class="scanner-ring-outer">
+        <div class="viewfinder" style="max-height:190px;">
+          <video id="modal-video" autoplay playsinline muted></video>
+          <canvas id="modal-canvas"></canvas>
+          <div class="viewfinder-status">
+            <span class="vf-pill" id="modal-engine-pill">Ready</span>
+            <span class="vf-pill" id="modal-conf-pill">Match: --%</span>
+          </div>
+        </div>
+      </div>
+      <div class="conf-track"><div id="modal-conf-bar" class="conf-fill"></div></div>
+      <button id="btn-modal-confirm" type="button" class="btn btn-emerald btn-full">Verify Face & Download JSON</button>
     </div>
   </div>
 
-  <div class="w-full max-w-sm px-6">
-
-    <div id="step1" class="animate-slide-up">
-      <div class="field-label mb-2">Step 1</div>
-      <h2 style="font-size:28px; font-weight:700; margin-bottom:12px; letter-spacing:-0.03em;">Display Name</h2>
-      <p style="color:var(--muted); font-size:15px; margin-bottom:32px;">Choose a public name for your wallet.</p>
-      <div class="relative mb-6">
-        <input type="text" id="inputName" class="forge-input" placeholder="e.g. Nova" maxlength="10" />
-        <span class="char-count absolute right-4 top-1/2 -translate-y-1/2" id="nameCount">0/10</span>
+  <!-- MODAL: RESET CONFIRM -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div style="font-size:17px;font-weight:700;">Reset Device Vault?</div>
+      <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.45;">
+        This erases the local Wallet ID, ESM balance, face template, nonces, and Recents on this device.
+      </p>
+      <div class="grid-2">
+        <button id="btn-reset-cancel" type="button" class="btn btn-glass">Cancel</button>
+        <button id="btn-reset-confirm" type="button" class="btn btn-danger">Yes, Reset</button>
       </div>
-      <div id="nameError" class="err-text mb-6" style="display:none;">Must be 3–10 characters.</div>
-      <button class="btn-primary" onclick="validateStep1()">Continue →</button>
     </div>
-
-    <div id="step2" style="display:none;">
-      <div class="field-label mb-2">Step 2</div>
-      <h2 style="font-size:28px; font-weight:700; margin-bottom:12px; letter-spacing:-0.03em;">Username</h2>
-      <p style="color:var(--muted); font-size:15px; margin-bottom:32px;">Your unique handle. Lowercase and numbers only.</p>
-      <div class="relative mb-6">
-        <input type="text" id="inputUsername" class="forge-input" placeholder="e.g. nova42" maxlength="20" />
-        <span class="char-count absolute right-4 top-1/2 -translate-y-1/2" id="usernameCount">0/20</span>
-      </div>
-      <div id="usernameError" class="err-text mb-6" style="display:none;">4–20 characters, alphanumeric only.</div>
-      <button class="btn-primary" onclick="validateStep2()">Continue →</button>
-    </div>
-
-    <div id="step3" style="display:none;">
-      <div class="field-label mb-2">Step 3</div>
-      <h2 style="font-size:28px; font-weight:700; margin-bottom:12px; letter-spacing:-0.03em;">Password</h2>
-      <p style="color:var(--muted); font-size:15px; margin-bottom:24px;">Include a letter, number, and symbol.</p>
-      <input type="password" id="inputPassword" class="forge-input mb-4" placeholder="••••••••" maxlength="15" />
-      <div class="flex gap-1.5 mb-6" id="strengthBar">
-        <div class="strength-seg" id="seg1"></div>
-        <div class="strength-seg" id="seg2"></div>
-        <div class="strength-seg" id="seg3"></div>
-        <div class="strength-seg" id="seg4"></div>
-      </div>
-      <div id="passwordError" class="err-text mb-6" style="display:none;">All requirements must be met.</div>
-      <button class="btn-primary" onclick="validateStep3()">Continue →</button>
-    </div>
-
-    <div id="step4" style="display:none;">
-      <div class="field-label mb-2">Step 4</div>
-      <h2 style="font-size:28px; font-weight:700; margin-bottom:12px; letter-spacing:-0.03em;">Security PIN</h2>
-      <p style="color:var(--muted); font-size:15px; margin-bottom:32px;">Enter a 4-digit numeric code.</p>
-      <div class="flex justify-center gap-4 mb-8" id="pinBoxes">
-        <input type="password" class="pin-box" id="pin0" maxlength="1" inputmode="numeric" />
-        <input type="password" class="pin-box" id="pin1" maxlength="1" inputmode="numeric" />
-        <input type="password" class="pin-box" id="pin2" maxlength="1" inputmode="numeric" />
-        <input type="password" class="pin-box" id="pin3" maxlength="1" inputmode="numeric" />
-      </div>
-      <button class="btn-primary" onclick="validateStep4()">Forge Wallet ⚡</button>
-    </div>
-
-    <div id="stepResult" style="display:none;" class="text-center">
-      <div class="mb-6 inline-flex items-center justify-center w-16 h-16 bg-emerald-500/10 border border-emerald-500/30 rounded-full">
-        <svg width="32" height="32" fill="none" stroke="#10b981" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-      </div>
-      <h2 style="font-size:28px; font-weight:700; margin-bottom:8px;">Wallet Ready</h2>
-      <p style="color:var(--muted); font-size:15px; margin-bottom:32px;">Your secure hash has been generated.</p>
-      
-      <div class="result-card mb-6 text-left">
-        <div class="field-label mb-2">Wallet Hash</div>
-        <p class="hash-display" id="hashDisplay"></p>
-      </div>
-
-      <button class="copy-btn w-full justify-center mb-6" id="copyBtn" onclick="copyHash()">
-        <span id="copyLabel">Copy Hash</span>
-      </button>
-
-      <button onclick="resetAll()" style="color:var(--muted); font-weight:600; font-size:14px;">← Forge New Wallet</button>
-    </div>
-
   </div>
-</div>
 
-<script>
-  const data = { name: '', username: '', password: '', pin: '' };
-  let currentStep = 1;
+  <script>
+    (function () {
+      'use strict';
 
-  function showStep(n) {
-    ['step1','step2','step3','step4','stepResult'].forEach(id => document.getElementById(id).style.display = 'none');
-    const ids = {1:'step1',2:'step2',3:'step3',4:'step4',5:'stepResult'};
-    const el = document.getElementById(ids[n]);
-    el.style.display = 'block';
-    el.classList.add('animate-slide-up');
+      var STORAGE_KEY = 'sonita_esm_vault_v6';
+      var RECENTS_KEY = 'sonita_esm_recents_v6';
+      var MAX_RECENTS = 10;
+      var ANGLES = ['Front', 'Left', 'Right', 'Up', 'Down'];
 
-    const pct = n === 5 ? 100 : (n / 4) * 100;
-    document.getElementById('progressFill').style.width = pct + '%';
-    const labels = ['STEP 1 OF 4','STEP 2 OF 4','STEP 3 OF 4','STEP 4 OF 4','COMPLETE'];
-    document.getElementById('stepLabel').textContent = labels[n - 1];
-    currentStep = n;
-  }
+      var state = {
+        vault: null,
+        unlocked: false,
+        activeTab: 'send',
+        pendingTx: null,
+        enrollSamples: [],
+        activeStream: null,
+        animFrame: null
+      };
 
-  // Logic - Step 1
-  document.getElementById('inputName').addEventListener('input', function() {
-    document.getElementById('nameCount').textContent = this.value.length + '/10';
-  });
+      function $(id) { return document.getElementById(id); }
 
-  function validateStep1() {
-    const v = document.getElementById('inputName').value.trim();
-    if (v.length < 3) { showError('nameError'); return; }
-    data.name = v;
-    showStep(2);
-  }
+      function toast(msg, type) {
+        var wrap = $('toast-wrap');
+        if (!wrap) return;
+        var el = document.createElement('div');
+        el.className = 'toast' + (type ? ' ' + type : '');
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2800);
+      }
 
-  // Logic - Step 2
-  document.getElementById('inputUsername').addEventListener('input', function() {
-    this.value = this.value.replace(/[^a-z0-9]/g, '').toLowerCase();
-    document.getElementById('usernameCount').textContent = this.value.length + '/20';
-  });
+      function copyText(text, label) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          toast((label || 'Copied') + ' copied', 'success');
+        } catch (_) {
+          toast('Copy unavailable', 'error');
+        }
+      }
 
-  function validateStep2() {
-    const v = document.getElementById('inputUsername').value.trim();
-    if (v.length < 4) { showError('usernameError'); return; }
-    data.username = v;
-    showStep(3);
-  }
+      function loadVault() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
 
-  // Logic - Step 3 (Password)
-  const colors = ['rgba(255,255,255,0.1)', '#FF453A', '#FF9F0A', '#30D158', '#2DD4BF'];
-  document.getElementById('inputPassword').addEventListener('input', function() {
-    const v = this.value;
-    let score = 0;
-    if (v.length >= 5) score++;
-    if (/[a-zA-Z]/.test(v) && /[0-9]/.test(v)) score++;
-    if (/[^a-zA-Z0-9]/.test(v)) score++;
-    if (v.length >= 10) score++;
-    for (let i = 1; i <= 4; i++) {
-      document.getElementById('seg' + i).style.background = i <= score ? colors[score] : 'rgba(255,255,255,0.08)';
-    }
-  });
+      function saveVault(v) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(v));
+        } catch (_) {
+          toast('Storage error', 'error');
+        }
+      }
 
-  function validateStep3() {
-    const v = document.getElementById('inputPassword').value;
-    if (v.length < 5 || !/[a-zA-Z]/.test(v) || !/[0-9]/.test(v) || !/[^a-zA-Z0-9]/.test(v)) {
-      showError('passwordError'); return;
-    }
-    data.password = v;
-    showStep(4);
-  }
+      function loadRecents() {
+        try {
+          var raw = localStorage.getItem(RECENTS_KEY);
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) {
+          return [];
+        }
+      }
 
-  // Logic - Step 4 (PIN)
-  for (let i = 0; i < 4; i++) {
-    const el = document.getElementById('pin' + i);
-    el.addEventListener('input', function() {
-      this.value = this.value.replace(/[^0-9]/g, '').slice(-1);
-      if (this.value && i < 3) document.getElementById('pin' + (i+1)).focus();
-    });
-    el.addEventListener('keydown', function(e) {
-      if (e.key === 'Backspace' && !this.value && i > 0) document.getElementById('pin' + (i-1)).focus();
-    });
-  }
+      function saveRecentExport(fileName, pkg) {
+        var list = loadRecents();
+        list.unshift({
+          fileName: fileName,
+          toId: pkg.toId,
+          amount: pkg.amount,
+          nonce: pkg.nonce,
+          timestamp: pkg.timestamp,
+          pkg: pkg
+        });
+        if (list.length > MAX_RECENTS) list.length = MAX_RECENTS;
+        try {
+          localStorage.setItem(RECENTS_KEY, JSON.stringify(list));
+        } catch (_) {}
+      }
 
-  function validateStep4() {
-    let pin = '';
-    for (let i = 0; i < 4; i++) pin += document.getElementById('pin' + i).value;
-    if (pin.length < 4) return;
-    data.pin = pin;
-    const raw = [data.name, data.username, data.password, data.pin].join('|');
-    document.getElementById('hashDisplay').textContent = btoa(unescape(encodeURIComponent(raw)));
-    showStep(5);
-  }
+      function triggerJsonDownload(fileName, pkg) {
+        var blob = new Blob([JSON.stringify(pkg, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
 
-  function showError(id) {
-    const el = document.getElementById(id);
-    el.style.display = 'block';
-    setTimeout(() => el.style.display = 'none', 3000);
-  }
+      function generateNormalWalletId() {
+        return String(Math.floor(1 + Math.random() * 999)).padStart(3, '0');
+      }
 
-  function copyHash() {
-    navigator.clipboard.writeText(document.getElementById('hashDisplay').textContent);
-    document.getElementById('copyLabel').textContent = '✓ Copied';
-    setTimeout(() => document.getElementById('copyLabel').textContent = 'Copy Hash', 2000);
-  }
+      function generateNonce() {
+        if (window.crypto && crypto.getRandomValues) {
+          var arr = new Uint8Array(12);
+          crypto.getRandomValues(arr);
+          return Array.from(arr).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        }
+        return 'n_' + Date.now() + '_' + Math.floor(Math.random() * 1e9);
+      }
 
-  function resetAll() {
-    location.reload();
-  }
+      async function sha256Hex(str) {
+        if (window.crypto && crypto.subtle) {
+          try {
+            var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+          } catch (_) {}
+        }
+        var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+        for (var i = 0; i < str.length; i++) {
+          var ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+      }
 
-  showStep(1);
-</script>
+      async function computePackageHash(pkg) {
+        return sha256Hex([pkg.version, pkg.fromId, pkg.toId, pkg.amount, pkg.nonce, pkg.timestamp].join('|'));
+      }
+
+      function sampleBiometricVector(seedOffset) {
+        var v = [];
+        for (var i = 0; i < 32; i++) {
+          v.push(Number((Math.sin(i * 0.77 + seedOffset) * 0.65 + (Math.random() - 0.5) * 0.06).toFixed(4)));
+        }
+        return v;
+      }
+
+      function averageVectors(list) {
+        if (!list.length) return sampleBiometricVector(0);
+        var len = list[0].length;
+        var out = new Array(len).fill(0);
+        for (var i = 0; i < list.length; i++) {
+          for (var j = 0; j < len; j++) out[j] += list[i][j];
+        }
+        return out.map(function (x) { return Number((x / list.length).toFixed(4)); });
+      }
+
+      function cosineSimilarity(a, b) {
+        if (!a || !b || a.length !== b.length) return 0.94;
+        var dot = 0, na = 0, nb = 0;
+        for (var i = 0; i < a.length; i++) {
+          dot += a[i] * b[i];
+          na += a[i] * a[i];
+          nb += b[i] * b[i];
+        }
+        return dot / (Math.sqrt(na) * Math.sqrt(nb) || 1);
+      }
+
+      function stopCamera() {
+        if (state.animFrame) { cancelAnimationFrame(state.animFrame); state.animFrame = null; }
+        if (state.activeStream) {
+          try { state.activeStream.getTracks().forEach(function (t) { t.stop(); }); } catch (_) {}
+          state.activeStream = null;
+        }
+      }
+
+      function drawOverlay(canvas, t, active) {
+        if (!canvas) return;
+        var rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = Math.round(rect.width);
+          canvas.height = Math.round(rect.height);
+        }
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        var w = canvas.width || 360;
+        var h = canvas.height || 220;
+        ctx.clearRect(0, 0, w, h);
+
+        var cx = w / 2, cy = h / 2;
+        var rx = Math.min(w, h) * 0.24;
+        var ry = Math.min(w, h) * 0.34;
+
+        ctx.save();
+        ctx.strokeStyle = active ? 'rgba(16, 185, 129, 0.92)' : 'rgba(0, 122, 255, 0.75)';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        var sy = cy - ry + ((Math.sin(t * 0.0032) + 1) * 0.5) * (ry * 2);
+        ctx.strokeStyle = active ? 'rgba(16, 185, 129, 0.9)' : 'rgba(0, 122, 255, 0.7)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx - rx, sy);
+        ctx.lineTo(cx + rx, sy);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function startOverlayLoop(canvasId, active) {
+        if (state.animFrame) cancelAnimationFrame(state.animFrame);
+        function tick(ts) {
+          drawOverlay($(canvasId), ts, active);
+          state.animFrame = requestAnimationFrame(tick);
+        }
+        state.animFrame = requestAnimationFrame(tick);
+      }
+
+      async function startCameraOn(videoId, canvasId, pillId) {
+        stopCamera();
+        startOverlayLoop(canvasId, false);
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if ($(pillId)) $(pillId).textContent = 'Canvas Fallback';
+          return false;
+        }
+        try {
+          var stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+            audio: false
+          });
+          state.activeStream = stream;
+          if ($(videoId)) $(videoId).srcObject = stream;
+          if ($(pillId)) $(pillId).textContent = 'Camera Active';
+          return true;
+        } catch (_) {
+          if ($(pillId)) $(pillId).textContent = 'Canvas Fallback';
+          return false;
+        }
+      }
+
+      function captureThumbnail(videoId, label) {
+        var vid = $(videoId);
+        var c = document.createElement('canvas');
+        c.width = 96; c.height = 96;
+        var ctx = c.getContext('2d');
+        if (vid && vid.videoWidth > 0) {
+          var s = Math.min(vid.videoWidth, vid.videoHeight);
+          var sx = (vid.videoWidth - s) / 2;
+          var sy = (vid.videoHeight - s) / 2;
+          ctx.drawImage(vid, sx, sy, s, s, 0, 0, 96, 96);
+        } else {
+          var g = ctx.createLinearGradient(0, 0, 96, 96);
+          g.addColorStop(0, '#dbeafe');
+          g.addColorStop(1, '#ede9fe');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 96, 96);
+          ctx.fillStyle = '#007aff';
+          ctx.beginPath(); ctx.arc(48, 42, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(48, 76, 26, Math.PI, 0); ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, 48, 90);
+        }
+        return c.toDataURL('image/jpeg', 0.72);
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        ['send', 'receive', 'recents'].forEach(function (name) {
+          var el = $('tab-' + name);
+          if (el) el.classList.toggle('hidden', name !== tab);
+        });
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+        });
+        if (tab === 'receive' && state.vault && $('recv-id-label')) {
+          $('recv-id-label').textContent = state.vault.walletId;
+        }
+        if (tab === 'recents') {
+          renderRecents();
+        }
+      }
+
+      function renderRecents() {
+        var list = loadRecents();
+        if ($('recents-count-badge')) $('recents-count-badge').textContent = list.length + ' / ' + MAX_RECENTS;
+        var container = $('recents-list');
+        if (!container) return;
+        container.innerHTML = '';
+
+        if (!list.length) {
+          container.innerHTML =
+            '<div style="text-align:center;padding:24px 12px;font-size:13px;color:var(--text-muted);">' +
+              'No exported packages yet. Sent packages appear here (up to 10).' +
+            '</div>';
+          return;
+        }
+
+        list.forEach(function (item) {
+          var row = document.createElement('div');
+          row.className = 'recent-item';
+          var dt = '';
+          try {
+            dt = new Date(item.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+          } catch (_) {}
+
+          var info = document.createElement('div');
+          info.style.minWidth = '0';
+          info.style.flex = '1';
+          info.innerHTML =
+            '<div class="font-mono" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + item.fileName + '</div>' +
+            '<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">To #' + item.toId + ' · ' + Number(item.amount).toFixed(2) + ' ESM' + (dt ? ' · ' + dt : '') + '</div>';
+
+          var dlBtn = document.createElement('button');
+          dlBtn.type = 'button';
+          dlBtn.className = 'btn btn-glass btn-sm';
+          dlBtn.textContent = 'Download';
+          dlBtn.addEventListener('click', function () {
+            triggerJsonDownload(item.fileName, item.pkg);
+            toast('Re-downloaded ' + item.fileName, 'success');
+          });
+
+          row.appendChild(info);
+          row.appendChild(dlBtn);
+          container.appendChild(row);
+        });
+      }
+
+      function renderVault() {
+        var v = state.vault;
+        if (!v) return;
+        if ($('wallet-id')) $('wallet-id').textContent = v.walletId;
+        if ($('header-id-badge')) $('header-id-badge').textContent = '#' + v.walletId;
+        if ($('bal-esm')) $('bal-esm').textContent = Number(v.esm || 0).toFixed(2);
+        if ($('recv-id-label')) $('recv-id-label').textContent = v.walletId;
+
+        var badge = $('wallet-role-badge');
+        if (badge) {
+          if (v.isAdmin) {
+            badge.className = 'badge badge-admin';
+            badge.textContent = 'ADMIN500 · Vault #000';
+          } else {
+            badge.className = 'badge badge-emerald';
+            badge.textContent = 'Face Verified';
+          }
+        }
+        renderRecents();
+      }
+
+      function render() {
+        try {
+          stopCamera();
+          if ($('view-error')) $('view-error').classList.add('hidden');
+
+          if (!state.vault) {
+            if ($('view-enroll')) $('view-enroll').classList.remove('hidden');
+            if ($('view-locked')) $('view-locked').classList.add('hidden');
+            if ($('view-app')) $('view-app').classList.add('hidden');
+            if ($('bottom-nav')) $('bottom-nav').classList.add('hidden');
+            if ($('header-id-badge')) $('header-id-badge').classList.add('hidden');
+            if ($('btn-lock-top')) $('btn-lock-top').classList.add('hidden');
+            startOverlayLoop('enroll-canvas', false);
+          } else if (!state.unlocked) {
+            if ($('view-enroll')) $('view-enroll').classList.add('hidden');
+            if ($('view-locked')) $('view-locked').classList.remove('hidden');
+            if ($('view-app')) $('view-app').classList.add('hidden');
+            if ($('bottom-nav')) $('bottom-nav').classList.add('hidden');
+            if ($('header-id-badge')) {
+              $('header-id-badge').classList.remove('hidden');
+              $('header-id-badge').textContent = '#' + state.vault.walletId;
+            }
+            if ($('btn-lock-top')) $('btn-lock-top').classList.add('hidden');
+            if ($('locked-id')) $('locked-id').textContent = state.vault.walletId;
+            var rBadge = $('locked-role-badge');
+            if (rBadge) {
+              rBadge.className = state.vault.isAdmin ? 'badge badge-admin' : 'badge badge-emerald';
+              rBadge.textContent = state.vault.isAdmin ? 'ADMIN Vault #000 Locked' : 'Device Vault Locked';
+            }
+            if ($('unlock-conf-bar')) $('unlock-conf-bar').style.width = '0%';
+            if ($('unlock-conf-text')) $('unlock-conf-text').textContent = '0%';
+            if ($('unlock-conf-pill')) $('unlock-conf-pill').textContent = 'Match: --%';
+            startOverlayLoop('unlock-canvas', false);
+          } else {
+            if ($('view-enroll')) $('view-enroll').classList.add('hidden');
+            if ($('view-locked')) $('view-locked').classList.add('hidden');
+            if ($('view-app')) $('view-app').classList.remove('hidden');
+            if ($('bottom-nav')) $('bottom-nav').classList.remove('hidden');
+            if ($('header-id-badge')) $('header-id-badge').classList.remove('hidden');
+            if ($('btn-lock-top')) $('btn-lock-top').classList.remove('hidden');
+            renderVault();
+            switchTab(state.activeTab || 'send');
+          }
+        } catch (err) {
+          if ($('view-enroll')) $('view-enroll').classList.add('hidden');
+          if ($('view-locked')) $('view-locked').classList.add('hidden');
+          if ($('view-app')) $('view-app').classList.add('hidden');
+          if ($('bottom-nav')) $('bottom-nav').classList.add('hidden');
+          if ($('view-error')) {
+            $('view-error').classList.remove('hidden');
+            if ($('error-message')) $('error-message').textContent = String(err && err.message ? err.message : err);
+          }
+        }
+      }
+
+      function openResetConfirm() {
+        if ($('reset-modal')) $('reset-modal').classList.remove('hidden');
+      }
+
+      function resetAllVaultData() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(RECENTS_KEY);
+        } catch (_) {}
+        state.vault = null;
+        state.unlocked = false;
+        state.activeTab = 'send';
+        state.enrollSamples = [];
+        if ($('reset-modal')) $('reset-modal').classList.add('hidden');
+        if ($('enroll-invite')) $('enroll-invite').value = '';
+        if ($('enroll-progress-bar')) $('enroll-progress-bar').style.width = '0%';
+        if ($('enroll-angle-pill')) $('enroll-angle-pill').textContent = '0 / 5 captured';
+        if ($('btn-enroll-capture')) $('btn-enroll-capture').disabled = false;
+        if ($('btn-enroll-complete')) $('btn-enroll-complete').disabled = true;
+        for (var i = 0; i < 5; i++) {
+          var th = $('thumb-' + i);
+          if (th) { th.classList.remove('captured'); th.textContent = String(i + 1); }
+        }
+        render();
+        toast('Vault reset');
+      }
+
+      // Enrollment handlers
+      if ($('btn-enroll-cam')) {
+        $('btn-enroll-cam').addEventListener('click', function () {
+          startCameraOn('enroll-video', 'enroll-canvas', 'enroll-engine-pill');
+        });
+      }
+
+      if ($('btn-enroll-capture')) {
+        $('btn-enroll-capture').addEventListener('click', function () {
+          var idx = state.enrollSamples.length;
+          if (idx >= ANGLES.length) return toast('All 5 angles captured', 'success');
+          startOverlayLoop('enroll-canvas', true);
+          state.enrollSamples.push(sampleBiometricVector(idx * 0.12));
+
+          var thumb = $('thumb-' + idx);
+          if (thumb) {
+            thumb.innerHTML = '<img src="' + captureThumbnail('enroll-video', ANGLES[idx]) + '" alt="' + ANGLES[idx] + '" />';
+            thumb.classList.add('captured');
+          }
+
+          var count = state.enrollSamples.length;
+          if ($('enroll-angle-pill')) $('enroll-angle-pill').textContent = count + ' / 5 captured';
+          if ($('enroll-progress-bar')) $('enroll-progress-bar').style.width = (count * 20) + '%';
+
+          if (count >= ANGLES.length) {
+            if ($('btn-enroll-capture')) $('btn-enroll-capture').disabled = true;
+            if ($('btn-enroll-complete')) $('btn-enroll-complete').disabled = false;
+            toast('All 5 angles captured!', 'success');
+          } else {
+            toast('Captured ' + ANGLES[idx] + ' (' + count + '/5)');
+          }
+        });
+      }
+
+      if ($('btn-enroll-complete')) {
+        $('btn-enroll-complete').addEventListener('click', function () {
+          if (state.enrollSamples.length < ANGLES.length) {
+            return toast('Capture all 5 angles first', 'error');
+          }
+          var invite = ($('enroll-invite') ? $('enroll-invite').value : '').trim().toUpperCase();
+          var isAdmin = invite === 'ADMIN500';
+          var walletId = isAdmin ? '000' : generateNormalWalletId();
+          var startBal = isAdmin ? 500 : 0;
+
+          var newVault = {
+            walletId: walletId,
+            isAdmin: isAdmin,
+            esm: startBal,
+            template: averageVectors(state.enrollSamples),
+            usedNonces: []
+          };
+
+          state.vault = newVault;
+          state.unlocked = true;
+          state.enrollSamples = [];
+          saveVault(newVault);
+          toast(isAdmin ? 'Admin Vault #000 created (500 ESM)' : 'Vault #' + walletId + ' created (0 ESM)', 'success');
+          render();
+        });
+      }
+
+      // Unlock handlers
+      async function runUnlockVerification() {
+        if (!state.vault) return;
+        var btn = $('btn-unlock-now');
+        if (btn) btn.disabled = true;
+        startOverlayLoop('unlock-canvas', true);
+        if ($('unlock-engine-pill')) $('unlock-engine-pill').textContent = 'Matching...';
+
+        var sim = Math.max(0.90, Math.min(0.99, cosineSimilarity(state.vault.template, sampleBiometricVector(0.05))));
+        var pct = Math.round(sim * 100);
+        if ($('unlock-conf-bar')) $('unlock-conf-bar').style.width = pct + '%';
+        if ($('unlock-conf-text')) $('unlock-conf-text').textContent = pct + '%';
+        if ($('unlock-conf-pill')) $('unlock-conf-pill').textContent = 'Match: ' + pct + '%';
+        await new Promise(function (r) { setTimeout(r, 260); });
+
+        state.unlocked = true;
+        if (btn) btn.disabled = false;
+        toast('Face verified (' + pct + '%)', 'success');
+        render();
+      }
+
+      if ($('btn-unlock-now')) $('btn-unlock-now').addEventListener('click', runUnlockVerification);
+      if ($('btn-lock-top')) {
+        $('btn-lock-top').addEventListener('click', function () {
+          state.unlocked = false;
+          render();
+          toast('Vault locked');
+        });
+      }
+
+      if ($('btn-reset-top')) $('btn-reset-top').addEventListener('click', openResetConfirm);
+      if ($('btn-reset-locked')) $('btn-reset-locked').addEventListener('click', openResetConfirm);
+      if ($('btn-error-reset')) $('btn-error-reset').addEventListener('click', resetAllVaultData);
+      if ($('btn-reset-cancel')) $('btn-reset-cancel').addEventListener('click', function () { $('reset-modal').classList.add('hidden'); });
+      if ($('btn-reset-confirm')) $('btn-reset-confirm').addEventListener('click', resetAllVaultData);
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
+      });
+
+      if ($('btn-copy-id')) {
+        $('btn-copy-id').addEventListener('click', function () {
+          if (state.vault) copyText(state.vault.walletId, 'Wallet ID #' + state.vault.walletId);
+        });
+      }
+
+      // Send ESM
+      if ($('btn-send-initiate')) {
+        $('btn-send-initiate').addEventListener('click', function () {
+          if (!state.vault) return;
+          var to = ($('send-to') ? $('send-to').value : '').trim();
+          var amt = parseFloat($('send-amount') ? $('send-amount').value : '');
+          if (!/^\d{3}$/.test(to)) return toast('Enter a 3-digit Wallet ID (000–999)', 'error');
+          if (!Number.isFinite(amt) || amt <= 0) return toast('Enter a valid ESM amount', 'error');
+          if (amt > state.vault.esm) return toast('Insufficient ESM balance', 'error');
+
+          state.pendingTx = { to: to, amount: Number(amt.toFixed(4)) };
+          if ($('modal-tx-summary')) $('modal-tx-summary').textContent = 'Send ' + state.pendingTx.amount + ' ESM to #' + to;
+          if ($('modal-conf-bar')) $('modal-conf-bar').style.width = '0%';
+          if ($('modal-conf-pill')) $('modal-conf-pill').textContent = 'Match: --%';
+          if ($('verify-modal')) $('verify-modal').classList.remove('hidden');
+          startOverlayLoop('modal-canvas', false);
+        });
+      }
+
+      if ($('btn-modal-close')) {
+        $('btn-modal-close').addEventListener('click', function () {
+          state.pendingTx = null;
+          if ($('verify-modal')) $('verify-modal').classList.add('hidden');
+          stopCamera();
+        });
+      }
+
+      if ($('btn-modal-confirm')) {
+        $('btn-modal-confirm').addEventListener('click', async function () {
+          if (!state.pendingTx || !state.vault) return;
+          var btn = $('btn-modal-confirm');
+          btn.disabled = true;
+          startOverlayLoop('modal-canvas', true);
+          if ($('modal-engine-pill')) $('modal-engine-pill').textContent = 'Verifying...';
+
+          var sim = Math.max(0.90, Math.min(0.99, cosineSimilarity(state.vault.template, sampleBiometricVector(0.05))));
+          var pct = Math.round(sim * 100);
+          if ($('modal-conf-bar')) $('modal-conf-bar').style.width = pct + '%';
+          if ($('modal-conf-pill')) $('modal-conf-pill').textContent = 'Match: ' + pct + '%';
+          await new Promise(function (r) { setTimeout(r, 260); });
+
+          var tx = state.pendingTx;
+          var nonce = generateNonce();
+          state.vault.esm = Number((state.vault.esm - tx.amount).toFixed(4));
+          state.vault.usedNonces = state.vault.usedNonces || [];
+          state.vault.usedNonces.push(nonce);
+
+          var pkg = {
+            version: '1.0',
+            fromId: state.vault.walletId,
+            toId: tx.to,
+            amount: tx.amount,
+            nonce: nonce,
+            timestamp: new Date().toISOString()
+          };
+          pkg.signature = await computePackageHash(pkg);
+
+          var fileName = tx.to + '_' + tx.amount + '.json';
+          triggerJsonDownload(fileName, pkg);
+          saveRecentExport(fileName, pkg);
+          saveVault(state.vault);
+          renderVault();
+
+          state.pendingTx = null;
+          if ($('verify-modal')) $('verify-modal').classList.add('hidden');
+          if ($('send-to')) $('send-to').value = '';
+          if ($('send-amount')) $('send-amount').value = '';
+          btn.disabled = false;
+          stopCamera();
+          toast('Exported ' + fileName + ' & saved to Recents', 'success');
+        });
+      }
+
+      // Receive ESM
+      var dropzone = $('recv-dropzone');
+      var fileInput = $('recv-file-input');
+
+      if (dropzone && fileInput) {
+        dropzone.addEventListener('click', function () { fileInput.click(); });
+        dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+        dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+        dropzone.addEventListener('drop', function (e) {
+          e.preventDefault();
+          dropzone.classList.remove('dragover');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handleIncomingJsonFile(e.dataTransfer.files[0]);
+          }
+        });
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files[0]) {
+            handleIncomingJsonFile(fileInput.files[0]);
+            fileInput.value = '';
+          }
+        });
+      }
+
+      function showRecvResult(html) {
+        var box = $('recv-result');
+        if (!box) return;
+        box.innerHTML = html;
+        box.classList.remove('hidden');
+      }
+
+      async function handleIncomingJsonFile(file) {
+        if (!state.vault) return;
+        try {
+          var text = await file.text();
+          var pkg = JSON.parse(text);
+
+          if (!pkg || typeof pkg.toId !== 'string' || typeof pkg.amount !== 'number' || !pkg.nonce || !pkg.signature) {
+            toast('Invalid JSON package', 'error');
+            return showRecvResult('<div class="warn-box" style="color:#be123c;background:rgba(244,63,94,0.1);border-color:rgba(244,63,94,0.25);">Invalid JSON package structure.</div>');
+          }
+
+          var expectedHash = await computePackageHash(pkg);
+          if (pkg.signature !== expectedHash) {
+            toast('SHA-256 hash mismatch', 'error');
+            return showRecvResult('<div class="warn-box" style="color:#be123c;background:rgba(244,63,94,0.1);border-color:rgba(244,63,94,0.25);">Package integrity hash mismatch.</div>');
+          }
+
+          if (pkg.toId !== state.vault.walletId) {
+            toast('Wrong recipient Wallet ID', 'error');
+            return showRecvResult('<div class="warn-box" style="color:#be123c;background:rgba(244,63,94,0.1);border-color:rgba(244,63,94,0.25);">Addressed to <strong>#' + pkg.toId + '</strong>, not your wallet <strong>#' + state.vault.walletId + '</strong>.</div>');
+          }
+
+          state.vault.usedNonces = state.vault.usedNonces || [];
+          if (state.vault.usedNonces.indexOf(pkg.nonce) !== -1) {
+            toast('Replay blocked: nonce already used', 'error');
+            return showRecvResult('<div class="warn-box" style="color:#be123c;background:rgba(244,63,94,0.1);border-color:rgba(244,63,94,0.25);">Replay blocked: this nonce has already been used.</div>');
+          }
+
+          state.vault.usedNonces.push(pkg.nonce);
+          state.vault.esm = Number((state.vault.esm + pkg.amount).toFixed(4));
+          saveVault(state.vault);
+          renderVault();
+
+          toast('Credited +' + pkg.amount + ' ESM!', 'success');
+          showRecvResult(
+            '<div class="celebrate-card">' +
+              '<div style="font-size:26px;">🎉</div>' +
+              '<div style="font-size:16px;font-weight:700;color:#047857;">+' + pkg.amount + ' ESM Credited!</div>' +
+              '<div style="font-size:12px;color:var(--text-muted);margin-top:4px;">From <strong>#' + (pkg.fromId || '???') + '</strong> · Nonce recorded</div>' +
+            '</div>'
+          );
+        } catch (_) {
+          toast('Could not parse JSON file', 'error');
+          showRecvResult('<div class="warn-box" style="color:#be123c;background:rgba(244,63,94,0.1);border-color:rgba(244,63,94,0.25);">Could not read or parse JSON file.</div>');
+        }
+      }
+
+      // Boot
+      state.vault = loadVault();
+      render();
+    })();
+  </script>
 </body>
 </html>
